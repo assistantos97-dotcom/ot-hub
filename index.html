@@ -126,6 +126,58 @@ td.wsc.tgt{outline:3px solid var(--pri);outline-offset:-3px}
 .mbox .err{color:var(--bad);font-size:13px;font-weight:600;min-height:18px;margin:0}
 .warnico{width:40px;height:40px;border-radius:50%;background:#f59e0b22;color:var(--warn);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:10px}
 body.view .chip:not(.pk),body.view .wchip,body.view td.wsc .st{cursor:not-allowed}
+body.view td.cell{cursor:pointer}
+/* v5: change requests (admin manager) + summary */
+#rqBtn .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;margin-left:6px}
+#rqBtn.hot{border-color:#f59e0b;box-shadow:0 0 0 3px #f59e0b44}
+td.cell.req{outline:2px dashed #f59e0b;outline-offset:-4px}
+td.cell.req::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 2px var(--card)}
+.lrq{outline:2px dashed #f59e0b;outline-offset:-3px;background:var(--card)!important}
+.mbox.wide{max-width:920px;max-height:90vh;overflow:auto}
+.mbox textarea{min-height:60px;font:14px/1.4 var(--font);white-space:pre-wrap}
+.rqrow{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute);font-weight:600}
+.rqrow b{font-size:16px;color:var(--ink)}
+.rqlbl{font-size:13px;font-weight:600;color:var(--mute)}
+#rqPick{margin:6px 0 14px}
+.rk.on{outline:3px solid var(--pri);outline-offset:2px}
+.chip.rk0{background:var(--soft);color:var(--ink);border:1px solid var(--line);padding:0 10px}
+.mhd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.mhd h3{margin:0 auto 0 0}
+.rqi{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:4px solid #f59e0b;border-radius:8px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap}
+.rqi.a{border-left-color:var(--ok)}.rqi.r{border-left-color:var(--bad)}
+.rqm{display:grid;gap:2px;font-size:14px;min-width:240px}
+.rqm small{color:var(--mute)}
+.rqd .chg b{color:var(--pri)}
+.why{font-style:italic}
+.gtag{font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px}
+.rqa{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rqa button{min-height:34px;padding:0 12px}.rqa small{color:var(--mute)}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}.pill.a{background:#0f7a4a1a;color:var(--ok)}.pill.r{background:#c0262d1a;color:var(--bad)}
+.empty{color:var(--mute);text-align:center;padding:24px 0;margin:0}
+.sumh{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.sumh h3{margin:2px 0}.sumh small{color:var(--mute)}
+.crumb{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sumh .act{display:flex;gap:6px;flex-wrap:wrap}.sumh .act button{min-height:36px;padding:0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0 4px}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.kpi small{display:block;font-size:11px;font-weight:600;color:var(--mute);line-height:1.3}.kpi b{font-size:20px;font-variant-numeric:tabular-nums}
+.kpi.w b{color:var(--warn)}
+#mSum h4{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+table.sx{width:100%;border-collapse:collapse;font-size:13px}
+table.sx th,table.sx td{border:1px solid var(--line);padding:5px 8px;text-align:right;position:static;height:auto;width:auto;min-width:0;background:none}
+table.sx th:first-child,table.sx td:first-child{text-align:left}
+table.sx thead th{background:var(--soft);font-weight:700}
+table.sx tr.gh td{background:var(--priSoft);color:var(--pri);font-weight:700}
+table.sx tr.sb td{font-weight:700;background:var(--soft)}
+table.sx tr.gt td{font-weight:800;border-top:2px solid var(--ink)}
+.cov{display:grid;gap:8px;font-size:14px}.cov .cg{border:1px solid var(--line);border-radius:8px;padding:8px 12px}.cov .cg b{display:block;margin-bottom:2px}
+.cov .ln{display:flex;gap:8px;flex-wrap:wrap}.cov .ln span:first-child{min-width:200px;color:var(--mute);font-weight:600}
+@media print{
+  body.printing > *:not(#mSum){display:none!important}
+  body.printing #mSum{position:static;display:block;background:none;padding:0}
+  body.printing #mSum .mbox{max-width:none;max-height:none;overflow:visible;box-shadow:none;border:0;padding:0}
+  .noprint{display:none!important}
+  table.sx tr,.cov .cg,.kpi{break-inside:avoid}
+  @page{size:A4;margin:12mm}
+}
 </style>
 </head>
 <body data-page="board">
@@ -144,6 +196,8 @@ body.view .chip:not(.pk),body.view .wchip,body.view td.wsc .st{cursor:not-allowe
       <span class="lbl" data-t="grpL"></span><select id="gview" aria-label="Group"></select>
       <button class="alt" id="gNew" type="button" data-t="gNew"></button>
       <form id="gForm" class="gform" hidden><input id="gName" maxlength="40" data-tp="gPh" aria-label="Group name"><button type="submit" data-t="gAdd"></button><button type="button" class="alt" id="gCancel" data-t="cancel"></button></form>
+      <button class="alt" id="rqBtn" type="button"></button>
+      <button class="alt" id="sumBtn" type="button"></button>
       <button class="alt" id="copyPrev" type="button"></button>
       <button class="alt" id="sample" type="button" data-t="sample"></button>
       <button class="warn" id="clear" type="button" data-t="clear"></button>
@@ -161,7 +215,7 @@ body.view .chip:not(.pk),body.view .wchip,body.view td.wsc .st{cursor:not-allowe
 
   <section class="card">
     <div class="wrap" id="wrap"><table id="grid"></table></div>
-    <div class="legend"><span><i style="background:var(--ot)"></i><span data-t="lgOt"></span></span><span><i style="background:var(--we)"></i><span data-t="lgWe"></span></span><span><i style="background:var(--ph)"></i><span data-t="lgPh"></span></span><span><span class="st stW">W</span> <span class="st stO">O</span> <span class="st stR">R</span> <span data-t="lgWs"></span></span><span><i class="lov"></i><span data-t="lgOv"></span></span><span data-t="lgTip"></span></div>
+    <div class="legend"><span><i style="background:var(--ot)"></i><span data-t="lgOt"></span></span><span><i style="background:var(--we)"></i><span data-t="lgWe"></span></span><span><i style="background:var(--ph)"></i><span data-t="lgPh"></span></span><span><span class="st stW">W</span> <span class="st stO">O</span> <span class="st stR">R</span> <span data-t="lgWs"></span></span><span><i class="lov"></i><span data-t="lgOv"></span></span><span><i class="lrq"></i><span data-t="lgRq"></span></span><span data-t="lgTip"></span></div>
   </section>
 
   <section class="card">
@@ -187,6 +241,25 @@ body.view .chip:not(.pk),body.view .wchip,body.view td.wsc .st{cursor:not-allowe
 <div class="tip" id="tip" hidden></div>
 <div class="toast" id="toast"></div>
 
+<div class="modal" id="mReq" role="dialog" aria-modal="true" aria-labelledby="mReqT">
+  <form class="mbox" id="reqForm"><h3 id="mReqT" data-t="rqT"></h3><p id="rqWho"></p>
+    <div class="rqrow"><span data-t="rqCur"></span><b id="rqNow"></b></div>
+    <div class="rqlbl" data-t="rqNew"></div>
+    <div class="pnew" id="rqPick"><button type="button" class="chip pk rk rk0" data-rh="0" data-t="rqNone"></button><button type="button" class="chip pk rk" data-rh="1">1h</button><button type="button" class="chip pk rk" data-rh="2">2h</button><button type="button" class="chip pk rk" data-rh="3">3h</button><button type="button" class="chip pk rk" data-rh="4">4h</button><button type="button" class="chip pk rk" data-rh="5">5h</button><button type="button" class="chip pk rk" data-rh="8">8h</button><button type="button" class="chip pk rk" data-rh="11">11h</button></div>
+    <label><span data-t="rqWhyL"></span><textarea id="rqWhy" maxlength="200" rows="2"></textarea></label>
+    <label><span data-t="rqByL"></span><input id="rqBy" maxlength="40" autocomplete="name"></label>
+    <p class="err" id="rqErr"></p>
+    <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="rqSend"></button></div>
+    <p class="hint" style="text-align:right;margin-top:10px"><a href="#" id="rqAdm" data-t="rqAdm"></a></p>
+  </form>
+</div>
+<div class="modal" id="mReqs" role="dialog" aria-modal="true" aria-labelledby="mReqsT">
+  <div class="mbox wide"><div class="mhd"><h3 id="mReqsT" data-t="rqsT"></h3><div class="hub-seg2" id="rqTabs"></div><button class="alt" type="button" id="rqCopyAll" data-t="rqLarkAll"></button><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div>
+    <div id="rqList"></div><p class="hint" data-t="rqNote"></p></div>
+</div>
+<div class="modal" id="mSum" role="dialog" aria-modal="true" aria-label="OT summary">
+  <div class="mbox wide" id="sumBody"></div>
+</div>
 <div class="modal" id="mLock" role="dialog" aria-modal="true" aria-labelledby="mLockT">
   <div class="mbox"><div class="warnico">!</div><h3 id="mLockT" data-t="lockT"></h3><p data-t="lockP"></p>
     <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="button" id="lockLogin" data-t="login"></button></div></div>
@@ -217,24 +290,44 @@ const TX = {
  en: {sHrs:"Total OT hours", sCnt:"OT shifts", sPpl:"Staff with OT", drag:"OT block:", dragWs:"Work status:", sample:"Load sample", clear:"Clear month", clearQ:"Tap again to clear", trash:"Drop here to delete",
   dept:"Department:", grpL:"Group:", all:"All groups", gNew:"+ New group", gAdd:"Create", cancel:"Cancel", gPh:"New group name, e.g. ME Process", gMade:n=>`Group "${n}" created. Use + on the group to add staff.`, gDel:"Delete group", addTo:"Add staff to",
   lgOt:"OT block (hours)", lgWe:"Saturday / Sunday", lgPh:"Public holiday (tap the red dot)", lgWs:"Work / Off / Rest day", lgOv:"Everyone in the group on OT the same day",
-  lgTip:"Drag blocks from the bars above, tap an empty cell to choose, or drag a block sideways to move it. Tap a staff name for Horse Calendar / Plan vs Actual.",
+  lgTip:"Drag blocks from the bars above, tap an empty cell to choose, or drag a block sideways to move it. Tap a staff name for Horse Calendar / Plan vs Actual. Not admin? Tap an OT cell to request a change.",
   hTitle:"Public holidays this month", hEdit:"Edit holiday list", hHint:"One per line: YYYY-MM-DD Name. Shared with the Horse Calendar.", hSave:"Save holidays", copy:"Copy", del:"Delete",
   staff:"Staff", total:"Total", dtot:"Daily total", gtot:"Group total", day:"day", days:"days", noHol:"No public holidays in this month.", sun:"Falls on Sunday: check replacement holiday", sat:"Falls on Saturday",
   tDel:"OT block deleted", tCopy:v=>`Copied ${v}h. Tap empty cells to paste. Press Esc or tap outside the board to stop.`, tRm:n=>`${n} removed`, rmQ:"Remove?", tSample:"Sample plan loaded (December 2026)", tClr:"Month cleared", tHol:"Holidays saved", person:"Person",
   copyPrev:m=>`⧉ Copy from ${m}`, copyQ:"Tap again to replace this month", tCopied:(a,b,n)=>`Copied ${a} → ${b}: ${n} OT blocks. Adjust and you are done.`, noSrc:m=>`${m} has no OT to copy.`, pick:"OT hours:", pickWs:"Work status:", wsName:{W:"Working day",O:"Off day",R:"Rest day"}, ovTip:n=>`${n} staff from this group on OT this day`, ovN:n=>`${n} day${n>1?"s":""} all on OT`,
   mOpen:"Open this person in", mCal:"Horse Calendar", mPlan:"Plan vs Actual", mRen:"Rename", mDel:"Remove from board", renQ:"New name",
-  adminIn:"Admin login", adminOn:"Admin", adminOut:"Exit admin", viewOnly:"View only", lockT:"Admin permission needed", lockP:"This board is locked. Only an admin can add, move or change OT blocks and work status.", login:"Log in", loginT:"Admin login", loginP:"Enter your admin ID and password.", uid:"Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left",
+  adminIn:"Admin login", adminOn:"Admin", adminOut:"Exit admin", viewOnly:"View only", lockT:"Admin permission needed", lockP:"Only an admin can change the board directly. To change your own OT, tap the OT cell and send a request.", login:"Log in", loginT:"Admin login", loginP:"Enter your admin ID and password.", uid:"Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left",
+  rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin",
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead",
+  rqDup:"A request for this day is already waiting. Sending again replaces it.", rqErrPick:"Choose the new OT hours.", rqErrBy:"Enter your name so the admin knows who asked.", rqSame:"That is the same as now. Choose different hours.", tReq:"Request sent. The admin will approve or reject it.",
+  rqsT:"OT change requests", rqP:"Pending", rqH:"History", rqLark:"Copy for Lark", rqLarkAll:"⧉ Copy all for Lark", rqOk:"Approve", rqNo:"Reject", rqOkd:"Approved", rqNod:"Rejected", rqByW:"Requested by", rqGone:"(staff removed)", rqMoved:v=>`Board now shows ${v}`,
+  rqEmpty:"No requests waiting.", rqEmptyH:"No approved or rejected requests yet.", rqNote:"Prototype: requests are kept in this browser only. In the live system they are saved on a shared server and the admin gets a Lark message automatically.",
+  tOk:"Approved. The board is updated.", tNo:"Request rejected.", tLark:"Copied. Paste it into Lark.", tPend:n=>`${n} request${n > 1 ? "s" : ""} waiting.`,
+  lkT:"OT change request (OT Hub)", lkStaff:"Staff", lkDate:"Date", lkChg:"Change", lkWhy:"Reason", lkBy:"Requested by", lkLink:"Review",
+  sumT:"OT Summary", sumGen:"Generated", sPrint:"🖨 Print / Save PDF", sLark:"⧉ Copy for Lark", kH:"Total OT hours", kN:"OT shifts", kP:"Staff with OT", kRM:"Est. OT pay (RM)", kOv:"Overlap days", kGap:"Weekdays with no OT cover", kRq:"Requests pending",
+  hStaff:"By staff", hWeek:"By week", hCov:"Coverage check", cDays:"OT days", cHrs:"Hours", cW:"Working day", cO:"Off / Rest", cPH:"Public hol.", cRM:"Est. RM", subT:"Subtotal", grand:"Total", wk:"Week",
+  ovL:"Everyone on OT (overlap)", gapL:"No one on OT (Mon–Fri)", none:"None", rmNote:"Est. pay uses the Revised MJG9–14 OT rates (hours rounded down, minimum 1 h). It is an estimate, not payroll.", rqStat:(p,a,r)=>`Requests this month: ${p} pending · ${a} approved · ${r} rejected`, lkBoard:"Board",
   WD:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MN:["January","February","March","April","May","June","July","August","September","October","November","December"]},
  ms: {sHrs:"Jumlah jam OT", sCnt:"Syif OT", sPpl:"Pekerja ada OT", drag:"Blok OT:", dragWs:"Status kerja:", sample:"Isi contoh", clear:"Kosongkan bulan", clearQ:"Tekan lagi untuk kosongkan", trash:"Lepas di sini untuk padam",
   dept:"Jabatan:", grpL:"Grup:", all:"Semua grup", gNew:"+ Grup baru", gAdd:"Cipta", cancel:"Batal", gPh:"Nama grup baru, cth ME Process", gMade:n=>`Grup "${n}" dicipta. Guna + pada grup untuk tambah pekerja.`, gDel:"Padam grup", addTo:"Tambah pekerja ke",
   lgOt:"Blok OT (jam)", lgWe:"Sabtu / Ahad", lgPh:"Cuti umum (ketik titik merah)", lgWs:"Kerja / Off / Rehat", lgOv:"Semua ahli grup OT pada hari sama",
-  lgTip:"Heret blok dari bar di atas, ketik petak kosong untuk pilih, atau heret blok ke tepi untuk alih. Ketik nama pekerja untuk Kalendar Kuda / Plan vs Actual.",
+  lgTip:"Heret blok dari bar di atas, ketik petak kosong untuk pilih, atau heret blok ke tepi untuk alih. Ketik nama pekerja untuk Kalendar Kuda / Plan vs Actual. Bukan admin? Ketik petak OT untuk mohon perubahan.",
   hTitle:"Cuti umum bulan ini", hEdit:"Ubah senarai cuti", hHint:"Satu baris setiap cuti: YYYY-MM-DD Nama. Dikongsi dengan Kalendar Kuda.", hSave:"Simpan cuti", copy:"Salin", del:"Padam",
   staff:"Pekerja", total:"Jumlah", dtot:"Jumlah harian", gtot:"Jumlah grup", day:"hari", days:"hari", noHol:"Tiada cuti umum bulan ini.", sun:"Jatuh hari Ahad: semak cuti ganti", sat:"Jatuh hari Sabtu",
   tDel:"Blok OT dipadam", tCopy:v=>`${v}j disalin. Ketik petak kosong untuk tampal. Tekan Esc atau ketik luar papan untuk berhenti.`, tRm:n=>`${n} dibuang`, rmQ:"Buang?", tSample:"Contoh dimuatkan (Disember 2026)", tClr:"Bulan dikosongkan", tHol:"Cuti disimpan", person:"Person",
   copyPrev:m=>`⧉ Salin dari ${m}`, copyQ:"Tekan lagi untuk ganti bulan ini", tCopied:(a,b,n)=>`Disalin ${a} → ${b}: ${n} blok OT. Ubah sikit dan siap.`, noSrc:m=>`${m} tiada OT untuk disalin.`, pick:"Jam OT:", pickWs:"Status kerja:", wsName:{W:"Hari bekerja",O:"Hari cuti (OFF)",R:"Hari rehat (REST)"}, ovTip:n=>`${n} pekerja grup ini OT hari ini`, ovN:n=>`${n} hari semua OT`,
   mOpen:"Buka pekerja ini di", mCal:"Kalendar Kuda", mPlan:"Plan vs Actual", mRen:"Tukar nama", mDel:"Buang dari papan", renQ:"Nama baru",
-  adminIn:"Log masuk admin", adminOn:"Admin", adminOut:"Keluar admin", viewOnly:"Lihat sahaja", lockT:"Perlu kebenaran admin", lockP:"Papan ini dikunci. Hanya admin boleh tambah, alih atau ubah blok OT dan status kerja.", login:"Log masuk", loginT:"Log masuk admin", loginP:"Masukkan ID dan kata laluan admin.", uid:"ID admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi",
+  adminIn:"Log masuk admin", adminOn:"Admin", adminOut:"Keluar admin", viewOnly:"Lihat sahaja", lockT:"Perlu kebenaran admin", lockP:"Hanya admin boleh ubah papan secara terus. Untuk ubah OT anda, ketik petak OT dan hantar permohonan.", login:"Log masuk", loginT:"Log masuk admin", loginP:"Masukkan ID dan kata laluan admin.", uid:"ID admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi",
+  rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin",
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk",
+  rqDup:"Sudah ada permohonan untuk hari ini. Hantar semula akan menggantikannya.", rqErrPick:"Pilih jam OT baru.", rqErrBy:"Masukkan nama supaya admin tahu siapa yang mohon.", rqSame:"Itu sama seperti sekarang. Pilih jam lain.", tReq:"Permohonan dihantar. Admin akan lulus atau tolak.",
+  rqsT:"Permohonan ubah OT", rqP:"Menunggu", rqH:"Sejarah", rqLark:"Salin untuk Lark", rqLarkAll:"⧉ Salin semua untuk Lark", rqOk:"Lulus", rqNo:"Tolak", rqOkd:"Diluluskan", rqNod:"Ditolak", rqByW:"Dimohon oleh", rqGone:"(pekerja dibuang)", rqMoved:v=>`Papan sekarang ${v}`,
+  rqEmpty:"Tiada permohonan menunggu.", rqEmptyH:"Belum ada permohonan diluluskan atau ditolak.", rqNote:"Prototaip: permohonan disimpan dalam browser ini sahaja. Dalam sistem sebenar ia disimpan di server dikongsi dan admin dapat mesej Lark secara automatik.",
+  tOk:"Diluluskan. Papan dikemas kini.", tNo:"Permohonan ditolak.", tLark:"Disalin. Tampal dalam Lark.", tPend:n=>`${n} permohonan menunggu.`,
+  lkT:"Permohonan ubah OT (OT Hub)", lkStaff:"Pekerja", lkDate:"Tarikh", lkChg:"Perubahan", lkWhy:"Sebab", lkBy:"Dimohon oleh", lkLink:"Semak",
+  sumT:"Ringkasan OT", sumGen:"Dijana", sPrint:"🖨 Cetak / Simpan PDF", sLark:"⧉ Salin untuk Lark", kH:"Jumlah jam OT", kN:"Syif OT", kP:"Pekerja ada OT", kRM:"Anggaran bayaran OT (RM)", kOv:"Hari bertindih", kGap:"Hari kerja tanpa OT", kRq:"Permohonan menunggu",
+  hStaff:"Ikut pekerja", hWeek:"Ikut minggu", hCov:"Semakan liputan", cDays:"Hari OT", cHrs:"Jam", cW:"Hari kerja", cO:"Off / Rehat", cPH:"Cuti umum", cRM:"Anggaran RM", subT:"Jumlah kecil", grand:"Jumlah", wk:"Minggu",
+  ovL:"Semua OT (bertindih)", gapL:"Tiada siapa OT (Isn–Jum)", none:"Tiada", rmNote:"Anggaran bayaran guna kadar OT Revised MJG9–14 (jam dibundar ke bawah, minimum 1 j). Ini anggaran, bukan gaji sebenar.", rqStat:(p,a,r)=>`Permohonan bulan ini: ${p} menunggu · ${a} lulus · ${r} ditolak`, lkBoard:"Papan",
   WD:["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"], MN:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"]}
 };
 let X = TX.en;
@@ -268,7 +361,8 @@ function sample() {
   }
   return {y, m, dept: "ME", groups, people, ot, ws: {}, view: "all"};
 }
-function load() { try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!S || !S.people || !S.groups) { S = sample(); save(); } if (!S.ws) S.ws = {}; }
+let firstRun = false;
+function load() { try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!S || !S.people || !S.groups) { S = sample(); save(); firstRun = true; } if (!S.ws) S.ws = {}; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function holText() { try { return localStorage.getItem("kk-hol") || DEF_HOL; } catch (e) { return DEF_HOL; } }
 function holidays(txt) {
@@ -292,23 +386,24 @@ function paintAdmin() {
     ? `<span class="badge" title="${X.tIn}"><i></i>${X.adminOn} · ${mm} ${X.left}</span><button class="alt" type="button" id="aOut">${X.adminOut}</button>`
     : `<span class="lockbar">🔒 ${X.viewOnly}</span><button type="button" id="aIn">${X.adminIn}</button>`;
 }
-function startAdmin() { admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); toast(X.tIn); }
-function stopAdmin(msg) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); } catch (e) {} closePop(); paintAdmin(); toast(msg || X.tOut); }
+function startAdmin() { admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); const n = pend().length; render(); toast(X.tIn + (n ? " " + X.tPend(n) : "")); }
+function stopAdmin(msg) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); } catch (e) {} closePop(); render(); toast(msg || X.tOut); }
 function tick() { if (!admin) return; idleLeft--; if (idleLeft <= 0) return stopAdmin(X.tIdle); try { sessionStorage.setItem("otb-admin-until", Date.now() + idleLeft * 1000); } catch (e) {} paintAdmin(); }
 function poke() { if (admin) { idleLeft = IDLE; } }
 ["pointerdown", "keydown", "wheel"].forEach(ev => document.addEventListener(ev, poke, {passive: true}));
 if (admin) { clearInterval(idleT); idleT = setInterval(tick, 1000); }
 function can() { if (admin) return true; openModal("mLock"); return false; }
-function openModal(id) { $(id).classList.add("on"); if (id === "mLogin") { $("lErr").textContent = ""; $("uid").value = ""; $("pwd").value = ""; setTimeout(() => $("uid").focus(), 50); } else setTimeout(() => $("lockLogin").focus(), 50); }
+function openModal(id) { $(id).classList.add("on"); if (id === "mLogin") { $("lErr").textContent = ""; $("uid").value = ""; $("pwd").value = ""; setTimeout(() => $("uid").focus(), 50); } else if (id === "mLock") setTimeout(() => $("lockLogin").focus(), 50); }
+let loginBack = false;
 function closeModal() { document.querySelectorAll(".modal").forEach(m => m.classList.remove("on")); }
 document.addEventListener("click", e => {
   if (e.target.closest("[data-mclose]") || e.target.classList.contains("modal")) closeModal();
-  if (e.target.closest("#aIn") || e.target.closest("#lockLogin")) { closeModal(); openModal("mLogin"); }
+  if (e.target.closest("#aIn") || e.target.closest("#lockLogin")) { loginBack = $("mReqs").classList.contains("on"); closeModal(); openModal("mLogin"); }
   if (e.target.closest("#aOut")) stopAdmin();
 });
 $("loginForm").onsubmit = e => {
   e.preventDefault();
-  if ($("uid").value.trim() === "1" && $("pwd").value === "1") { closeModal(); startAdmin(); }
+  if ($("uid").value.trim() === "1" && $("pwd").value === "1") { const back = loginBack; loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); }
   else { $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus(); }
 };
 
@@ -324,6 +419,7 @@ function render() {
   h += `<th class="tot">${X.total}</th></tr></thead><tbody>`;
   const dayTot = days.map(() => ({h: 0, n: 0}));
   let gH = 0, gN = 0, ppl = 0, shown = 0;
+  const PM = pendMap();
   for (const G of S.groups.filter(G => S.view === "all" || S.view === G.id)) {
     const mem = S.people.filter(P => P.g === G.id), gt = days.map(() => ({h: 0, n: 0}));
     h += `<tr class="grp"><th class="nm"><span class="gname">${esc(G.name)}</span> <span class="gcnt">${mem.length}</span><button type="button" class="gadd" data-add="${G.id}" title="${X.addTo} ${esc(G.name)}" aria-label="${X.addTo} ${esc(G.name)}">+</button><button type="button" class="x gdel" data-gdel="${G.id}" title="${X.gDel}" aria-label="${X.gDel} ${esc(G.name)}">×</button></th><td class="grow" colspan="${days.length + 1}"></td></tr>`;
@@ -334,7 +430,8 @@ function render() {
       days.forEach((D, i) => {
         const v = S.ot[`${P.id}|${D.k}`];
         if (v) { pH += v; pN++; dayTot[i].h += v; dayTot[i].n++; gt[i].h += v; gt[i].n++; }
-        rowOt += `<td class="cell ${cls(D)}" data-p="${P.id}" data-k="${D.k}">${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : ""}</td>`;
+        const rq = PM[`${P.id}|${D.k}`];
+        rowOt += `<td class="cell ${cls(D)}${rq ? " req" : ""}" data-p="${P.id}" data-k="${D.k}"${rq ? ` title="${esc(X.lgRq)}: ${esc(hTxt(rq.cur))} → ${esc(hTxt(rq.want))}"` : ""}>${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : ""}</td>`;
       });
       if (pN) ppl++; gH += pH; gN += pN;
       h += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr">${rowOt}</tr>`;
@@ -354,6 +451,9 @@ function render() {
   $("hlist").innerHTML = list.length ? list.map(D => `<li><span class="dt">${D.d} ${X.MN[m].slice(0, 3)} (${X.WD[D.w]})</span><span>${esc(D.hol)}</span>${D.w === 0 ? `<span class="tag">${X.sun}</span>` : D.w === 6 ? `<span class="tag">${X.sat}</span>` : ""}</li>`).join("") : `<li style="color:var(--mute)">${X.noHol}</li>`;
   $("hol").value = holText();
   const pv = prevYM(); if (!cpArm) $("copyPrev").textContent = X.copyPrev(`${X.MN[pv.m].slice(0, 3)} ${pv.y}`);
+  const np = pend().length;
+  $("rqBtn").innerHTML = `🔔 ${X.rqBtn}${np ? `<span class="nb">${np}</span>` : ""}`; $("rqBtn").classList.toggle("hot", !!(np && admin));
+  $("sumBtn").textContent = X.sumBtn;
   paintAdmin();
 }
 function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2200); }
@@ -406,7 +506,7 @@ document.addEventListener("pointerup", () => {
   if (d.tgt) d.tgt.classList.remove("tgt");
   if (!d.moved) {
     if (!d.from) return;                               // tap on palette: nothing
-    if (!can()) return;
+    if (!admin) { if (d.kind === "ot") openReq(d.from); else can(); return; }   // viewer: tap a block = request a change
     if (d.kind === "ot") openPop(d.from, d.el, "edit"); else openPop(d.from, d.el, "ws");
     return;
   }
@@ -456,7 +556,7 @@ document.addEventListener("click", e => {
     if (!c) stopPaste();
   }
   if (popAt && !e.target.closest(".pop") && !e.target.closest(".chip") && !c && !wc) closePop();
-  if (c && !c.querySelector(".chip") && can()) openPop({p: c.dataset.p, k: c.dataset.k}, c, "new");
+  if (c && !c.querySelector(".chip")) { if (admin) openPop({p: c.dataset.p, k: c.dataset.k}, c, "new"); else openReq({p: c.dataset.p, k: c.dataset.k}); }
   else if (wc && !e.target.closest(".st") && can()) openPop({p: wc.dataset.p, k: wc.dataset.k}, wc, "ws");
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); closeMenu(); closeModal(); stopPaste(); } });
@@ -565,10 +665,183 @@ $("copyPrev").onclick = () => {
   save(); render(); toast(X.tCopied(lbl(src.y, src.m), lbl(y, m), n));
 };
 
+// ---------- change requests (admin manager) ----------
+// Request: {id, p, k, cur, want (0 = no OT), why, by, at, st: "p"|"a"|"r", done, before}
+const RKEY = "otb:req";
+let R = [];
+function loadR() { try { R = JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { R = []; } if (!Array.isArray(R)) R = []; }
+function saveR() { try { localStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {} }
+function pend() { return R.filter(r => r.st === "p"); }
+function pendMap() { const m = {}; for (const r of pend()) m[`${r.p}|${r.k}`] = r; return m; }
+function hTxt(v) { return v ? v + "h" : X.rqNone; }
+const fmtD = k => `${X.WD[wkOf(k)]} ${+k.slice(8)} ${X.MN[+k.slice(5, 7) - 1].slice(0, 3)} ${k.slice(0, 4)}`;
+const fmtT = t => { const d = new Date(t); return `${d.getDate()} ${X.MN[d.getMonth()].slice(0, 3)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const link = h => location.href.split("#")[0].split("?")[0] + h;
+function demoReq() {
+  // Demo data for the sample board (Dec 2026): 2 waiting, 1 approved, 1 rejected.
+  const out = [], now = Date.now(), wd = k => { const w = wkOf(k); return w >= 1 && w <= 5; };
+  const ks = p => Object.keys(S.ot).filter(k => k.startsWith(p + "|")).map(k => k.split("|")[1]).filter(wd).sort();
+  const free = p => { const H = holidays(); for (let d = 1; d <= 31; d++) { const k = iso(S.y, S.m, d); if (wd(k) && !H[k] && !S.ot[`${p}|${k}`] && d > 7) return k; } return null; };
+  const P = id => S.people.find(x => x.id === id);
+  const add = (p, k, cur, want, why, st, ago) => { if (k && P(p)) out.push({id: "r" + (now - ago).toString(36) + p, p, k, cur, want, why, by: P(p).name, at: now - ago * 60000, st, ...(st === "p" ? {} : {done: now - (ago - 20) * 60000, before: cur})}); };
+  const a = ks("p2")[1]; if (a) add("p2", a, S.ot[`p2|${a}`], S.ot[`p2|${a}`] + 1, "Machine PM on line 3 needs 1 more hour", "p", 35);
+  add("p5", free("p5"), 0, 3, "Cover for Person D (annual leave)", "p", 12);
+  const b = ks("p1")[2]; if (b) add("p1", b, Math.max(1, S.ot[`p1|${b}`] - 1), S.ot[`p1|${b}`], "Audit preparation", "a", 300);
+  add("p4", free("p4"), 0, 4, "Personal reason", "r", 240);
+  return out;
+}
+let rqAt = null, rqPick = null;
+function openReq(at) {
+  const P = S.people.find(p => p.id === at.p); if (!P) return;
+  closePop(); rqAt = at;
+  const cur = S.ot[`${at.p}|${at.k}`] || 0, ex = pendMap()[`${at.p}|${at.k}`];
+  rqPick = ex ? ex.want : null;
+  let me = ""; try { me = localStorage.getItem("otb:me") || ""; } catch (e) {}
+  $("rqWho").textContent = `${P.name} · ${fmtD(at.k)}`;
+  $("rqNow").textContent = hTxt(cur);
+  $("rqWhy").value = ex ? ex.why : ""; $("rqBy").value = ex ? ex.by : me;
+  $("rqErr").textContent = ex ? X.rqDup : "";
+  paintPick(); openModal("mReq");
+}
+function paintPick() { document.querySelectorAll("#rqPick [data-rh]").forEach(b => b.classList.toggle("on", rqPick !== null && +b.dataset.rh === rqPick)); }
+document.addEventListener("click", e => { const b = e.target.closest("#rqPick [data-rh]"); if (b) { rqPick = +b.dataset.rh; $("rqErr").textContent = ""; paintPick(); } });
+$("reqForm").onsubmit = e => {
+  e.preventDefault(); if (!rqAt) return;
+  const key = `${rqAt.p}|${rqAt.k}`, cur = S.ot[key] || 0, by = $("rqBy").value.trim();
+  if (rqPick === null) return void ($("rqErr").textContent = X.rqErrPick);
+  if (rqPick === cur) return void ($("rqErr").textContent = X.rqSame);
+  if (!by) { $("rqErr").textContent = X.rqErrBy; return $("rqBy").focus(); }
+  try { localStorage.setItem("otb:me", by); } catch (e) {}
+  R = R.filter(r => !(r.st === "p" && r.p === rqAt.p && r.k === rqAt.k));
+  R.push({id: "r" + Date.now().toString(36), p: rqAt.p, k: rqAt.k, cur, want: rqPick, why: $("rqWhy").value.trim(), by, at: Date.now(), st: "p"});
+  saveR(); closeModal(); rqAt = null; render(); toast(X.tReq);
+};
+["rqWhy", "rqBy"].forEach(id => $(id).addEventListener("input", () => { $("rqErr").textContent = ""; }));
+$("rqAdm").onclick = e => { e.preventDefault(); closeModal(); openModal("mLogin"); };
+
+let rqTab = "p";
+function openReqs() { rqTab = pend().length || !R.length ? "p" : "h"; paintReqs(); openModal("mReqs"); }
+function larkMsg(r) {
+  const P = S.people.find(p => p.id === r.p), G = P && S.groups.find(g => g.id === P.g);
+  return [`🔔 ${X.lkT}`, `${X.lkStaff}: ${P ? P.name : "?"}${G ? ` (${G.name})` : ""}`, `${X.lkDate}: ${fmtD(r.k)}`, `${X.lkChg}: ${hTxt(r.cur)} → ${hTxt(r.want)}`,
+    r.why ? `${X.lkWhy}: ${r.why}` : null, `${X.lkBy}: ${r.by} · ${fmtT(r.at)}`, `${X.lkLink}: ${link("#req")}`].filter(Boolean).join("\n");
+}
+function paintReqs() {
+  const P0 = pend(), H0 = R.filter(r => r.st !== "p");
+  const list = (rqTab === "p" ? P0.sort((a, b) => a.at - b.at) : H0.sort((a, b) => (b.done || b.at) - (a.done || a.at)));
+  $("rqTabs").innerHTML = `<button type="button" data-tab="p" class="${rqTab === "p" ? "on" : ""}">${X.rqP} (${P0.length})</button><button type="button" data-tab="h" class="${rqTab === "h" ? "on" : ""}">${X.rqH} (${H0.length})</button>`;
+  $("rqCopyAll").hidden = rqTab !== "p" || !P0.length;
+  $("rqList").innerHTML = list.length ? list.map(r => {
+    const P = S.people.find(p => p.id === r.p), G = P && S.groups.find(g => g.id === P.g), now = S.ot[`${r.p}|${r.k}`] || 0;
+    const moved = r.st === "p" && now !== r.cur;
+    const act = r.st === "p"
+      ? `<button class="alt" type="button" data-rlark="${r.id}">⧉ ${X.rqLark}</button><button class="warn" type="button" data-rno="${r.id}">✕ ${X.rqNo}</button><button type="button" data-rok="${r.id}"${P ? "" : " disabled"}>✓ ${X.rqOk}</button>`
+      : `<span class="pill ${r.st}">${r.st === "a" ? X.rqOkd : X.rqNod}</span><small>${fmtT(r.done || r.at)}</small>`;
+    return `<div class="rqi ${r.st}"><div class="rqm"><div><b>${esc(P ? P.name : X.rqGone)}</b>${G ? `<span class="gtag">${esc(G.name)}</span>` : ""}</div>`
+      + `<div class="rqd">${fmtD(r.k)} · <span class="chg">${hTxt(r.cur)} → <b>${hTxt(r.want)}</b></span>${moved ? ` <span class="tag">${X.rqMoved(hTxt(now))}</span>` : ""}</div>`
+      + `${r.why ? `<div class="why">“${esc(r.why)}”</div>` : ""}<small>${X.rqByW} ${esc(r.by)} · ${fmtT(r.at)}</small></div><div class="rqa">${act}</div></div>`;
+  }).join("") : `<p class="empty">${rqTab === "p" ? X.rqEmpty : X.rqEmptyH}</p>`;
+}
+async function copyTxt(t, msg) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {}
+  if (!ok) { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;left:-9999px"; document.body.append(a); a.select(); try { document.execCommand("copy"); } catch (e) {} a.remove(); }
+  toast(msg);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("#rqTabs [data-tab]"); if (t) { rqTab = t.dataset.tab; return paintReqs(); }
+  const lk = e.target.closest("[data-rlark]"); if (lk) { const r = R.find(x => x.id === lk.dataset.rlark); if (r) copyTxt(larkMsg(r), X.tLark); return; }
+  const ok = e.target.closest("[data-rok]"), no = e.target.closest("[data-rno]");
+  if (!ok && !no) return;
+  if (!can()) return;
+  const r = R.find(x => x.id === (ok || no).dataset[ok ? "rok" : "rno"]); if (!r || r.st !== "p") return;
+  if (ok) { const key = `${r.p}|${r.k}`; r.before = S.ot[key] || 0; if (r.want) S.ot[key] = r.want; else delete S.ot[key]; save(); r.st = "a"; }
+  else r.st = "r";
+  r.done = Date.now(); saveR(); render(); paintReqs(); toast(ok ? X.tOk : X.tNo);
+});
+$("rqCopyAll").onclick = () => copyTxt(pend().map(larkMsg).join("\n\n"), X.tLark);
+$("rqBtn").onclick = openReqs;
+
+// ---------- summary for management ----------
+function payOf(h, t) {   // Revised MJG9-14 (same as Plan vs Actual): round down, minimum 1 h
+  h = Math.max(1, Math.floor(h));
+  if (t === "PH") return h <= 7 ? 20 * h : 25 * h;
+  if (t === "O") return h <= 7 ? 10 * h : h <= 10 ? 12.5 * h : 200 + 30 * (h - 11);
+  return h <= 2 ? 10 * h : 20 + 30 * (h - 2);
+}
+const rm = v => v.toLocaleString("en-MY", {minimumFractionDigits: 0, maximumFractionDigits: 2});
+function summ() {
+  const {y, m} = S, nd = new Date(y, m + 1, 0).getDate(), H = holidays(), days = [];
+  for (let d = 1; d <= nd; d++) { const k = iso(y, m, d), w = new Date(y, m, d).getDay(); days.push({d, k, w, hol: H[k]}); }
+  const weeks = []; let cur = [];
+  for (const D of days) { cur.push(D); if (D.w === 0 || D.d === nd) { weeks.push(cur); cur = []; } }
+  const T = {n: 0, h: 0, rm: 0, ppl: 0, staff: 0, ov: 0, gap: 0};
+  const groups = S.groups.map(G => {
+    const mem = S.people.filter(P => P.g === G.id), lim = Math.max(2, mem.length);
+    const rows = mem.map(P => {
+      const r = {P, n: 0, h: 0, hw: 0, ho: 0, hp: 0, rm: 0};
+      for (const D of days) { const v = S.ot[`${P.id}|${D.k}`]; if (!v) continue; const t = D.hol ? "PH" : wsOf(P.id, D.k) === "W" ? "W" : "O"; r.n++; r.h += v; r[t === "PH" ? "hp" : t === "W" ? "hw" : "ho"] += v; r.rm += payOf(v, t); }
+      return r;
+    });
+    const cnt = days.map(D => mem.filter(P => S.ot[`${P.id}|${D.k}`]).length);
+    const ov = mem.length ? days.filter((D, i) => cnt[i] >= lim).map(D => D.d) : [];
+    const gap = mem.length ? days.filter((D, i) => !D.hol && D.w >= 1 && D.w <= 5 && !cnt[i]).map(D => D.d) : [];
+    const g = {G, rows, ov, gap, n: 0, h: 0, hw: 0, ho: 0, hp: 0, rm: 0, wk: weeks.map(W => W.reduce((a, D) => a + mem.reduce((b, P) => b + (S.ot[`${P.id}|${D.k}`] || 0), 0), 0))};
+    for (const r of rows) { for (const f of ["n", "h", "hw", "ho", "hp", "rm"]) g[f] += r[f]; if (r.n) T.ppl++; T.staff++; }
+    T.n += g.n; T.h += g.h; T.rm += g.rm; T.ov += ov.length; T.gap += gap.length;
+    return g;
+  });
+  const pre = `${y}-${pad(m + 1)}-`, mr = R.filter(r => r.k.startsWith(pre));
+  return {y, m, weeks, groups, T, rq: {p: mr.filter(r => r.st === "p").length, a: mr.filter(r => r.st === "a").length, r: mr.filter(r => r.st === "r").length}};
+}
+function wkLbl(W) { const a = W[0].d, b = W[W.length - 1].d; return `${a === b ? a : a + "–" + b} ${X.MN[S.m].slice(0, 3)}`; }
+function dayList(a) { return a.length ? a.map(d => `${d} ${X.MN[S.m].slice(0, 3)}`).join(", ") : X.none; }
+function openSum() {
+  const s = summ(), mon = `${X.MN[s.m]} ${s.y}`, T = s.T, now = new Date();
+  let h = `<div class="sumh"><div><div class="crumb">OT Hub · ME · Manufacturing Engineering</div><h3>${X.sumT} · ${mon}</h3><small>${X.sumGen} ${now.getDate()} ${X.MN[now.getMonth()].slice(0, 3)} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}</small></div>`
+    + `<div class="act noprint"><button type="button" id="sumPrint">${X.sPrint}</button><button class="alt" type="button" id="sumLark">${X.sLark}</button><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div></div>`;
+  h += `<div class="kpis"><div class="kpi"><small>${X.kH}</small><b>${T.h}h</b></div><div class="kpi"><small>${X.kN}</small><b>${T.n}</b></div><div class="kpi"><small>${X.kP}</small><b>${T.ppl} / ${T.staff}</b></div><div class="kpi"><small>${X.kRM}</small><b>${rm(T.rm)}</b></div>`
+    + `<div class="kpi${T.ov ? " w" : ""}"><small>${X.kOv}</small><b>${T.ov}</b></div><div class="kpi${T.gap ? " w" : ""}"><small>${X.kGap}</small><b>${T.gap}</b></div><div class="kpi${s.rq.p ? " w" : ""}"><small>${X.kRq}</small><b>${s.rq.p}</b></div></div>`;
+  h += `<h4>${X.hStaff}</h4><table class="sx"><thead><tr><th>${X.staff}</th><th>${X.cDays}</th><th>${X.cHrs}</th><th>${X.cW}</th><th>${X.cO}</th><th>${X.cPH}</th><th>${X.cRM}</th></tr></thead><tbody>`;
+  const row = (c, n, a, b, d, e, f, g) => `<tr class="${c}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${d}</td><td>${e}</td><td>${f}</td><td>${g}</td></tr>`;
+  for (const g of s.groups) {
+    h += `<tr class="gh"><td colspan="7">${esc(g.G.name)}</td></tr>`;
+    for (const r of g.rows) h += row("", esc(r.P.name), r.n, r.h + "h", r.hw, r.ho, r.hp, rm(r.rm));
+    h += row("sb", X.subT, g.n, g.h + "h", g.hw, g.ho, g.hp, rm(g.rm));
+  }
+  const all = f => s.groups.reduce((a, g) => a + g[f], 0);
+  h += row("gt", X.grand, T.n, T.h + "h", all("hw"), all("ho"), all("hp"), rm(T.rm)) + `</tbody></table>`;
+  h += `<h4>${X.hWeek}</h4><table class="sx"><thead><tr><th>${X.wk}</th>${s.groups.map(g => `<th>${esc(g.G.name)}</th>`).join("")}<th>${X.grand}</th></tr></thead><tbody>`;
+  s.weeks.forEach((W, i) => { const v = s.groups.map(g => g.wk[i]); h += `<tr><td>${wkLbl(W)}</td>${v.map(x => `<td>${x}h</td>`).join("")}<td><b>${v.reduce((a, b) => a + b, 0)}h</b></td></tr>`; });
+  h += `</tbody></table><h4>${X.hCov}</h4><div class="cov">`;
+  for (const g of s.groups) h += `<div class="cg"><b>${esc(g.G.name)}</b><div class="ln"><span>${X.ovL}</span><span>${dayList(g.ov)}</span></div><div class="ln"><span>${X.gapL}</span><span>${dayList(g.gap)}</span></div></div>`;
+  h += `</div><p class="hint">${X.rqStat(s.rq.p, s.rq.a, s.rq.r)}</p><p class="hint">${X.rmNote}</p>`;
+  $("sumBody").innerHTML = h; openModal("mSum");
+}
+function sumText() {
+  const s = summ(), T = s.T, L = [`📋 ${X.sumT} · ${X.MN[s.m]} ${s.y} · ME`, `${X.kH}: ${T.h}h · ${X.kN}: ${T.n} · ${X.kP}: ${T.ppl}/${T.staff} · ${X.kRM}: ${rm(T.rm)}`];
+  for (const g of s.groups) {
+    L.push("", `▸ ${g.G.name}: ${g.h}h (${g.n} ${X.kN})`);
+    for (const r of g.rows) L.push(`  • ${r.P.name}: ${r.h}h / ${r.n} ${r.n === 1 ? X.day : X.days}`);
+    L.push(`  ${X.ovL}: ${dayList(g.ov)}`, `  ${X.gapL}: ${dayList(g.gap)}`);
+  }
+  L.push("", X.rqStat(s.rq.p, s.rq.a, s.rq.r), `${X.lkBoard}: ${link("")}`);
+  return L.join("\n");
+}
+$("sumBtn").onclick = openSum;
+document.addEventListener("click", e => {
+  if (e.target.closest("#sumLark")) copyTxt(sumText(), X.tLark);
+  if (e.target.closest("#sumPrint")) {
+    const de = document.documentElement, th = de.dataset.theme;
+    const done = () => { document.body.classList.remove("printing"); de.dataset.theme = th; removeEventListener("afterprint", done); };
+    de.dataset.theme = "light"; document.body.classList.add("printing"); addEventListener("afterprint", done); window.print();
+  }
+});
+
 // ---------- month & toolbar ----------
 $("prev").onclick = () => { S.m--; if (S.m < 0) { S.m = 11; S.y--; } save(); render(); };
 $("next").onclick = () => { S.m++; if (S.m > 11) { S.m = 0; S.y++; } save(); render(); };
-$("sample").onclick = () => { if (!can()) return; S = sample(); save(); render(); toast(X.tSample); };
+$("sample").onclick = () => { if (!can()) return; S = sample(); save(); R = demoReq(); saveR(); render(); toast(X.tSample); };
 let clrArm = 0;
 $("clear").onclick = () => {
   if (!can()) return;
@@ -578,9 +851,10 @@ $("clear").onclick = () => {
   clrArm = 0; $("clear").textContent = X.clear; $("clear").classList.remove("arm"); save(); render(); toast(X.tClr);
 };
 $("holSave").onclick = () => { if (!can()) return; try { localStorage.setItem("kk-hol", $("hol").value); } catch (e) {} render(); toast(X.tHol); };
-document.addEventListener("hub:lang", () => { applyT(); render(); });
+document.addEventListener("hub:lang", () => { applyT(); render(); if ($("mReqs").classList.contains("on")) paintReqs(); if ($("mSum").classList.contains("on")) openSum(); });
 
-load(); applyT(); render();
+load(); loadR(); if (firstRun && !localStorage.getItem(RKEY)) { R = demoReq(); saveR(); } applyT(); render();
+if (location.hash === "#req") openReqs(); else if (location.hash === "#sum") openSum();
 }
 </script>
 </body>
