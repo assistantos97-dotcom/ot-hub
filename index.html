@@ -131,6 +131,11 @@ body.view td.cell{cursor:pointer}
 #rqBtn .nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:12px;margin-left:6px}
 #rqBtn.hot{border-color:#f59e0b;box-shadow:0 0 0 3px #f59e0b44}
 td.cell.req{outline:2px dashed #f59e0b;outline-offset:-4px}
+td.cell.mvto .pchip{display:inline-flex;white-space:nowrap;align-items:center;gap:2px;padding:1px 5px;border-radius:6px;border:1.5px dashed #f59e0b;color:#f59e0b;font-weight:700;font-size:11px;background:transparent;cursor:help}
+.lmv{color:#f59e0b;font-weight:700}
+td.cell.mvfrom .chip{box-shadow:0 0 0 2px #f59e0b}
+.badge.wait{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid #f59e0b;cursor:pointer}
+.rqmv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}.rqmv b{white-space:nowrap}
 td.cell.req::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 2px var(--card)}
 .lrq{outline:2px dashed #f59e0b;outline-offset:-3px;background:var(--card)!important}
 .mbox.wide{max-width:920px;max-height:90vh;overflow:auto}
@@ -320,7 +325,7 @@ tr.grp .nm{color:var(--pri)}
       <div class="trash" id="trash" data-t="trash"></div>
     </div>
     <div class="wrap" id="wrap"><table id="grid"></table></div>
-    <div class="legend"><span><i style="background:var(--ot);box-shadow:inset 0 0 0 1px var(--otLine)"></i><span data-t="lgOt"></span></span><span><i style="background:var(--we)"></i><span data-t="lgWe"></span></span><span><i style="background:var(--ph)"></i><span data-t="lgPh"></span></span><span><span class="st stW">W</span> <span class="st stO">O</span> <span class="st stR">R</span> <span data-t="lgWs"></span></span><span><i class="lov"></i><span data-t="lgOv"></span></span><span><i class="lrq"></i><span data-t="lgRq"></span></span></div>
+    <div class="legend"><span><i style="background:var(--ot);box-shadow:inset 0 0 0 1px var(--otLine)"></i><span data-t="lgOt"></span></span><span><i style="background:var(--we)"></i><span data-t="lgWe"></span></span><span><i style="background:var(--ph)"></i><span data-t="lgPh"></span></span><span><span class="st stW">W</span> <span class="st stO">O</span> <span class="st stR">R</span> <span data-t="lgWs"></span></span><span><i class="lov"></i><span data-t="lgOv"></span></span><span><i class="lrq"></i><span data-t="lgRq"></span></span><span><span class="lmv">⏳</span> <span data-t="lgMv"></span></span></div>
     <p class="hint" data-t="lgTip"></p>
   </section>
 </main>
@@ -339,10 +344,11 @@ tr.grp .nm{color:var(--pri)}
 
 <div class="modal" id="mReq" role="dialog" aria-modal="true" aria-labelledby="mReqT">
   <form class="mbox" id="reqForm"><h3 id="mReqT" data-t="rqT"></h3><p id="rqWho"></p>
-    <div class="rqrow"><span data-t="rqCur"></span><b id="rqNow"></b></div>
+    <div class="rqmv" id="rqMvRow" hidden><span data-t="rqMvL"></span><b id="rqMvFrom"></b><span>→</span><b id="rqMvTo"></b></div>
+    <div id="rqHrs"><div class="rqrow"><span data-t="rqCur"></span><b id="rqNow"></b></div>
     <div class="rqlbl" data-t="rqNew"></div>
-    <div class="pnew" id="rqPick"><button type="button" class="chip pk rk rk0" data-rh="0" data-t="rqNone"></button><button type="button" class="chip pk rk" data-rh="1">1h</button><button type="button" class="chip pk rk" data-rh="2">2h</button><button type="button" class="chip pk rk" data-rh="3">3h</button><button type="button" class="chip pk rk" data-rh="4">4h</button><button type="button" class="chip pk rk" data-rh="5">5h</button><button type="button" class="chip pk rk" data-rh="8">8h</button><button type="button" class="chip pk rk" data-rh="11">11h</button></div>
-    <label><span data-t="rqWhyL"></span><textarea id="rqWhy" maxlength="200" rows="2"></textarea></label>
+    <div class="pnew" id="rqPick"><button type="button" class="chip pk rk rk0" data-rh="0" data-t="rqNone"></button><button type="button" class="chip pk rk" data-rh="1">1h</button><button type="button" class="chip pk rk" data-rh="2">2h</button><button type="button" class="chip pk rk" data-rh="3">3h</button><button type="button" class="chip pk rk" data-rh="4">4h</button><button type="button" class="chip pk rk" data-rh="5">5h</button><button type="button" class="chip pk rk" data-rh="8">8h</button><button type="button" class="chip pk rk" data-rh="11">11h</button></div></div>
+    <label><span id="rqWhyL" data-t="rqWhyL"></span><textarea id="rqWhy" maxlength="200" rows="2"></textarea></label>
     <label><span data-t="rqByL"></span><input id="rqBy" maxlength="40" autocomplete="name"></label>
     <p class="err" id="rqErr"></p>
     <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="rqSend"></button></div>
@@ -410,8 +416,8 @@ const TX = {
   adminIn:"Log in", adminOn:"Admin", adminOut:"Log out", viewOnly:"View only", lockT:"Log in to make changes", lockP:"Staff can change only their own OT after logging in with their Staff ID. Work status, groups and staff are changed by the admin.", login:"Log in", loginT:"Log in", loginP:"Staff: use your Staff ID (in this demo, your name, e.g. Person A; capital or small letters both work, but keep the space). Managers: use the admin ID.", uid:"Staff ID / Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left", stOn:"Staff", stTip:"Logged in as staff. You can change only your own OT. Ends after 5 minutes without activity.", tStIn:n=>`Welcome, ${n}. You can change only your own OT row.`, tStOut:"Logged out.", tStIdle:"Logged out after 5 minutes without activity.", tNotYours:n=>`You can only change your own row (${n}).`, tAdmOnly:"Only the admin can do this.", tAprTap:"Tap your own OT cell to send a change request to the admin.",
   myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Staff", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
-  rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin",
-  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead",
+  rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`,
   rqDup:"A request for this day is already waiting. Sending again replaces it.", rqErrPick:"Choose the new OT hours.", rqErrBy:"Enter your name so the admin knows who asked.", rqSame:"That is the same as now. Choose different hours.", tReq:"Request sent. The admin will approve or reject it.",
   rqsT:"OT change requests", rqP:"Pending", rqH:"History", rqLark:"Copy for Lark", rqLarkAll:"⧉ Copy all for Lark", rqOk:"Approve", rqNo:"Reject", rqOkd:"Approved", rqNod:"Rejected", rqByW:"Requested by", rqGone:"(staff removed)", rqMoved:v=>`Board now shows ${v}`,
   rqEmpty:"No requests waiting.", rqEmptyH:"No approved or rejected requests yet.", rqNote:"Prototype: requests are kept in this browser only. In the live system they are saved on a shared server and the admin gets a Lark message automatically.",
@@ -433,8 +439,8 @@ const TX = {
   adminIn:"Log masuk", adminOn:"Admin", adminOut:"Log keluar", viewOnly:"Lihat sahaja", lockT:"Log masuk untuk membuat perubahan", lockP:"Staf hanya boleh ubah OT sendiri selepas log masuk dengan Staff ID. Status kerja, grup dan staf diubah oleh admin.", login:"Log masuk", loginT:"Log masuk", loginP:"Staf: guna Staff ID anda (dalam demo ini, nama anda, cth. Person A; huruf besar atau kecil sama sahaja, tapi jarak mesti ada). Manager: guna ID admin.", uid:"Staff ID / ID Admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi", stOn:"Staf", stTip:"Log masuk sebagai staf. Anda hanya boleh ubah OT sendiri. Tamat selepas 5 minit tanpa aktiviti.", tStIn:n=>`Selamat datang, ${n}. Anda hanya boleh ubah baris OT sendiri.`, tStOut:"Telah log keluar.", tStIdle:"Log keluar selepas 5 minit tanpa aktiviti.", tNotYours:n=>`Anda hanya boleh ubah baris sendiri (${n}).`, tAdmOnly:"Hanya admin boleh buat ini.", tAprTap:"Ketik petak OT anda untuk hantar permohonan kepada admin.",
   myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Staf", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
-  rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin",
-  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk",
+  rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`,
   rqDup:"Sudah ada permohonan untuk hari ini. Hantar semula akan menggantikannya.", rqErrPick:"Pilih jam OT baru.", rqErrBy:"Masukkan nama supaya admin tahu siapa yang mohon.", rqSame:"Itu sama seperti sekarang. Pilih jam lain.", tReq:"Permohonan dihantar. Admin akan lulus atau tolak.",
   rqsT:"Permohonan ubah OT", rqP:"Menunggu", rqH:"Sejarah", rqLark:"Salin untuk Lark", rqLarkAll:"⧉ Salin semua untuk Lark", rqOk:"Lulus", rqNo:"Tolak", rqOkd:"Diluluskan", rqNod:"Ditolak", rqByW:"Dimohon oleh", rqGone:"(pekerja dibuang)", rqMoved:v=>`Papan sekarang ${v}`,
   rqEmpty:"Tiada permohonan menunggu.", rqEmptyH:"Belum ada permohonan diluluskan atau ditolak.", rqNote:"Prototaip: permohonan disimpan dalam browser ini sahaja. Dalam sistem sebenar ia disimpan di server dikongsi dan admin dapat mesej Lark secara automatik.",
@@ -499,7 +505,7 @@ function paintAdmin() {
   const mm = t => `${Math.floor(t / 60)}:${pad(t % 60)}`, P = typeof meP === "function" ? meP() : null;
   $("adm").innerHTML = admin
     ? `<button class="alt" type="button" id="accOpen">${X.accBtn}</button><span class="badge" title="${X.tIn}"><i></i>${X.adminOn} · ${mm(idleLeft)} ${X.left}</span><button class="alt" type="button" id="aOut">${X.adminOut}</button>`
-    : P ? `<span class="badge st" title="${X.stTip}"><i></i>👤 ${esc(P.name)} · ${mm(sIdle)}</span><button class="alt" type="button" id="pwOpen">🔑 ${X.myPw}</button><button class="alt" type="button" id="sOut">${X.adminOut}</button>`
+    : P ? `<span class="badge st" title="${X.stTip}"><i></i>👤 ${esc(P.name)} · ${mm(sIdle)}</span>${(n => n ? `<button type="button" class="badge wait" id="myWait">${X.waitN(n)}</button>` : "")(pend().filter(r => r.p === P.id).length)}<button class="alt" type="button" id="pwOpen">🔑 ${X.myPw}</button><button class="alt" type="button" id="sOut">${X.adminOut}</button>`
     : `<span class="lockbar">🔒 ${X.viewOnly}</span><button type="button" id="aIn">${X.adminIn}</button>`;
 }
 function startAdmin() { if (me) { me = null; clearInterval(sT); try { sessionStorage.removeItem("otb-staff"); } catch (e) {} } admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); const n = pend().length; render(); toast(X.tIn + (n ? " " + X.tPend(n) : "")); }
@@ -540,6 +546,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#aIn") || e.target.closest("#lockLogin")) { loginBack = $("mReqs").classList.contains("on"); closeModal(); openModal("mLogin"); }
   if (e.target.closest("#aOut")) stopAdmin();
   if (e.target.closest("#sOut")) stopStaff();
+  if (e.target.closest("#myWait")) { rqTab = "p"; paintReqs(); openModal("mReqs"); }
   if (e.target.closest("#accOpen")) openAcc();
   if (e.target.closest("#pwOpen")) openPw();
 });
@@ -578,8 +585,9 @@ function render() {
       days.forEach((D, i) => {
         const v = S.ot[`${P.id}|${D.k}`];
         if (v) { pH += v; pN++; dayTot[i].h += v; dayTot[i].n++; gt[i].h += v; gt[i].n++; }
-        const rq = PM[`${P.id}|${D.k}`];
-        rowOt += `<td class="cell ${cls(D)}${rq ? " req" : ""}" data-p="${P.id}" data-k="${D.k}"${rq ? ` title="${esc(X.lgRq)}: ${esc(hTxt(rq.cur))} → ${esc(hTxt(rq.want))}"` : ""}>${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : ""}</td>`;
+        const rq = PM[`${P.id}|${D.k}`], mvF = rq && rq.mv && rq.k === D.k, mvT = rq && rq.mv && rq.mv === D.k;
+        const tip = !rq ? "" : mvF ? X.mvWait(fmtD(rq.mv)) : mvT ? X.mvHere(fmtD(rq.k), hTxt(rq.want)) : `${X.lgRq}: ${hTxt(rq.cur)} → ${hTxt(rq.want)}`;
+        rowOt += `<td class="cell ${cls(D)}${rq ? " req" : ""}${mvF ? " mvfrom" : ""}${mvT ? " mvto" : ""}" data-p="${P.id}" data-k="${D.k}"${rq ? ` title="${esc(tip)}"` : ""}>${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : mvT ? `<span class="pchip">⏳${rq.want}</span>` : ""}</td>`;
       });
       if (pN) ppl++; gH += pH; gN += pN;
       rh += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr${mine ? " mine" : ""}">${rowOt}</tr>`;
@@ -671,7 +679,7 @@ document.addEventListener("pointermove", e => {
   if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
   if (!drag.moved) {
     if (!admin) {
-      const okStaff = me && !apr() && drag.kind === "ot" && (!drag.from || drag.from.p === me);
+      const okStaff = me && drag.kind === "ot" && (apr() ? !!drag.from && drag.from.p === me : (!drag.from || drag.from.p === me));
       if (!okStaff) {
         const d0 = drag; drag = null;
         if (d0.kind !== "ot" || !me) return void can();
@@ -692,9 +700,12 @@ document.addEventListener("pointermove", e => {
   const w = $("wrap"), r = w.getBoundingClientRect();
   if (e.clientX > r.right - 40) w.scrollLeft += 14; else if (e.clientX < r.left + 190 && e.clientX > r.left) w.scrollLeft -= 14;
 });
+let dragEnd = 0;                                       // swallow the click that follows a drop
+document.addEventListener("click", e => { if (dragEnd && Date.now() - dragEnd < 250) { dragEnd = 0; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 document.addEventListener("pointerup", () => {
   if (!drag) return;
   const d = drag; drag = null;
+  if (d.moved) dragEnd = Date.now();
   if (d.ghost) d.ghost.remove();
   $("trash").classList.remove("hot");
   if (d.tgt) d.tgt.classList.remove("tgt");
@@ -708,9 +719,15 @@ document.addEventListener("pointerup", () => {
     if (d.kind === "ot") openPop(d.from, d.el, "edit"); else openPop(d.from, d.el, "ws");
     return;
   }
-  if (d.kind === "ot" && !admin) {                     // staff in direct mode: drops only on their own row
+  if (d.kind === "ot" && !admin) {                     // staff: drops only on their own row
     if (d.tgt && d.tgt.dataset.p !== me) { canOT(d.tgt.dataset.p); return render(); }
     if (!d.tgt && !d.trash) return render();
+    if (apr()) {                                       // approval mode: nothing moves yet, a request is made
+      render();
+      if (d.trash) { toast(X.tTrashReq); return void openReq(d.from, 0); }
+      if (d.tgt.dataset.k === d.from.k) return;
+      return void openMove(d.from, d.tgt.dataset.k);
+    }
   }
   if (d.kind === "ot") {
     if (d.trash && d.from) { delete S.ot[`${d.from.p}|${d.from.k}`]; toast(X.tDel); }
@@ -878,7 +895,7 @@ let R = [];
 function loadR() { try { R = JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { R = []; } if (!Array.isArray(R)) R = []; }
 function saveR() { try { localStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {} }
 function pend() { return R.filter(r => r.st === "p"); }
-function pendMap() { const m = {}; for (const r of pend()) m[`${r.p}|${r.k}`] = r; return m; }
+function pendMap() { const m = {}; for (const r of pend()) { m[`${r.p}|${r.k}`] = r; if (r.mv) m[`${r.p}|${r.mv}`] = r; } return m; }
 function hTxt(v) { return v ? v + "h" : X.rqNone; }
 const fmtD = k => `${X.WD[wkOf(k)]} ${+k.slice(8)} ${X.MN[+k.slice(5, 7) - 1].slice(0, 3)} ${k.slice(0, 4)}`;
 const fmtT = t => { const d = new Date(t); return `${d.getDate()} ${X.MN[d.getMonth()].slice(0, 3)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
@@ -894,14 +911,21 @@ function demoReq() {
   add("p5", free("p5"), 0, 3, "Cover for Person D (annual leave)", "p", 12);
   const b = ks("p1")[2]; if (b) add("p1", b, Math.max(1, S.ot[`p1|${b}`] - 1), S.ot[`p1|${b}`], "Audit preparation", "a", 300);
   add("p4", free("p4"), 0, 4, "Personal reason", "r", 240);
+  const c = ks("p3")[0], t = free("p3");               // a waiting move (drag & drop request)
+  if (c && t && P("p3")) out.push({id: "r" + (now - 5).toString(36) + "mv", p: "p3", k: c, mv: t, cur: S.ot[`p3|${c}`], want: S.ot[`p3|${c}`], why: "Family event on the first day, can do OT on the new day", by: P("p3").name, at: now - 5 * 60000, st: "p"});
   return out;
 }
 let rqAt = null, rqPick = null;
-function openReq(at) {
+let rqMv = null;
+function reqMode(mv) {
+  rqMv = mv; $("rqMvRow").hidden = !mv; $("rqHrs").hidden = !!mv;
+  $("mReqT").textContent = mv ? X.rqMvT : X.rqT; $("rqWhyL").textContent = mv ? X.rqWhyReq : X.rqWhyL;
+}
+function openReq(at, preset) {
   const P = S.people.find(p => p.id === at.p); if (!P) return;
-  closePop(); rqAt = at;
+  closePop(); rqAt = at; reqMode(null);
   const cur = S.ot[`${at.p}|${at.k}`] || 0, ex = pendMap()[`${at.p}|${at.k}`];
-  rqPick = ex ? ex.want : null;
+  rqPick = preset !== undefined ? preset : ex && !ex.mv ? ex.want : null;
   let nm = ""; try { nm = localStorage.getItem("otb:me") || ""; } catch (e) {}
   const SP = meP(); if (SP) nm = SP.name;
   $("rqBy").readOnly = !!SP;
@@ -911,16 +935,39 @@ function openReq(at) {
   $("rqErr").textContent = ex ? X.rqDup : "";
   paintPick(); openModal("mReq");
 }
+function openMove(from, toK) {
+  const P = S.people.find(p => p.id === from.p); if (!P) return;
+  const h = S.ot[`${from.p}|${from.k}`] || 0; if (!h) return;
+  if (S.ot[`${from.p}|${toK}`]) return void toast(X.rqMvBusy);
+  closePop(); rqAt = from; reqMode(toK); rqPick = h;
+  const PM = pendMap(), ex = PM[`${from.p}|${from.k}`] || PM[`${from.p}|${toK}`], SP = meP();
+  $("rqWho").textContent = P.name;
+  $("rqMvFrom").textContent = `${fmtD(from.k)} (${h}h)`; $("rqMvTo").textContent = fmtD(toK);
+  $("rqWhy").value = ex && ex.mv === toK ? ex.why : ""; $("rqBy").readOnly = !!SP; $("rqBy").value = SP ? SP.name : P.name;
+  $("rqErr").textContent = ex ? X.rqMvDup : "";
+  openModal("mReq"); setTimeout(() => $("rqWhy").focus(), 50);
+}
 function paintPick() { document.querySelectorAll("#rqPick [data-rh]").forEach(b => b.classList.toggle("on", rqPick !== null && +b.dataset.rh === rqPick)); }
 document.addEventListener("click", e => { const b = e.target.closest("#rqPick [data-rh]"); if (b) { rqPick = +b.dataset.rh; $("rqErr").textContent = ""; paintPick(); } });
 $("reqForm").onsubmit = e => {
   e.preventDefault(); if (!rqAt) return;
   const key = `${rqAt.p}|${rqAt.k}`, cur = S.ot[key] || 0, by = $("rqBy").value.trim();
+  if (rqMv) {
+    const why = $("rqWhy").value.trim(), to = rqMv;
+    if (!why) { $("rqErr").textContent = X.rqErrWhy; return $("rqWhy").focus(); }
+    if (!by) { $("rqErr").textContent = X.rqErrBy; return $("rqBy").focus(); }
+    if (S.ot[`${rqAt.p}|${to}`]) return void ($("rqErr").textContent = X.rqMvBusy);
+    const hit = r => r.st === "p" && r.p === rqAt.p && [r.k, r.mv].some(x => x && (x === rqAt.k || x === to));
+    R = R.filter(r => !hit(r));
+    R.push({id: "r" + Date.now().toString(36), p: rqAt.p, k: rqAt.k, mv: to, cur, want: cur, why, by, at: Date.now(), st: "p"});
+    const a = fmtD(rqAt.k), b = fmtD(to);
+    saveR(); closeModal(); rqAt = null; reqMode(null); render(); return void toast(X.tMv(a, b));
+  }
   if (rqPick === null) return void ($("rqErr").textContent = X.rqErrPick);
   if (rqPick === cur) return void ($("rqErr").textContent = X.rqSame);
   if (!by) { $("rqErr").textContent = X.rqErrBy; return $("rqBy").focus(); }
   try { localStorage.setItem("otb:me", by); } catch (e) {}
-  R = R.filter(r => !(r.st === "p" && r.p === rqAt.p && r.k === rqAt.k));
+  R = R.filter(r => !(r.st === "p" && r.p === rqAt.p && (r.k === rqAt.k || r.mv === rqAt.k)));
   R.push({id: "r" + Date.now().toString(36), p: rqAt.p, k: rqAt.k, cur, want: rqPick, why: $("rqWhy").value.trim(), by, at: Date.now(), st: "p"});
   saveR(); closeModal(); rqAt = null; render(); toast(X.tReq);
 };
@@ -931,7 +978,7 @@ let rqTab = "p";
 function openReqs() { rqTab = pend().length || !R.length ? "p" : "h"; paintReqs(); openModal("mReqs"); }
 function larkMsg(r) {
   const P = S.people.find(p => p.id === r.p), G = P && S.groups.find(g => g.id === P.g);
-  return [`🔔 ${X.lkT}`, `${X.lkStaff}: ${P ? P.name : "?"}${G ? ` (${G.name})` : ""}`, `${X.lkDate}: ${fmtD(r.k)}`, `${X.lkChg}: ${hTxt(r.cur)} → ${hTxt(r.want)}`,
+  return [`🔔 ${X.lkT}`, `${X.lkStaff}: ${P ? P.name : "?"}${G ? ` (${G.name})` : ""}`, ...(r.mv ? [`${X.lkMv}: ${hTxt(r.want)} · ${fmtD(r.k)} → ${fmtD(r.mv)}`] : [`${X.lkDate}: ${fmtD(r.k)}`, `${X.lkChg}: ${hTxt(r.cur)} → ${hTxt(r.want)}`]),
     r.why ? `${X.lkWhy}: ${r.why}` : null, `${X.lkBy}: ${r.by} · ${fmtT(r.at)}`, `${X.lkLink}: ${link("#req")}`].filter(Boolean).join("\n");
 }
 function paintReqs() {
@@ -944,10 +991,12 @@ function paintReqs() {
     const P = S.people.find(p => p.id === r.p), G = P && S.groups.find(g => g.id === P.g), now = S.ot[`${r.p}|${r.k}`] || 0;
     const moved = r.st === "p" && now !== r.cur;
     const act = r.st === "p"
-      ? `<button class="alt" type="button" data-rlark="${r.id}">⧉ ${X.rqLark}</button><button class="warn" type="button" data-rno="${r.id}">✕ ${X.rqNo}</button><button type="button" data-rok="${r.id}"${P ? "" : " disabled"}>✓ ${X.rqOk}</button>`
+      ? (!admin && me === r.p ? `<button class="alt" type="button" data-rlark="${r.id}">⧉ ${X.rqLark}</button><button class="warn" type="button" data-rcan="${r.id}">✕ ${X.rqCan}</button>`
+        : `<button class="alt" type="button" data-rlark="${r.id}">⧉ ${X.rqLark}</button><button class="warn" type="button" data-rno="${r.id}">✕ ${X.rqNo}</button><button type="button" data-rok="${r.id}"${P ? "" : " disabled"}>✓ ${X.rqOk}</button>`)
       : `<span class="pill ${r.st}">${r.st === "a" ? X.rqOkd : X.rqNod}</span><small>${fmtT(r.done || r.at)}</small>`;
     return `<div class="rqi ${r.st}"><div class="rqm"><div><b>${esc(P ? P.name : X.rqGone)}</b>${G ? `<span class="gtag">${esc(G.name)}</span>` : ""}</div>`
-      + `<div class="rqd">${fmtD(r.k)} · <span class="chg">${hTxt(r.cur)} → <b>${hTxt(r.want)}</b></span>${moved ? ` <span class="tag">${X.rqMoved(hTxt(now))}</span>` : ""}</div>`
+      + (r.mv ? `<div class="rqd"><span class="chg">⏳ ${X.rqMvTxt(fmtD(r.k), `<b>${fmtD(r.mv)}</b>`, hTxt(r.want))}</span></div>`
+        : `<div class="rqd">${fmtD(r.k)} · <span class="chg">${hTxt(r.cur)} → <b>${hTxt(r.want)}</b></span>${moved ? ` <span class="tag">${X.rqMoved(hTxt(now))}</span>` : ""}</div>`)
       + `${r.why ? `<div class="why">“${esc(r.why)}”</div>` : ""}<small>${X.rqByW} ${esc(r.by)} · ${fmtT(r.at)}</small></div><div class="rqa">${act}</div></div>`;
   }).join("") : `<p class="empty">${rqTab === "p" ? X.rqEmpty : X.rqEmptyH}</p>`;
 }
@@ -960,11 +1009,17 @@ async function copyTxt(t, msg) {
 document.addEventListener("click", e => {
   const t = e.target.closest("#rqTabs [data-tab]"); if (t) { rqTab = t.dataset.tab; return paintReqs(); }
   const lk = e.target.closest("[data-rlark]"); if (lk) { const r = R.find(x => x.id === lk.dataset.rlark); if (r) copyTxt(larkMsg(r), X.tLark); return; }
+  const cn = e.target.closest("[data-rcan]");
+  if (cn) { const i = R.findIndex(x => x.id === cn.dataset.rcan && x.st === "p" && x.p === me); if (i >= 0) { R.splice(i, 1); saveR(); render(); paintReqs(); toast(X.tCan); } return; }
   const ok = e.target.closest("[data-rok]"), no = e.target.closest("[data-rno]");
   if (!ok && !no) return;
   if (!can()) return;
   const r = R.find(x => x.id === (ok || no).dataset[ok ? "rok" : "rno"]); if (!r || r.st !== "p") return;
-  if (ok) { const key = `${r.p}|${r.k}`; r.before = S.ot[key] || 0; if (r.want) S.ot[key] = r.want; else delete S.ot[key]; save(); r.st = "a"; }
+  if (ok && r.mv) {                                    // move: source -> target (swap if the target got OT meanwhile)
+    const fr = `${r.p}|${r.k}`, to = `${r.p}|${r.mv}`, h = S.ot[fr] || r.want, old = S.ot[to];
+    r.before = S.ot[fr] || 0; S.ot[to] = h; if (old) S.ot[fr] = old; else delete S.ot[fr]; save(); r.st = "a";
+  }
+  else if (ok) { const key = `${r.p}|${r.k}`; r.before = S.ot[key] || 0; if (r.want) S.ot[key] = r.want; else delete S.ot[key]; save(); r.st = "a"; }
   else r.st = "r";
   r.done = Date.now(); saveR(); render(); paintReqs(); toast(ok ? X.tOk : X.tNo);
 });
