@@ -59,7 +59,7 @@ tfoot .nm{background:var(--soft)}
 .hlist li{display:flex;gap:10px;align-items:center;font-size:14px;flex-wrap:wrap}
 .hlist .dt{font-weight:700;color:var(--phInk);min-width:110px}
 .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--priSoft);color:var(--warn)}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80}
+.toast{max-width:min(600px,92vw);text-align:center;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80}
 .toast.on{opacity:1}
 /* simulated Lark notifications (demo only) */
 .lkstack{position:fixed;top:84px;right:14px;z-index:90;display:flex;flex-direction:column;gap:10px;width:min(360px,calc(100vw - 28px));pointer-events:none}
@@ -450,7 +450,7 @@ const TX = {
   myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Staff", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
-  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:",
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Lark inbox (simulation)", nAll:"Mark all read", nEmpty:"No messages yet.", nOs:"Also show desktop notifications", nNote:"Demo only: no message is sent to the real Lark. In the real system, a Lark bot sends these to the manager and staff.", nSim:"SIMULATION", nBot:"OT Hub Bot", nNow:"now", nTo:"To", nAdm:"Admin / Manager",
   nReqT:"New OT change request", nMvT:"New request to move OT", nCanT:"Request cancelled by staff", nOkT:"Your OT request was approved", nNoT:"Your OT request was rejected",
   nOpen:"Open in OT Hub", nApprove:"Approve", nReject:"Reject", nOsDenied:"Desktop notifications are blocked in this browser.",
@@ -476,7 +476,7 @@ const TX = {
   myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Staf", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
-  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:",
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Peti Lark (simulasi)", nAll:"Tanda semua dibaca", nEmpty:"Belum ada mesej.", nOs:"Papar juga notifikasi desktop", nNote:"Demo sahaja: tiada mesej dihantar ke Lark sebenar. Dalam sistem sebenar, bot Lark hantar mesej ini kepada manager dan staf.", nSim:"SIMULASI", nBot:"Bot OT Hub", nNow:"baru", nTo:"Kepada", nAdm:"Admin / Manager",
   nReqT:"Permohonan ubah OT baru", nMvT:"Permohonan alih OT baru", nCanT:"Permohonan dibatalkan oleh staf", nOkT:"Permohonan OT anda diluluskan", nNoT:"Permohonan OT anda ditolak",
   nOpen:"Buka di OT Hub", nApprove:"Lulus", nReject:"Tolak", nOsDenied:"Notifikasi desktop disekat dalam browser ini.",
@@ -568,6 +568,8 @@ function ensureIds() {                                  // every staff member ge
   if (ch) save();
 }
 const nmId = P => `${P.name} (ID ${sidOf(P)})`;
+// names are also accepted at login (demo), so two staff may not share a name, and a name may not equal another person's Staff ID
+const nameTaken = (v, pid) => S.people.some(o => o.id !== pid && (nid(o.name) === nid(v) || nid(sidOf(o)) === nid(v))) || nid(v) === "1";
 function pwOk(P, pw) { const a = S.acc && S.acc[P.id]; return a && a.h ? a.h === hsh(P.id + ":" + pw) : pw === DEF_PW; }
 function setPw(P, pw) { const a = acc(P.id); if (pw === null) delete a.h; else a.h = hsh(P.id + ":" + pw); save(); }
 function meP() { return me && S.people.find(p => p.id === me); }
@@ -698,7 +700,7 @@ $("q").addEventListener("input", e => { Q = e.target.value; render(); });
 document.addEventListener("click", e => { if (e.target.closest("[data-rqo]") || e.target.closest("#rqOpen")) openReqs(); });
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-rqo]")) { e.preventDefault(); openReqs(); } });
 
-function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2200); }
+function toast(t, ms) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), ms || Math.max(2200, t.length * 55)); }
 
 // ---------- holiday tooltip ----------
 function showTip(b) {
@@ -872,7 +874,11 @@ document.addEventListener("click", e => {
     closeMenu(); if (!admin) return void can();
     const span = document.querySelector(`[data-pm="${P.id}"]`); span.contentEditable = "true"; span.focus();
     const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(span); sel.removeAllRanges(); sel.addRange(rg);
-    const done = () => { span.contentEditable = "false"; P.name = span.textContent.trim() || P.name; save(); render(); };
+    const done = () => {
+      span.contentEditable = "false"; const v = span.textContent.trim().replace(/\s+/g, " ");
+      if (v && v !== P.name && nameTaken(v, P.id)) { render(); return toast(X.tNameDup(v)); }
+      P.name = v || P.name; save(); render();
+    };
     span.addEventListener("blur", done, {once: true});
     span.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); span.blur(); } });
   }
@@ -895,7 +901,7 @@ $("gForm").onsubmit = e => {
 };
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-add]");
-  if (a) { if (!can()) return; const n = S.people.length; S.people.push({id: "p" + Date.now().toString(36), name: X.person + " " + (n < 26 ? String.fromCharCode(65 + n) : n + 1), g: a.dataset.add}); save(); render(); return; }
+  if (a) { if (!can()) return; let n = S.people.length, nm; do { nm = X.person + " " + (n < 26 ? String.fromCharCode(65 + n) : n + 1); n++; } while (nameTaken(nm, null)); S.people.push({id: "p" + Date.now().toString(36), name: nm, g: a.dataset.add}); save(); render(); return; }
   const x = e.target.closest("[data-gdel]"); if (!x) return;
   if (!can()) return;
   const id = x.dataset.gdel, G = S.groups.find(g => g.id === id);
