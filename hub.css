@@ -1,32 +1,33 @@
 /* OT Hub shared design system (v6): dark dashboard look with a left sidebar, mint accent, soft glass cards.
    Dark is the default theme; light is available. Themes via [data-theme] on <html>. */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+/* Colours follow the company flyer template: red, charcoal/black, white, light grey. No logo is used (needs approval). */
 :root{
   color-scheme:dark;
-  --bg:#080d0b;--side:#0c1310;--card:#111916;--glass:rgba(18,27,23,.78);--soft:#16211c;--ink:#e6efea;--mute:#8da096;--line:#1f2c26;--line2:#2a3a33;
-  --pri:#4ade80;--priInk:#05210f;--priSoft:#163323;
-  --bar:#0f1a15;--barInk:#e6efea;--barMute:#8da096;--accent:#4ade80;
-  --ok:#4ade80;--bad:#f87171;--warn:#fbbf24;
+  --bg:#0d0e11;--side:#121317;--card:#17191d;--glass:rgba(24,26,31,.8);--soft:#1e2026;--ink:#f3f3f5;--mute:#9b9ea8;--line:#272a31;--line2:#353943;
+  --pri:#e5262d;--priInk:#ffffff;--priSoft:#3a1417;
+  --bar:#16181c;--barInk:#f3f3f5;--barMute:#9b9ea8;--accent:#e5262d;
+  --ok:#4ade80;--bad:#ff5a5f;--warn:#fbbf24;
   --ot:#3b3313;--otInk:#fde68a;--otLine:#a16207;
-  --we:#0d1411;--off:#13201f;--ph:#2a1519;--phInk:#fb7185;
-  --navy:#0f1a15;--blue:#4ade80;--red:#4ade80;--yel:#fbbf24;
-  --sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.35);
-  --glow:radial-gradient(900px 500px at 12% -10%,rgba(74,222,128,.10),transparent 60%),radial-gradient(800px 500px at 100% 0%,rgba(56,189,248,.07),transparent 60%);
+  --we:#121418;--off:#16181d;--ph:#2c1416;--phInk:#ff6b70;
+  --navy:#16181c;--blue:#e5262d;--red:#e5262d;--yel:#fbbf24;
+  --sh:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.38);
+  --glow:radial-gradient(900px 500px at 12% -10%,rgba(229,38,45,.10),transparent 60%),radial-gradient(700px 420px at 100% 0%,rgba(255,255,255,.04),transparent 60%);
   --r:16px;--side-w:236px;
   --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;
 }
 :root[data-theme=light]{
   color-scheme:light;
-  --bg:#eef3f0;--side:#ffffff;--card:#ffffff;--glass:rgba(255,255,255,.86);--soft:#f4f8f5;--ink:#0f1a15;--mute:#5b6b63;--line:#dde6e1;--line2:#cdd9d2;
-  --pri:#16a34a;--priInk:#ffffff;--priSoft:#e2f5e8;
-  --bar:#0f1a15;--barInk:#e6efea;--barMute:#8da096;--accent:#16a34a;
-  --ok:#15803d;--bad:#dc2626;--warn:#b45309;
+  --bg:#f2f3f5;--side:#ffffff;--card:#ffffff;--glass:rgba(255,255,255,.9);--soft:#f6f7f9;--ink:#16181d;--mute:#5d616b;--line:#e1e3e8;--line2:#cfd2d9;
+  --pri:#d71920;--priInk:#ffffff;--priSoft:#fde8e9;
+  --bar:#16181d;--barInk:#f3f3f5;--barMute:#9b9ea8;--accent:#d71920;
+  --ok:#15803d;--bad:#d71920;--warn:#b45309;
   --ot:#fde68a;--otInk:#4a3700;--otLine:#eab308;
-  --we:#f1f5f2;--off:#eef4f1;--ph:#fdecee;--phInk:#be123c;
-  --navy:#0f1a15;--blue:#16a34a;--red:#16a34a;--yel:#ca8a04;
-  --sh:0 1px 2px rgba(16,24,20,.05),0 8px 24px rgba(16,24,20,.05);
-  --glow:radial-gradient(900px 500px at 12% -10%,rgba(22,163,74,.08),transparent 60%);
+  --we:#f1f2f4;--off:#eef0f3;--ph:#fdecee;--phInk:#be123c;
+  --navy:#16181d;--blue:#d71920;--red:#d71920;--yel:#ca8a04;
+  --sh:0 1px 2px rgba(16,18,24,.05),0 8px 24px rgba(16,18,24,.06);
+  --glow:radial-gradient(900px 500px at 12% -10%,rgba(215,25,32,.06),transparent 60%);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -36,15 +37,30 @@ a{color:var(--pri)}
 /* ---------- sidebar ---------- */
 .hub-side{position:fixed;inset:0 auto 0 0;width:var(--side-w);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;z-index:50;overflow-y:auto}
 .hub-brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;padding:2px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.hub-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pri),#22c55e 60%,#0ea5e9);color:#04170b;display:grid;place-items:center;font:800 13px var(--font);letter-spacing:-.5px;box-shadow:0 6px 18px rgba(74,222,128,.25)}
+.hub-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff3b41,var(--pri) 55%,#8f0f14);color:#fff;display:grid;place-items:center;font:800 13px var(--font);letter-spacing:-.5px;box-shadow:0 6px 18px rgba(229,38,45,.28);flex:none}
 .hub-name{font-weight:800;font-size:17px;line-height:1.1}
 .hub-name small{display:block;font-weight:600;font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.hub-co{font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:.02em;padding:0 8px;margin:-4px 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hub-demo{display:inline-flex;align-items:center;gap:5px;font:800 10px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:repeating-linear-gradient(135deg,var(--pri) 0 6px,#b3141a 6px 12px);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hub-demo2{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--font);color:var(--pri);background:var(--priSoft);border:1px dashed var(--pri);border-radius:999px;padding:4px 12px;margin-top:8px}
+/* collapsible sidebar */
+.hub-mini{display:grid;place-items:center;width:30px;height:30px;min-height:30px;padding:0;border-radius:9px;margin-left:auto;background:var(--soft);color:var(--mute);border:1px solid var(--line);font-size:15px;flex:none}
+.hub-mini:hover{color:var(--ink);border-color:var(--pri);filter:none}
+body.side-mini{--side-w:78px}
+body.side-mini .hub-side{padding:18px 10px 16px;align-items:center}
+body.side-mini .hub-brand{flex-direction:column;padding:2px 0 12px;gap:10px}
+body.side-mini .hub-name,body.side-mini .hub-sec,body.side-mini .hub-note,body.side-mini .hub-co,body.side-mini .hub-nav a span,body.side-mini .hub-theme span.t{display:none}
+body.side-mini .hub-mini{margin:0;transform:scaleX(-1)}
+body.side-mini .hub-nav a{justify-content:center;padding:11px}
+body.side-mini .hub-seg{grid-template-columns:1fr}
+body.side-mini .hub-tools{width:100%}
+.hub-side,body{transition:padding .2s,width .2s}
 .hub-sec{font-size:10.5px;font-weight:700;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;padding:12px 10px 6px}
 .hub-nav{display:flex;flex-direction:column;gap:3px}
 .hub-nav a{display:flex;align-items:center;gap:11px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:12px;white-space:nowrap;transition:background .15s,color .15s}
 .hub-nav a svg{width:18px;height:18px;flex:none}
 .hub-nav a:hover{color:var(--ink);background:var(--soft)}
-.hub-nav a.on{color:var(--priInk);background:var(--pri);box-shadow:0 6px 18px rgba(74,222,128,.22)}
+.hub-nav a.on{color:var(--priInk);background:var(--pri);box-shadow:0 6px 18px rgba(229,38,45,.25)}
 .hub-tools{margin-top:auto;display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .hub-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
 .hub-seg button{font:700 13px var(--font);min-height:34px;padding:0 11px;border:0;background:transparent;color:var(--mute);cursor:pointer;box-shadow:none;border-radius:0}
@@ -53,7 +69,8 @@ a{color:var(--pri)}
 .hub-theme:hover,.hub-seg button:hover:not(.on){color:var(--ink);filter:none}
 .hub-note{font-size:11px;color:var(--mute);line-height:1.4;padding:0 4px}
 @media(max-width:900px){
-  body{padding-left:0}
+  body,body.side-mini{padding-left:0}
+  .hub-mini,.hub-co{display:none!important}
   .hub-side{position:sticky;top:0;inset:auto;width:auto;height:auto;flex-direction:row;align-items:center;gap:8px;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}
   .hub-brand{border:0;padding:0;margin:0}.hub-name small,.hub-sec,.hub-note{display:none}
   .hub-nav{flex-direction:row}.hub-nav a{padding:8px 10px}.hub-nav a span{display:none}

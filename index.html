@@ -178,6 +178,22 @@ table.sx tr.gt td{font-weight:800;border-top:2px solid var(--ink)}
   table.sx tr,.cov .cg,.kpi{break-inside:avoid}
   @page{size:A4;margin:12mm}
 }
+/* v7: staff login */
+.adm .badge.st{background:var(--priSoft);color:var(--pri);border-color:var(--pri)}
+.adm .badge.st i{background:var(--pri)}
+tr.mine th.nm,tr.mine td.tot{box-shadow:inset 3px 0 0 var(--pri)}
+tr.mine th.nm .pn{color:var(--pri)}
+body.staff tr.wsr:not(.mine) + tr.otr td.cell,body.staff tr.otr:not(.mine) td.cell{cursor:not-allowed}
+.mbox label.tgl,.tgl{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin:6px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer}
+.tgl input{width:18px;height:18px;min-height:0;accent-color:var(--pri)}
+.accw{overflow-x:auto}
+table.acc td{vertical-align:middle}
+table.acc th,table.acc td{text-align:left}
+table.acc input{min-height:32px;padding:4px 10px;font-size:13px;width:140px;border-radius:10px}
+table.acc button{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:10px}
+table.acc .pws{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+table.acc .tagd{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+table.acc .tagd.c{color:var(--ok);border-color:var(--ok)}
 /* v6: dashboard layout (sidebar shell, KPI cards, chart, pill blocks) */
 .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .mpill{display:flex;align-items:center;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
@@ -340,13 +356,28 @@ tr.grp .nm{color:var(--pri)}
 <div class="modal" id="mSum" role="dialog" aria-modal="true" aria-label="OT summary">
   <div class="mbox wide" id="sumBody"></div>
 </div>
+<div class="modal" id="mAcc" role="dialog" aria-modal="true" aria-labelledby="mAccT">
+  <div class="mbox wide"><div class="mhd"><h3 id="mAccT" data-t="accT"></h3><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div>
+    <p data-t="accP"></p>
+    <label class="tgl"><input type="checkbox" id="accApr"> <span data-t="accApr"></span></label>
+    <div class="accw"><table class="sx acc" id="accTbl"></table></div>
+    <p class="err" id="accErr"></p><p class="hint" data-t="accNote"></p></div>
+</div>
+<div class="modal" id="mPw" role="dialog" aria-modal="true" aria-labelledby="mPwT">
+  <form class="mbox" id="pwForm"><h3 id="mPwT" data-t="pwT"></h3><p id="pwWho"></p>
+    <label><span data-t="pwCur"></span><input id="pwCur" type="password" autocomplete="current-password"></label>
+    <label><span data-t="pwNew"></span><input id="pwNew" type="password" autocomplete="new-password"></label>
+    <label><span data-t="pwNew2"></span><input id="pwNew2" type="password" autocomplete="new-password"></label>
+    <p class="err" id="pwErr"></p>
+    <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="pwSave"></button></div></form>
+</div>
 <div class="modal" id="mLock" role="dialog" aria-modal="true" aria-labelledby="mLockT">
   <div class="mbox"><div class="warnico">!</div><h3 id="mLockT" data-t="lockT"></h3><p data-t="lockP"></p>
     <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="button" id="lockLogin" data-t="login"></button></div></div>
 </div>
 <div class="modal" id="mLogin" role="dialog" aria-modal="true" aria-labelledby="mLoginT">
   <form class="mbox" id="loginForm"><h3 id="mLoginT" data-t="loginT"></h3><p data-t="loginP"></p>
-    <label><span data-t="uid"></span><input id="uid" autocomplete="username" inputmode="numeric"></label>
+    <label><span data-t="uid"></span><input id="uid" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
     <label><span data-t="pwd"></span><input id="pwd" type="password" autocomplete="current-password"></label>
     <p class="err" id="lErr"></p>
     <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="login"></button></div></form>
@@ -376,7 +407,9 @@ const TX = {
   tDel:"OT block deleted", tCopy:v=>`Copied ${v}h. Tap empty cells to paste. Press Esc or tap outside the board to stop.`, tRm:n=>`${n} removed`, rmQ:"Remove?", tSample:"Sample plan loaded (December 2026)", tClr:"Month cleared", tHol:"Holidays saved", person:"Person",
   copyPrev:m=>`⧉ Copy from ${m}`, copyQ:"Tap again to replace this month", tCopied:(a,b,n)=>`Copied ${a} → ${b}: ${n} OT blocks. Adjust and you are done.`, noSrc:m=>`${m} has no OT to copy.`, pick:"OT hours:", pickWs:"Work status:", wsName:{W:"Working day",O:"Off day",R:"Rest day"}, ovTip:n=>`${n} staff from this group on OT this day`, ovN:n=>`${n} day${n>1?"s":""} all on OT`, kPend:"Pending requests", kOv2:"Overlap days", chT:"Daily OT", chS:"OT hours planned for each day of the month (groups shown on the board)", chPeak:"Peak", chAvg:"Avg / working day", chTip:(d,h,n)=>`${d}: ${h}h · ${n} staff`, rqMini:"Change requests", rqSee:"Open", qPh:"Search staff",
   mOpen:"Open this person in", mCal:"Horse Calendar", mPlan:"Plan vs Actual", mRen:"Rename", mDel:"Remove from board", renQ:"New name",
-  adminIn:"Admin login", adminOn:"Admin", adminOut:"Exit admin", viewOnly:"View only", lockT:"Admin permission needed", lockP:"Only an admin can change the board directly. To change your own OT, tap the OT cell and send a request.", login:"Log in", loginT:"Admin login", loginP:"Enter your admin ID and password.", uid:"Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left",
+  adminIn:"Log in", adminOn:"Admin", adminOut:"Log out", viewOnly:"View only", lockT:"Log in to make changes", lockP:"Staff can change only their own OT after logging in with their Staff ID. Work status, groups and staff are changed by the admin.", login:"Log in", loginT:"Log in", loginP:"Staff: use your Staff ID (in this demo, your name, e.g. Person A). Managers: use the admin ID.", uid:"Staff ID / Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left", stOn:"Staff", stTip:"Logged in as staff. You can change only your own OT. Ends after 5 minutes without activity.", tStIn:n=>`Welcome, ${n}. You can change only your own OT row.`, tStOut:"Logged out.", tStIdle:"Logged out after 5 minutes without activity.", tNotYours:n=>`You can only change your own row (${n}).`, tAdmOnly:"Only the admin can do this.", tAprTap:"Tap your own OT cell to send a change request to the admin.",
+  myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Staff", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
+  pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin",
   rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead",
   rqDup:"A request for this day is already waiting. Sending again replaces it.", rqErrPick:"Choose the new OT hours.", rqErrBy:"Enter your name so the admin knows who asked.", rqSame:"That is the same as now. Choose different hours.", tReq:"Request sent. The admin will approve or reject it.",
@@ -397,7 +430,9 @@ const TX = {
   tDel:"Blok OT dipadam", tCopy:v=>`${v}j disalin. Ketik petak kosong untuk tampal. Tekan Esc atau ketik luar papan untuk berhenti.`, tRm:n=>`${n} dibuang`, rmQ:"Buang?", tSample:"Contoh dimuatkan (Disember 2026)", tClr:"Bulan dikosongkan", tHol:"Cuti disimpan", person:"Person",
   copyPrev:m=>`⧉ Salin dari ${m}`, copyQ:"Tekan lagi untuk ganti bulan ini", tCopied:(a,b,n)=>`Disalin ${a} → ${b}: ${n} blok OT. Ubah sikit dan siap.`, noSrc:m=>`${m} tiada OT untuk disalin.`, pick:"Jam OT:", pickWs:"Status kerja:", wsName:{W:"Hari bekerja",O:"Hari cuti (OFF)",R:"Hari rehat (REST)"}, ovTip:n=>`${n} pekerja grup ini OT hari ini`, ovN:n=>`${n} hari semua OT`, kPend:"Permohonan menunggu", kOv2:"Hari bertindih", chT:"OT Harian", chS:"Jam OT dirancang bagi setiap hari dalam bulan (grup yang dipapar di papan)", chPeak:"Puncak", chAvg:"Purata / hari kerja", chTip:(d,h,n)=>`${d}: ${h}j · ${n} pekerja`, rqMini:"Permohonan perubahan", rqSee:"Buka", qPh:"Cari pekerja",
   mOpen:"Buka pekerja ini di", mCal:"Kalendar Kuda", mPlan:"Plan vs Actual", mRen:"Tukar nama", mDel:"Buang dari papan", renQ:"Nama baru",
-  adminIn:"Log masuk admin", adminOn:"Admin", adminOut:"Keluar admin", viewOnly:"Lihat sahaja", lockT:"Perlu kebenaran admin", lockP:"Hanya admin boleh ubah papan secara terus. Untuk ubah OT anda, ketik petak OT dan hantar permohonan.", login:"Log masuk", loginT:"Log masuk admin", loginP:"Masukkan ID dan kata laluan admin.", uid:"ID admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi",
+  adminIn:"Log masuk", adminOn:"Admin", adminOut:"Log keluar", viewOnly:"Lihat sahaja", lockT:"Log masuk untuk membuat perubahan", lockP:"Staf hanya boleh ubah OT sendiri selepas log masuk dengan Staff ID. Status kerja, grup dan staf diubah oleh admin.", login:"Log masuk", loginT:"Log masuk", loginP:"Staf: guna Staff ID anda (dalam demo ini, nama anda, cth. Person A). Manager: guna ID admin.", uid:"Staff ID / ID Admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi", stOn:"Staf", stTip:"Log masuk sebagai staf. Anda hanya boleh ubah OT sendiri. Tamat selepas 5 minit tanpa aktiviti.", tStIn:n=>`Selamat datang, ${n}. Anda hanya boleh ubah baris OT sendiri.`, tStOut:"Telah log keluar.", tStIdle:"Log keluar selepas 5 minit tanpa aktiviti.", tNotYours:n=>`Anda hanya boleh ubah baris sendiri (${n}).`, tAdmOnly:"Hanya admin boleh buat ini.", tAprTap:"Ketik petak OT anda untuk hantar permohonan kepada admin.",
+  myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Staf", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
+  pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin",
   rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk",
   rqDup:"Sudah ada permohonan untuk hari ini. Hantar semula akan menggantikannya.", rqErrPick:"Pilih jam OT baru.", rqErrBy:"Masukkan nama supaya admin tahu siapa yang mohon.", rqSame:"Itu sama seperti sekarang. Pilih jam lain.", tReq:"Permohonan dihantar. Admin akan lulus atau tolak.",
@@ -460,19 +495,42 @@ const IDLE = 180;
 let admin = false, idleLeft = IDLE, idleT = null;
 try { const u = +sessionStorage.getItem("otb-admin-until"); if (u > Date.now()) { admin = true; idleLeft = Math.round((u - Date.now()) / 1000); } } catch (e) {}
 function paintAdmin() {
-  document.body.classList.toggle("view", !admin);
-  const mm = `${Math.floor(idleLeft / 60)}:${pad(idleLeft % 60)}`;
+  document.body.classList.toggle("view", !admin); document.body.classList.toggle("staff", !!me);
+  const mm = t => `${Math.floor(t / 60)}:${pad(t % 60)}`, P = typeof meP === "function" ? meP() : null;
   $("adm").innerHTML = admin
-    ? `<span class="badge" title="${X.tIn}"><i></i>${X.adminOn} · ${mm} ${X.left}</span><button class="alt" type="button" id="aOut">${X.adminOut}</button>`
+    ? `<button class="alt" type="button" id="accOpen">${X.accBtn}</button><span class="badge" title="${X.tIn}"><i></i>${X.adminOn} · ${mm(idleLeft)} ${X.left}</span><button class="alt" type="button" id="aOut">${X.adminOut}</button>`
+    : P ? `<span class="badge st" title="${X.stTip}"><i></i>👤 ${esc(P.name)} · ${mm(sIdle)}</span><button class="alt" type="button" id="pwOpen">🔑 ${X.myPw}</button><button class="alt" type="button" id="sOut">${X.adminOut}</button>`
     : `<span class="lockbar">🔒 ${X.viewOnly}</span><button type="button" id="aIn">${X.adminIn}</button>`;
 }
-function startAdmin() { admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); const n = pend().length; render(); toast(X.tIn + (n ? " " + X.tPend(n) : "")); }
+function startAdmin() { if (me) { me = null; clearInterval(sT); try { sessionStorage.removeItem("otb-staff"); } catch (e) {} } admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); const n = pend().length; render(); toast(X.tIn + (n ? " " + X.tPend(n) : "")); }
 function stopAdmin(msg) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); } catch (e) {} closePop(); render(); toast(msg || X.tOut); }
 function tick() { if (!admin) return; idleLeft--; if (idleLeft <= 0) return stopAdmin(X.tIdle); try { sessionStorage.setItem("otb-admin-until", Date.now() + idleLeft * 1000); } catch (e) {} paintAdmin(); }
 function poke() { if (admin) { idleLeft = IDLE; } }
 ["pointerdown", "keydown", "wheel"].forEach(ev => document.addEventListener(ev, poke, {passive: true}));
 if (admin) { clearInterval(idleT); idleT = setInterval(tick, 1000); }
-function can() { if (admin) return true; openModal("mLock"); return false; }
+// ---------- staff accounts (demo: Staff ID = name, default password "1") ----------
+const SIDLE = 300, DEF_PW = "1";
+let me = null, sIdle = SIDLE, sT = null;
+try { const v = JSON.parse(sessionStorage.getItem("otb-staff") || "null"); if (v && v.until > Date.now()) { me = v.pid; sIdle = Math.round((v.until - Date.now()) / 1000); } } catch (e) {}
+function hsh(str) { let h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7; for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0"); }
+function acc(pid) { if (!S.acc) S.acc = {}; return S.acc[pid] || (S.acc[pid] = {}); }
+function sidOf(P) { const a = S.acc && S.acc[P.id]; return (a && a.sid) || P.name; }
+function pwOk(P, pw) { const a = S.acc && S.acc[P.id]; return a && a.h ? a.h === hsh(P.id + ":" + pw) : pw === DEF_PW; }
+function setPw(P, pw) { const a = acc(P.id); if (pw === null) delete a.h; else a.h = hsh(P.id + ":" + pw); save(); }
+function meP() { return me && S.people.find(p => p.id === me); }
+function apr() { return S.apr !== false; }                 // default: staff changes need approval
+function startStaff(P) {
+  if (admin) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); } catch (e) {} }
+  me = P.id; sIdle = SIDLE; acc(P.id).at = Date.now(); save(); sTick(); clearInterval(sT); sT = setInterval(sTick, 1000);
+  render(); toast(X.tStIn(P.name));
+}
+function stopStaff(msg) { me = null; clearInterval(sT); try { sessionStorage.removeItem("otb-staff"); } catch (e) {} closePop(); render(); toast(msg || X.tStOut); }
+function sTick() { if (!me) return; if (!meP()) return stopStaff(); sIdle--; if (sIdle <= 0) return stopStaff(X.tStIdle); try { sessionStorage.setItem("otb-staff", JSON.stringify({pid: me, until: Date.now() + sIdle * 1000})); } catch (e) {} paintAdmin(); }
+["pointerdown", "keydown", "wheel"].forEach(ev => document.addEventListener(ev, () => { if (me) sIdle = SIDLE; }, {passive: true}));
+if (me) { clearInterval(sT); sT = setInterval(sTick, 1000); }
+// can(): admin-only actions. canOT(pid): change OT of this person (admin, or the logged-in staff member for their own row).
+function can() { if (admin) return true; if (me) { toast(X.tAdmOnly); return false; } openModal("mLock"); return false; }
+function canOT(pid) { if (admin || (me && me === pid)) return true; if (me) { const P = meP(); toast(X.tNotYours(P ? P.name : "")); return false; } openModal("mLock"); return false; }
 function openModal(id) { $(id).classList.add("on"); if (id === "mLogin") { $("lErr").textContent = ""; $("uid").value = ""; $("pwd").value = ""; setTimeout(() => $("uid").focus(), 50); } else if (id === "mLock") setTimeout(() => $("lockLogin").focus(), 50); }
 let loginBack = false;
 function closeModal() { document.querySelectorAll(".modal").forEach(m => m.classList.remove("on")); }
@@ -480,11 +538,17 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-mclose]") || e.target.classList.contains("modal")) closeModal();
   if (e.target.closest("#aIn") || e.target.closest("#lockLogin")) { loginBack = $("mReqs").classList.contains("on"); closeModal(); openModal("mLogin"); }
   if (e.target.closest("#aOut")) stopAdmin();
+  if (e.target.closest("#sOut")) stopStaff();
+  if (e.target.closest("#accOpen")) openAcc();
+  if (e.target.closest("#pwOpen")) openPw();
 });
 $("loginForm").onsubmit = e => {
   e.preventDefault();
-  if ($("uid").value.trim() === "1" && $("pwd").value === "1") { const back = loginBack; loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); }
-  else { $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus(); }
+  const id = $("uid").value.trim(), pw = $("pwd").value, back = loginBack;
+  if (id === "1" && pw === "1") { loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); return; }
+  const P = S.people.find(p => sidOf(p).toLowerCase() === id.toLowerCase());
+  if (P && pwOk(P, pw)) { loginBack = false; closeModal(); startStaff(P); if (back) openReqs(); return; }
+  $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus();
 };
 
 // ---------- render ----------
@@ -507,7 +571,8 @@ function render() {
     for (const P of mem) {
       let pH = 0, pN = 0, rowOt = "", rh = ""; shown++;
       const show = !q || P.name.toLowerCase().includes(q); if (show) vis++;
-      rh += `<tr class="wsr"><th class="nm" rowspan="2"><span class="pn" role="button" tabindex="0" data-pm="${P.id}">${esc(P.name)}</span></th>`;
+      const mine = me === P.id;
+      rh += `<tr class="wsr${mine ? " mine" : ""}"><th class="nm" rowspan="2"><span class="pn" role="button" tabindex="0" data-pm="${P.id}">${esc(P.name)}</span></th>`;
       for (const D of days) { const w = wsOf(P.id, D.k); rh += `<td class="wsc ${cls(D)}" data-p="${P.id}" data-k="${D.k}" title="${X.wsName[w]}"><span class="st st${w}" data-ws="${w}" data-p="${P.id}" data-k="${D.k}">${w}</span></td>`; }
       days.forEach((D, i) => {
         const v = S.ot[`${P.id}|${D.k}`];
@@ -516,7 +581,7 @@ function render() {
         rowOt += `<td class="cell ${cls(D)}${rq ? " req" : ""}" data-p="${P.id}" data-k="${D.k}"${rq ? ` title="${esc(X.lgRq)}: ${esc(hTxt(rq.cur))} → ${esc(hTxt(rq.want))}"` : ""}>${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : ""}</td>`;
       });
       if (pN) ppl++; gH += pH; gN += pN;
-      rh += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr">${rowOt}</tr>`;
+      rh += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr${mine ? " mine" : ""}">${rowOt}</tr>`;
       if (show) gh += rh;
     }
     const lim = Math.max(2, mem.length), gSum = gt.reduce((a, b) => a + b.h, 0), ov = mem.length ? gt.filter(t => t.n >= lim).length : 0;
@@ -538,11 +603,11 @@ function render() {
   $("hlist").innerHTML = list.length ? list.map(D => `<li><span class="dt">${D.d} ${X.MN[m].slice(0, 3)} (${X.WD[D.w]})</span><span>${esc(D.hol)}</span>${D.w === 0 ? `<span class="tag">${X.sun}</span>` : D.w === 6 ? `<span class="tag">${X.sat}</span>` : ""}</li>`).join("") : `<li style="color:var(--mute)">${X.noHol}</li>`;
   $("hol").value = holText();
   const pv = prevYM(); if (!cpArm) $("copyPrev").textContent = X.copyPrev(`${X.MN[pv.m].slice(0, 3)} ${pv.y}`);
-  const np = pend().length;
+  const np = pend().filter(r => !me || r.p === me).length;
   $("rqBtn").innerHTML = `🔔 ${X.rqBtn}${np ? `<span class="nb">${np}</span>` : ""}`; $("rqBtn").classList.toggle("hot", !!(np && admin));
   $("sumBtn").textContent = X.sumBtn;
   $("kPend").textContent = np; $("kcPend").classList.toggle("hot", np > 0);
-  const pl = pend().sort((a, b) => b.at - a.at);
+  const pl = pend().filter(r => !me || r.p === me).sort((a, b) => b.at - a.at);
   $("rqMini").innerHTML = pl.length ? pl.slice(0, 4).map(r => { const P = S.people.find(p => p.id === r.p); return `<div class="rqm2" role="button" tabindex="0" data-rqo="1"><b>${esc(P ? P.name : X.rqGone)}</b><span>${fmtD(r.k)} · ${hTxt(r.cur)} → ${hTxt(r.want)}</span></div>`; }).join("") + (pl.length > 4 ? `<p class="hint">+${pl.length - 4}</p>` : "") : `<p class="hint">${X.rqEmpty}</p>`;
   paintAdmin();
 }
@@ -604,7 +669,15 @@ document.addEventListener("pointermove", e => {
   if (!drag) return;
   if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
   if (!drag.moved) {
-    if (!admin) { drag = null; return void can(); }
+    if (!admin) {
+      const okStaff = me && !apr() && drag.kind === "ot" && (!drag.from || drag.from.p === me);
+      if (!okStaff) {
+        const d0 = drag; drag = null;
+        if (d0.kind !== "ot" || !me) return void can();
+        if (d0.from && d0.from.p !== me) return void canOT(d0.from.p);
+        return void (d0.from ? openReq(d0.from) : toast(X.tAprTap));
+      }
+    }
     drag.moved = true; closePop();
     const g = document.createElement("span"); g.className = (drag.kind === "ot" ? "chip" : `wchip st${drag.val}`) + " ghost"; g.textContent = drag.kind === "ot" ? drag.val + "h" : drag.val;
     document.body.append(g); drag.ghost = g; if (drag.from) drag.el.style.opacity = .3;
@@ -626,9 +699,17 @@ document.addEventListener("pointerup", () => {
   if (d.tgt) d.tgt.classList.remove("tgt");
   if (!d.moved) {
     if (!d.from) return;                               // tap on palette: nothing
-    if (!admin) { if (d.kind === "ot") openReq(d.from); else can(); return; }   // viewer: tap a block = request a change
+    if (!admin) {                                      // staff: own block only; viewer: asked to log in
+      if (d.kind !== "ot") return void can();
+      if (!canOT(d.from.p)) return;
+      if (apr()) return void openReq(d.from);
+    }
     if (d.kind === "ot") openPop(d.from, d.el, "edit"); else openPop(d.from, d.el, "ws");
     return;
+  }
+  if (d.kind === "ot" && !admin) {                     // staff in direct mode: drops only on their own row
+    if (d.tgt && d.tgt.dataset.p !== me) { canOT(d.tgt.dataset.p); return render(); }
+    if (!d.tgt && !d.trash) return render();
   }
   if (d.kind === "ot") {
     if (d.trash && d.from) { delete S.ot[`${d.from.p}|${d.from.k}`]; toast(X.tDel); }
@@ -672,11 +753,15 @@ document.addEventListener("click", e => {
   const pw = e.target.closest(".pw"); if (pw && popAt) { setWs(popAt.p, popAt.k, pw.dataset.w); save(); closePop(); render(); return; }
   const c = e.target.closest("td.cell"), wc = e.target.closest("td.wsc");
   if (pasteVal) {
+    if (c && !c.querySelector(".chip") && !admin && c.dataset.p !== me) { canOT(c.dataset.p); return; }
     if (c && !c.querySelector(".chip")) { S.ot[`${c.dataset.p}|${c.dataset.k}`] = pasteVal; save(); render(); document.querySelectorAll("td.cell").forEach(x => x.classList.add("paste")); return; }
     if (!c) stopPaste();
   }
   if (popAt && !e.target.closest(".pop") && !e.target.closest(".chip") && !c && !wc) closePop();
-  if (c && !c.querySelector(".chip")) { if (admin) openPop({p: c.dataset.p, k: c.dataset.k}, c, "new"); else openReq({p: c.dataset.p, k: c.dataset.k}); }
+  if (c && !c.querySelector(".chip")) {
+    const at = {p: c.dataset.p, k: c.dataset.k};
+    if (admin) openPop(at, c, "new"); else if (canOT(at.p)) { if (apr()) openReq(at); else openPop(at, c, "new"); }
+  }
   else if (wc && !e.target.closest(".st") && can()) openPop({p: wc.dataset.p, k: wc.dataset.k}, wc, "ws");
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closePop(); closeMenu(); closeModal(); stopPaste(); } });
@@ -816,10 +901,12 @@ function openReq(at) {
   closePop(); rqAt = at;
   const cur = S.ot[`${at.p}|${at.k}`] || 0, ex = pendMap()[`${at.p}|${at.k}`];
   rqPick = ex ? ex.want : null;
-  let me = ""; try { me = localStorage.getItem("otb:me") || ""; } catch (e) {}
+  let nm = ""; try { nm = localStorage.getItem("otb:me") || ""; } catch (e) {}
+  const SP = meP(); if (SP) nm = SP.name;
+  $("rqBy").readOnly = !!SP;
   $("rqWho").textContent = `${P.name} · ${fmtD(at.k)}`;
   $("rqNow").textContent = hTxt(cur);
-  $("rqWhy").value = ex ? ex.why : ""; $("rqBy").value = ex ? ex.by : me;
+  $("rqWhy").value = ex ? ex.why : ""; $("rqBy").value = SP ? SP.name : ex ? ex.by : nm;
   $("rqErr").textContent = ex ? X.rqDup : "";
   paintPick(); openModal("mReq");
 }
@@ -847,7 +934,8 @@ function larkMsg(r) {
     r.why ? `${X.lkWhy}: ${r.why}` : null, `${X.lkBy}: ${r.by} · ${fmtT(r.at)}`, `${X.lkLink}: ${link("#req")}`].filter(Boolean).join("\n");
 }
 function paintReqs() {
-  const P0 = pend(), H0 = R.filter(r => r.st !== "p");
+  const mine = r => !me || r.p === me;                  // staff see only their own requests
+  const P0 = pend().filter(mine), H0 = R.filter(r => r.st !== "p" && mine(r));
   const list = (rqTab === "p" ? P0.sort((a, b) => a.at - b.at) : H0.sort((a, b) => (b.done || b.at) - (a.done || a.at)));
   $("rqTabs").innerHTML = `<button type="button" data-tab="p" class="${rqTab === "p" ? "on" : ""}">${X.rqP} (${P0.length})</button><button type="button" data-tab="h" class="${rqTab === "h" ? "on" : ""}">${X.rqH} (${H0.length})</button>`;
   $("rqCopyAll").hidden = rqTab !== "p" || !P0.length;
@@ -881,6 +969,49 @@ document.addEventListener("click", e => {
 });
 $("rqCopyAll").onclick = () => copyTxt(pend().map(larkMsg).join("\n\n"), X.tLark);
 $("rqBtn").onclick = openReqs;
+
+// ---------- staff accounts panel (admin) + change my password (staff) ----------
+function openAcc() { if (!can()) return; $("accErr").textContent = ""; paintAcc(); openModal("mAcc"); }
+function paintAcc() {
+  $("accApr").checked = apr();
+  let h = `<thead><tr><th>${X.accName}</th><th>${X.accSid}</th><th>${X.accPw}</th><th>${X.accLast}</th></tr></thead><tbody>`;
+  for (const G of S.groups) {
+    const mem = S.people.filter(P => P.g === G.id); if (!mem.length) continue;
+    h += `<tr class="gh"><td colspan="4">${esc(G.name)}</td></tr>`;
+    for (const P of mem) {
+      const a = (S.acc && S.acc[P.id]) || {};
+      h += `<tr><td>${esc(P.name)}</td><td><input data-sid="${P.id}" value="${esc(sidOf(P))}" aria-label="${X.accSid} ${esc(P.name)}"></td>`
+        + `<td><div class="pws"><span class="tagd${a.h ? " c" : ""}">${a.h ? X.accCus : X.accDef}</span><input type="password" data-npw="${P.id}" placeholder="${X.accNewPh}" autocomplete="new-password" aria-label="${X.accNewPh} ${esc(P.name)}"><button type="button" data-pset="${P.id}">${X.accSet}</button><button type="button" class="alt" data-preset="${P.id}">↺ ${X.accReset}</button></div></td>`
+        + `<td>${a.at ? fmtT(a.at) : X.accNever}</td></tr>`;
+    }
+  }
+  $("accTbl").innerHTML = h + "</tbody>";
+}
+$("accApr").addEventListener("change", e => { if (!admin) return; S.apr = e.target.checked; save(); render(); });
+document.addEventListener("change", e => {
+  const i = e.target.closest && e.target.closest("[data-sid]"); if (!i || !admin) return;
+  const P = S.people.find(p => p.id === i.dataset.sid), v = i.value.trim();
+  if (!v) { $("accErr").textContent = X.eSidEmpty; i.value = sidOf(P); return; }
+  if (v.toLowerCase() === "1" || S.people.some(o => o.id !== P.id && sidOf(o).toLowerCase() === v.toLowerCase())) { $("accErr").textContent = X.eSidDup; i.value = sidOf(P); return; }
+  const a = acc(P.id); if (v === P.name) delete a.sid; else a.sid = v; save(); $("accErr").textContent = ""; toast(X.tSidSaved);
+});
+document.addEventListener("click", e => {
+  const st = e.target.closest("[data-pset]"), rs = e.target.closest("[data-preset]");
+  if (!st && !rs) return; if (!can()) return;
+  const P = S.people.find(p => p.id === (st || rs).dataset[st ? "pset" : "preset"]);
+  if (rs) { setPw(P, null); paintAcc(); toast(X.tAccReset(P.name)); return; }
+  const v = document.querySelector(`[data-npw="${P.id}"]`).value;
+  if (v.length < 4) { $("accErr").textContent = X.ePwShort; return; }
+  setPw(P, v); $("accErr").textContent = ""; paintAcc(); toast(X.tAccSet(P.name));
+});
+function openPw() { const P = meP(); if (!P) return; $("pwWho").textContent = `${P.name} · ${X.accSid}: ${sidOf(P)}`; ["pwCur", "pwNew", "pwNew2"].forEach(i => $(i).value = ""); $("pwErr").textContent = ""; openModal("mPw"); setTimeout(() => $("pwCur").focus(), 50); }
+$("pwForm").onsubmit = e => {
+  e.preventDefault(); const P = meP(); if (!P) return closeModal();
+  if (!pwOk(P, $("pwCur").value)) return void ($("pwErr").textContent = X.ePwCur);
+  if ($("pwNew").value.length < 4) return void ($("pwErr").textContent = X.ePwShort);
+  if ($("pwNew").value !== $("pwNew2").value) return void ($("pwErr").textContent = X.ePwMatch);
+  setPw(P, $("pwNew").value); closeModal(); toast(X.tPwOk);
+};
 
 // ---------- summary for management ----------
 function payOf(h, t) {   // Revised MJG9-14 (same as Plan vs Actual): round down, minimum 1 h
@@ -918,7 +1049,7 @@ function wkLbl(W) { const a = W[0].d, b = W[W.length - 1].d; return `${a === b ?
 function dayList(a) { return a.length ? a.map(d => `${d} ${X.MN[S.m].slice(0, 3)}`).join(", ") : X.none; }
 function openSum() {
   const s = summ(), mon = `${X.MN[s.m]} ${s.y}`, T = s.T, now = new Date();
-  let h = `<div class="sumh"><div><div class="crumb">OT Hub · ME · Manufacturing Engineering</div><h3>${X.sumT} · ${mon}</h3><small>${X.sumGen} ${now.getDate()} ${X.MN[now.getMonth()].slice(0, 3)} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}</small></div>`
+  let h = `<div class="sumh"><div><div class="crumb">Linergy Power (Prototype) · OT Hub · ME</div><h3>${X.sumT} · ${mon}</h3><small>${X.sumGen} ${now.getDate()} ${X.MN[now.getMonth()].slice(0, 3)} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}</small></div>`
     + `<div class="act noprint"><button type="button" id="sumPrint">${X.sPrint}</button><button class="alt" type="button" id="sumLark">${X.sLark}</button><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div></div>`;
   h += `<div class="kpis"><div class="kpi"><small>${X.kH}</small><b>${T.h}h</b></div><div class="kpi"><small>${X.kN}</small><b>${T.n}</b></div><div class="kpi"><small>${X.kP}</small><b>${T.ppl} / ${T.staff}</b></div>`
     + `<div class="kpi${T.ov ? " w" : ""}"><small>${X.kOv}</small><b>${T.ov}</b></div><div class="kpi${T.gap ? " w" : ""}"><small>${X.kGap}</small><b>${T.gap}</b></div><div class="kpi${s.rq.p ? " w" : ""}"><small>${X.kRq}</small><b>${s.rq.p}</b></div></div>`;
@@ -939,7 +1070,7 @@ function openSum() {
   $("sumBody").innerHTML = h; openModal("mSum");
 }
 function sumText() {
-  const s = summ(), T = s.T, L = [`📋 ${X.sumT} · ${X.MN[s.m]} ${s.y} · ME`, `${X.kH}: ${T.h}h · ${X.kN}: ${T.n} · ${X.kP}: ${T.ppl}/${T.staff}`];
+  const s = summ(), T = s.T, L = [`📋 ${X.sumT} · ${X.MN[s.m]} ${s.y} · ME (Linergy Power · prototype)`, `${X.kH}: ${T.h}h · ${X.kN}: ${T.n} · ${X.kP}: ${T.ppl}/${T.staff}`];
   for (const g of s.groups) {
     L.push("", `▸ ${g.G.name}: ${g.h}h (${g.n} ${X.kN})`);
     for (const r of g.rows) L.push(`  • ${r.P.name}: ${r.h}h / ${r.n} ${r.n === 1 ? X.day : X.days}`);
