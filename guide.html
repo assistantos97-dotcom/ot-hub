@@ -24,6 +24,22 @@ ol.steps span{color:var(--mute);font-size:14px}
 .note{margin-top:12px;padding:10px 14px;border-left:4px solid var(--accent);background:var(--soft);border-radius:0 8px 8px 0;font-size:14px}
 .open{display:inline-flex;margin-top:14px;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:8px;background:var(--pri);color:var(--priInk)}
 pre{font:12px/1.5 var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;margin:10px 0 0}
+.role{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:16px}
+.role .rc{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.rc.u{background:#0f7a4a1a;color:var(--ok)}.rc.a{background:var(--priSoft);color:var(--pri)}
+.sym{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.sym li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sym li:last-child{border-bottom:0}
+.sw{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 6px;border-radius:5px;font-weight:700;font-size:12px;border:1px solid var(--line)}
+.sw.ot{background:var(--ot);color:var(--otInk);border-color:transparent}.sw.we{background:var(--we)}.sw.ph{background:var(--ph);color:var(--phInk)}
+.sw.ov{background:#f59e0b33;color:var(--warn);box-shadow:inset 0 0 0 2px #f59e0b;border-color:transparent}
+.sw.rq{background:var(--card);outline:2px dashed #f59e0b;outline-offset:-4px}
+.sw.hi{width:18px;min-width:18px;height:18px;border-radius:50%;background:var(--phInk);color:#fff;border:0;font-size:10px}
+.sw.W{background:#c9f1cf;color:#13532a}.sw.O{background:#fbd0d6;color:#8a1c2a}.sw.R{background:#fbecb0;color:#6b5200}
+:root[data-theme=dark] .sw.W{background:#1d4a2b;color:#a6efb9}:root[data-theme=dark] .sw.O{background:#56202a;color:#ffb3bd}:root[data-theme=dark] .sw.R{background:#4f4111;color:#ffe48a}
+.faq{display:grid;gap:8px}.faq details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--soft)}
+.faq summary{font-weight:600;font-size:14px}.faq p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.sub2{font-size:14px;font-weight:700;margin:20px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 @media(max-width:820px){.doc{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
 </style>
 </head>
@@ -33,11 +49,26 @@ pre{font:12px/1.5 var(--mono);background:var(--soft);border:1px solid var(--line
   <div class="doc">
     <nav class="toc" aria-label="Contents">
       <p data-g="contents"></p>
+      <a href="#board" data-g="boardName"></a>
       <a href="#calendar" data-g="calName"></a>
       <a href="#plan" data-g="planName"></a>
       <a href="#data" data-g="dataName"></a>
     </nav>
     <div style="display:grid;gap:16px">
+      <section class="card sec" id="board">
+        <h2><span data-g="boardName"></span><span class="tagp" data-g="tag0"></span></h2>
+        <p class="lead" data-g="boardLead"></p>
+        <h3 class="role"><span class="rc u" data-g="rU"></span><span data-g="rUT"></span></h3>
+        <ol class="steps" id="userSteps"></ol>
+        <h3 class="role"><span class="rc a" data-g="rA"></span><span data-g="rAT"></span></h3>
+        <ol class="steps" id="admSteps"></ol>
+        <p class="note" data-g="admNote"></p>
+        <p class="sub2" data-g="symT"></p>
+        <ul class="sym" id="sym"></ul>
+        <p class="sub2" data-g="faqT"></p>
+        <div class="faq" id="faq"></div>
+        <a class="open" href="./" data-g="boardOpen"></a>
+      </section>
       <section class="card sec" id="calendar">
         <h2><span data-g="calName"></span><span class="tagp" data-g="tag1"></span></h2>
         <p class="lead" data-g="calLead"></p>
@@ -67,7 +98,30 @@ OT          Ali    20:00                   ...  61</pre>
 <script>
 {
 const G = {
- en: {contents:"Contents", calName:"Horse Calendar", planName:"Plan vs Actual", dataName:"Copying data from Excel", tag1:"Roster → PNG", tag2:"Hours & RM",
+ en: {boardName:"OT Planning Board", tag0:"Plan the month", rU:"Staff", rA:"Manager / Admin", rUT:"For staff: view your OT and ask for changes", rAT:"For managers: plan OT, approve requests, report",
+  boardLead:"One board shows the whole month's OT for each group. Everyone can view it. Only the admin can change it; staff send change requests.",
+  user:[["Open the board","Open the OT Hub link (for example from Lark). You do not need to log in to view."],
+        ["Find your name","Use the Group list to show only your group. Use ‹ › next to the month to change month."],
+        ["Read your row","Top row = work status (W work, O off, R rest). Bottom row = yellow OT blocks; the number is OT hours. Your monthly total is on the right."],
+        ["Ask for a change","Tap the OT cell on that day → choose the new hours (or No OT) → write a short reason → type your name → Send request. The cell gets an orange dashed border while it waits."],
+        ["Tell your manager","Open 🔔 Requests → Copy for Lark on your request → paste it to your manager in Lark."],
+        ["Check the answer","Open 🔔 Requests → History. Approved changes are already on the board; Rejected ones are not."]],
+  adm:[["Log in as admin","Press Admin login and enter the admin ID and password (ask the system owner). Admin mode ends after 3 minutes with no activity; press Exit admin when done."],
+       ["Prepare the month","Use ‹ › to pick the month. Press Copy from (last month) to start from last month's pattern, then adjust. Clear month removes all OT of the month (tap twice)."],
+       ["Set up groups and staff","+ New group creates a group. The + on a group header adds staff. Tap a staff name to Rename or Remove."],
+       ["Place OT","Drag a 2h/3h/4h/8h/11h block onto a day, or tap an empty cell and choose the hours. Tap a block to change hours, Copy or Delete. Drag a block sideways to move it, or onto 'Drop here to delete'."],
+       ["Change work status","Drag W / OFF / REST onto a status cell, or tap the cell and choose."],
+       ["Check cover","Look at each Group total row. An orange day means everyone in the group is on OT that day: move someone to another day so OT is spread out."],
+       ["Handle requests","A red number on 🔔 Requests means staff are waiting. Open it and press Approve (the board updates) or Reject."],
+       ["Report","Press 📋 Summary for hours, weekly totals and cover check. Use Print / Save PDF for management or Copy for Lark for a quick text."]],
+  admNote:"Tap a staff name → Horse Calendar or Plan vs Actual to open that person's month in the other tools.",
+  symT:"Colours and symbols", sym:[["ot","3","OT block: number = OT hours"],["W","W","Working day"],["O","O","Off day (usually Saturday)"],["R","R","Rest day (usually Sunday)"],["we","","Weekend column"],["ph","","Public holiday column"],["hi","!","Public holiday: tap the red dot for its name"],["ov","3p","Group total: everyone in the group on OT that day"],["rq","","Change request waiting for admin"]],
+  faqT:"Common questions", faq:[["I cannot drag or change anything.","You are in View only mode. Staff: tap the cell and send a request. Managers: press Admin login first."],
+    ["My manager did not see my request.","This is a prototype: requests are saved in the browser where they were sent. Use Copy for Lark to send it to your manager."],
+    ["My changes are gone.","Data is saved in this browser on this computer. Another browser or PC will not show it, and clearing browser data removes it."],
+    ["What does 'Copy from last month' do?","Each day takes the OT of the same weekday 4 (or 5) weeks earlier, so the weekly pattern stays. OT on public holidays is skipped."]],
+  boardOpen:"Open Planning Board",
+  contents:"Contents", calName:"Horse Calendar", planName:"Plan vs Actual", dataName:"Copying data from Excel", tag1:"Roster → PNG", tag2:"Hours & RM",
   calLead:"Turns the monthly roster into a horse-style calendar image for each staff member.",
   cal:[["Copy the roster in Excel","Select the Fieldname, Shiftcode, WorkStatus and OT rows (full rows are fine, hidden columns included) and press Ctrl+C."],
        ["Paste into the box","Open Horse Calendar and paste with Ctrl+V. Several people can be pasted at once."],
@@ -88,7 +142,30 @@ const G = {
   planOpen:"Open Plan vs Actual",
   dataLead:"Both tools read the same rows from the Excel roster. The first column holds the row label; dates are in the Fieldname row.",
   dataNote:"Data is kept only in the browser you use. Nothing is uploaded. Use dummy names when demonstrating."},
- ms: {contents:"Kandungan", calName:"Kalendar Kuda", planName:"Plan vs Actual", dataName:"Copy data dari Excel", tag1:"Jadual → PNG", tag2:"Jam & RM",
+ ms: {boardName:"Papan Perancangan OT", tag0:"Rancang sebulan", rU:"Staf", rA:"Manager / Admin", rUT:"Untuk staf: lihat OT anda dan mohon perubahan", rAT:"Untuk manager: rancang OT, lulus permohonan, laporan",
+  boardLead:"Satu papan tunjuk OT sebulan penuh bagi setiap grup. Semua orang boleh lihat. Hanya admin boleh ubah; staf hantar permohonan perubahan.",
+  user:[["Buka papan","Buka link OT Hub (contoh dari Lark). Tak perlu log masuk untuk lihat."],
+        ["Cari nama anda","Guna senarai Grup untuk tunjuk grup anda sahaja. Guna ‹ › di sebelah bulan untuk tukar bulan."],
+        ["Baca baris anda","Baris atas = status kerja (W kerja, O off, R rehat). Baris bawah = blok OT kuning; nombor ialah jam OT. Jumlah sebulan di sebelah kanan."],
+        ["Mohon perubahan","Ketik petak OT pada hari itu → pilih jam baru (atau Tiada OT) → tulis sebab ringkas → taip nama → Hantar permohonan. Petak bergaris putus oren semasa menunggu."],
+        ["Beritahu manager","Buka 🔔 Permohonan → Salin untuk Lark pada permohonan anda → tampal kepada manager dalam Lark."],
+        ["Semak keputusan","Buka 🔔 Permohonan → Sejarah. Yang Diluluskan sudah ada di papan; yang Ditolak tidak."]],
+  adm:[["Log masuk admin","Tekan Log masuk admin dan masukkan ID serta kata laluan admin (minta dari pemilik sistem). Mod admin tamat selepas 3 minit tanpa aktiviti; tekan Keluar admin bila siap."],
+       ["Sediakan bulan","Guna ‹ › untuk pilih bulan. Tekan Salin dari (bulan lepas) untuk mula dengan corak bulan lepas, kemudian ubah. Kosongkan bulan padam semua OT bulan itu (tekan dua kali)."],
+       ["Susun grup dan staf","+ Grup baru cipta grup. Butang + pada header grup tambah staf. Ketik nama staf untuk Tukar nama atau Buang."],
+       ["Letak OT","Heret blok 2j/3j/4j/8j/11j ke hari, atau ketik petak kosong dan pilih jam. Ketik blok untuk ubah jam, Salin atau Padam. Heret blok ke tepi untuk alih, atau ke 'Lepas di sini untuk padam'."],
+       ["Ubah status kerja","Heret W / OFF / REST ke petak status, atau ketik petak dan pilih."],
+       ["Semak liputan","Lihat baris Jumlah grup. Hari oren bermaksud semua ahli grup OT hari itu: alih seorang ke hari lain supaya OT disebar."],
+       ["Urus permohonan","Nombor merah pada 🔔 Permohonan bermaksud ada staf menunggu. Buka dan tekan Lulus (papan dikemas kini) atau Tolak."],
+       ["Laporan","Tekan 📋 Ringkasan untuk jam, jumlah mingguan dan semakan liputan. Guna Cetak / Simpan PDF untuk management atau Salin untuk Lark untuk teks ringkas."]],
+  admNote:"Ketik nama staf → Kalendar Kuda atau Plan vs Actual untuk buka bulan orang itu dalam alat lain.",
+  symT:"Warna dan simbol", sym:[["ot","3","Blok OT: nombor = jam OT"],["W","W","Hari bekerja"],["O","O","Hari off (biasanya Sabtu)"],["R","R","Hari rehat (biasanya Ahad)"],["we","","Lajur hujung minggu"],["ph","","Lajur cuti umum"],["hi","!","Cuti umum: ketik titik merah untuk nama cuti"],["ov","3p","Jumlah grup: semua ahli grup OT hari itu"],["rq","","Permohonan perubahan menunggu admin"]],
+  faqT:"Soalan lazim", faq:[["Saya tak boleh heret atau ubah apa-apa.","Anda dalam mod Lihat sahaja. Staf: ketik petak dan hantar permohonan. Manager: tekan Log masuk admin dahulu."],
+    ["Manager tak nampak permohonan saya.","Ini prototaip: permohonan disimpan dalam browser tempat ia dihantar. Guna Salin untuk Lark untuk hantar kepada manager."],
+    ["Perubahan saya hilang.","Data disimpan dalam browser di komputer ini. Browser atau PC lain tak akan nampak, dan padam data browser akan memadamnya."],
+    ["Apa fungsi 'Salin dari bulan lepas'?","Setiap hari ambil OT hari minggu yang sama 4 (atau 5) minggu sebelumnya, jadi corak mingguan kekal. OT pada cuti umum dilangkau."]],
+  boardOpen:"Buka Papan Perancangan",
+  contents:"Kandungan", calName:"Kalendar Kuda", planName:"Plan vs Actual", dataName:"Copy data dari Excel", tag1:"Jadual → PNG", tag2:"Jam & RM",
   calLead:"Tukar jadual bulanan kepada gambar kalendar kuda untuk setiap pekerja.",
   cal:[["Copy jadual dalam Excel","Pilih baris Fieldname, Shiftcode, WorkStatus dan OT (boleh copy baris penuh, termasuk lajur tersembunyi) dan tekan Ctrl+C."],
        ["Paste dalam kotak","Buka Kalendar Kuda dan paste dengan Ctrl+V. Boleh paste ramai orang sekali gus."],
@@ -116,11 +193,15 @@ function paint() {
   document.querySelectorAll("[data-g]").forEach(e => e.textContent = L[e.dataset.g]);
   document.getElementById("calSteps").innerHTML = steps(L.cal);
   document.getElementById("planSteps").innerHTML = steps(L.plan);
+  document.getElementById("userSteps").innerHTML = steps(L.user);
+  document.getElementById("admSteps").innerHTML = steps(L.adm);
+  document.getElementById("sym").innerHTML = L.sym.map(([c, t, d]) => `<li><span><span class="sw ${c}">${t}</span></span><span>${d}</span></li>`).join("");
+  document.getElementById("faq").innerHTML = L.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 }
 document.addEventListener("hub:lang", paint);
 paint();
 const links = [...document.querySelectorAll(".toc a")];
-function mark() { const h = location.hash || "#calendar"; links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === h)); }
+function mark() { const h = location.hash || "#board"; links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === h)); }
 addEventListener("hashchange", mark); mark();
 }
 </script>

@@ -180,7 +180,7 @@ table.sx tr.gt td{font-weight:800;border-top:2px solid var(--ink)}
 }
 </style>
 </head>
-<body data-page="board">
+<body data-page="board" data-help="guide.html#board">
 <header id="hub"></header><script src="hub.js"></script>
 <main>
   <section class="card">
@@ -800,26 +800,26 @@ function openSum() {
   const s = summ(), mon = `${X.MN[s.m]} ${s.y}`, T = s.T, now = new Date();
   let h = `<div class="sumh"><div><div class="crumb">OT Hub · ME · Manufacturing Engineering</div><h3>${X.sumT} · ${mon}</h3><small>${X.sumGen} ${now.getDate()} ${X.MN[now.getMonth()].slice(0, 3)} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}</small></div>`
     + `<div class="act noprint"><button type="button" id="sumPrint">${X.sPrint}</button><button class="alt" type="button" id="sumLark">${X.sLark}</button><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div></div>`;
-  h += `<div class="kpis"><div class="kpi"><small>${X.kH}</small><b>${T.h}h</b></div><div class="kpi"><small>${X.kN}</small><b>${T.n}</b></div><div class="kpi"><small>${X.kP}</small><b>${T.ppl} / ${T.staff}</b></div><div class="kpi"><small>${X.kRM}</small><b>${rm(T.rm)}</b></div>`
+  h += `<div class="kpis"><div class="kpi"><small>${X.kH}</small><b>${T.h}h</b></div><div class="kpi"><small>${X.kN}</small><b>${T.n}</b></div><div class="kpi"><small>${X.kP}</small><b>${T.ppl} / ${T.staff}</b></div>`
     + `<div class="kpi${T.ov ? " w" : ""}"><small>${X.kOv}</small><b>${T.ov}</b></div><div class="kpi${T.gap ? " w" : ""}"><small>${X.kGap}</small><b>${T.gap}</b></div><div class="kpi${s.rq.p ? " w" : ""}"><small>${X.kRq}</small><b>${s.rq.p}</b></div></div>`;
-  h += `<h4>${X.hStaff}</h4><table class="sx"><thead><tr><th>${X.staff}</th><th>${X.cDays}</th><th>${X.cHrs}</th><th>${X.cW}</th><th>${X.cO}</th><th>${X.cPH}</th><th>${X.cRM}</th></tr></thead><tbody>`;
-  const row = (c, n, a, b, d, e, f, g) => `<tr class="${c}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${d}</td><td>${e}</td><td>${f}</td><td>${g}</td></tr>`;
+  h += `<h4>${X.hStaff}</h4><table class="sx"><thead><tr><th>${X.staff}</th><th>${X.cDays}</th><th>${X.cHrs}</th><th>${X.cW}</th><th>${X.cO}</th><th>${X.cPH}</th></tr></thead><tbody>`;
+  const row = (c, n, a, b, d, e, f) => `<tr class="${c}"><td>${n}</td><td>${a}</td><td>${b}</td><td>${d}</td><td>${e}</td><td>${f}</td></tr>`;
   for (const g of s.groups) {
-    h += `<tr class="gh"><td colspan="7">${esc(g.G.name)}</td></tr>`;
-    for (const r of g.rows) h += row("", esc(r.P.name), r.n, r.h + "h", r.hw, r.ho, r.hp, rm(r.rm));
-    h += row("sb", X.subT, g.n, g.h + "h", g.hw, g.ho, g.hp, rm(g.rm));
+    h += `<tr class="gh"><td colspan="6">${esc(g.G.name)}</td></tr>`;
+    for (const r of g.rows) h += row("", esc(r.P.name), r.n, r.h + "h", r.hw, r.ho, r.hp);
+    h += row("sb", X.subT, g.n, g.h + "h", g.hw, g.ho, g.hp);
   }
   const all = f => s.groups.reduce((a, g) => a + g[f], 0);
-  h += row("gt", X.grand, T.n, T.h + "h", all("hw"), all("ho"), all("hp"), rm(T.rm)) + `</tbody></table>`;
+  h += row("gt", X.grand, T.n, T.h + "h", all("hw"), all("ho"), all("hp")) + `</tbody></table>`;
   h += `<h4>${X.hWeek}</h4><table class="sx"><thead><tr><th>${X.wk}</th>${s.groups.map(g => `<th>${esc(g.G.name)}</th>`).join("")}<th>${X.grand}</th></tr></thead><tbody>`;
   s.weeks.forEach((W, i) => { const v = s.groups.map(g => g.wk[i]); h += `<tr><td>${wkLbl(W)}</td>${v.map(x => `<td>${x}h</td>`).join("")}<td><b>${v.reduce((a, b) => a + b, 0)}h</b></td></tr>`; });
   h += `</tbody></table><h4>${X.hCov}</h4><div class="cov">`;
   for (const g of s.groups) h += `<div class="cg"><b>${esc(g.G.name)}</b><div class="ln"><span>${X.ovL}</span><span>${dayList(g.ov)}</span></div><div class="ln"><span>${X.gapL}</span><span>${dayList(g.gap)}</span></div></div>`;
-  h += `</div><p class="hint">${X.rqStat(s.rq.p, s.rq.a, s.rq.r)}</p><p class="hint">${X.rmNote}</p>`;
+  h += `</div><p class="hint">${X.rqStat(s.rq.p, s.rq.a, s.rq.r)}</p>`;
   $("sumBody").innerHTML = h; openModal("mSum");
 }
 function sumText() {
-  const s = summ(), T = s.T, L = [`📋 ${X.sumT} · ${X.MN[s.m]} ${s.y} · ME`, `${X.kH}: ${T.h}h · ${X.kN}: ${T.n} · ${X.kP}: ${T.ppl}/${T.staff} · ${X.kRM}: ${rm(T.rm)}`];
+  const s = summ(), T = s.T, L = [`📋 ${X.sumT} · ${X.MN[s.m]} ${s.y} · ME`, `${X.kH}: ${T.h}h · ${X.kN}: ${T.n} · ${X.kP}: ${T.ppl}/${T.staff}`];
   for (const g of s.groups) {
     L.push("", `▸ ${g.G.name}: ${g.h}h (${g.n} ${X.kN})`);
     for (const r of g.rows) L.push(`  • ${r.P.name}: ${r.h}h / ${r.n} ${r.n === 1 ? X.day : X.days}`);

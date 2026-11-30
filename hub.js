@@ -11,7 +11,7 @@
         board: ["OT Planning <b>Board</b>", "Arrange OT for the whole month. Drag blocks between staff and days; public holidays and weekends are marked."],
         calendar: ["Horse <b>Calendar</b>", "Paste the roster from Excel and get a horse-style calendar PNG for each person."],
         plan: ["OT <b>Plan vs Actual</b>", "Paste the roster, key in actual OT hours, and compare hours and RM against the plan."],
-        guide: ["User <b>Guide</b>", "Step-by-step instructions for the Horse Calendar and Plan vs Actual."]
+        guide: ["User <b>Guide</b>", "Step-by-step instructions for the Planning Board (staff and managers), Horse Calendar and Plan vs Actual."]
       }
     },
     ms: {
@@ -21,7 +21,7 @@
         board: ["Papan Perancangan <b>OT</b>", "Susun OT untuk sebulan penuh. Heret blok antara pekerja dan hari; cuti umum dan hujung minggu ditanda."],
         calendar: ["Kalendar <b>Kuda</b>", "Paste jadual dari Excel dan dapat kalendar kuda PNG untuk setiap orang."],
         plan: ["OT <b>Plan vs Actual</b>", "Paste jadual, isi jam OT sebenar, dan banding jam serta RM dengan plan."],
-        guide: ["<b>Panduan</b> Pengguna", "Langkah demi langkah untuk Kalendar Kuda dan Plan vs Actual."]
+        guide: ["<b>Panduan</b> Pengguna", "Langkah demi langkah untuk Papan Perancangan (staf dan manager), Kalendar Kuda dan Plan vs Actual."]
       }
     }
   };
