@@ -402,6 +402,13 @@ tr.grp .nm{color:var(--pri)}
     <div class="accw"><table class="sx acc" id="accTbl"></table></div>
     <p class="err" id="accErr"></p><p class="hint" data-t="accNote"></p></div>
 </div>
+<div class="modal" id="mEd" role="dialog" aria-modal="true" aria-labelledby="mEdT">
+  <form class="mbox" id="edForm"><h3 id="mEdT" data-t="edT"></h3><p class="hint" data-t="edP"></p>
+    <label><span data-t="edName"></span><input id="edName" maxlength="60" autocomplete="off"></label>
+    <label><span data-t="edSid"></span><input id="edSid" maxlength="20" autocomplete="off"></label>
+    <p class="err" id="edErr"></p>
+    <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="edSave"></button></div></form>
+</div>
 <div class="modal" id="mPw" role="dialog" aria-modal="true" aria-labelledby="mPwT">
   <form class="mbox" id="pwForm"><h3 id="mPwT" data-t="pwT"></h3><p id="pwWho"></p>
     <label><span data-t="pwCur"></span><input id="pwCur" type="password" autocomplete="current-password"></label>
@@ -445,9 +452,9 @@ const TX = {
   staff:"Staff", total:"Total", dtot:"Daily total", gtot:"Group total", day:"day", days:"days", noHol:"No public holidays in this month.", sun:"Falls on Sunday: check replacement holiday", sat:"Falls on Saturday",
   tDel:"OT block deleted", tCopy:v=>`Copied ${v}h. Tap empty cells to paste. Press Esc or tap outside the board to stop.`, tRm:n=>`${n} removed`, rmQ:"Remove?", tSample:"Sample plan loaded (December 2026)", tClr:"Month cleared", tHol:"Holidays saved", person:"Person",
   copyPrev:m=>`⧉ Copy from ${m}`, copyQ:"Tap again to replace this month", tCopied:(a,b,n)=>`Copied ${a} → ${b}: ${n} OT blocks. Adjust and you are done.`, noSrc:m=>`${m} has no OT to copy.`, pick:"OT hours:", pickWs:"Work status:", wsName:{W:"Working day",O:"Off day",R:"Rest day"}, ovTip:n=>`${n} staff from this group on OT this day`, ovN:n=>`${n} day${n>1?"s":""} all on OT`, kPend:"Pending requests", kOv2:"Overlap days", chT:"Daily OT", chS:"OT hours planned for each day of the month (groups shown on the board)", chPeak:"Peak", chAvg:"Avg / working day", chTip:(d,h,n)=>`${d}: ${h}h · ${n} staff`, rqMini:"Change requests", rqSee:"Open", qPh:"Search staff",
-  mOpen:"Open this person in", mCal:"Horse Calendar", mPlan:"Plan vs Actual", mRen:"Rename", mDel:"Remove from board", mRenLock:"Rename / remove: admin only", renQ:"New name",
+  mOpen:"Open this person in", mCal:"Horse Calendar", mPlan:"Plan vs Actual", mRen:"Edit name & Staff ID", mDel:"Remove from board", mRenLock:"Edit name & ID / remove: admin only", renQ:"New name",
   adminIn:"Log in", adminOn:"Admin", adminOut:"Log out", viewOnly:"View only", lockT:"Log in to make changes", lockP:"Staff can change only their own OT after logging in with their Staff ID. Work status, groups and staff are changed by the admin.", login:"Log in", loginT:"Log in", loginP:"Staff: use your Staff ID number (shown under your name, e.g. 1001). In this demo your name also works (e.g. Person A; capital or small letters both work, but keep the space). Managers: use the admin ID.", uid:"Staff ID / Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left", stOn:"Staff", stTip:"Logged in as staff. You can change only your own OT. Ends after 5 minutes without activity.", tStIn:n=>`Welcome, ${n}. You can change only your own OT row.`, tStOut:"Logged out.", tStIdle:"Logged out after 5 minutes without activity.", tNotYours:n=>`You can only change your own row (${n}).`, tAdmOnly:"Only the admin can do this.", tAprTap:"Tap your own OT cell to send a change request to the admin.",
-  myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Staff", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
+  myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Name", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", edT:"Edit staff name & Staff ID", edP:"Only the admin can change these. The Staff ID is used to log in; the name must not be the same as another staff member\u2019s.", edName:"Name", edSid:"Staff ID", edSave:"Save", eNameEmpty:"Name cannot be empty.", tEdSaved:n=>`Saved: ${n}.`, tNameSaved:"Name saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
   rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
@@ -471,9 +478,9 @@ const TX = {
   staff:"Pekerja", total:"Jumlah", dtot:"Jumlah harian", gtot:"Jumlah grup", day:"hari", days:"hari", noHol:"Tiada cuti umum bulan ini.", sun:"Jatuh hari Ahad: semak cuti ganti", sat:"Jatuh hari Sabtu",
   tDel:"Blok OT dipadam", tCopy:v=>`${v}j disalin. Ketik petak kosong untuk tampal. Tekan Esc atau ketik luar papan untuk berhenti.`, tRm:n=>`${n} dibuang`, rmQ:"Buang?", tSample:"Contoh dimuatkan (Disember 2026)", tClr:"Bulan dikosongkan", tHol:"Cuti disimpan", person:"Person",
   copyPrev:m=>`⧉ Salin dari ${m}`, copyQ:"Tekan lagi untuk ganti bulan ini", tCopied:(a,b,n)=>`Disalin ${a} → ${b}: ${n} blok OT. Ubah sikit dan siap.`, noSrc:m=>`${m} tiada OT untuk disalin.`, pick:"Jam OT:", pickWs:"Status kerja:", wsName:{W:"Hari bekerja",O:"Hari cuti (OFF)",R:"Hari rehat (REST)"}, ovTip:n=>`${n} pekerja grup ini OT hari ini`, ovN:n=>`${n} hari semua OT`, kPend:"Permohonan menunggu", kOv2:"Hari bertindih", chT:"OT Harian", chS:"Jam OT dirancang bagi setiap hari dalam bulan (grup yang dipapar di papan)", chPeak:"Puncak", chAvg:"Purata / hari kerja", chTip:(d,h,n)=>`${d}: ${h}j · ${n} pekerja`, rqMini:"Permohonan perubahan", rqSee:"Buka", qPh:"Cari pekerja",
-  mOpen:"Buka pekerja ini di", mCal:"Kalendar Kuda", mPlan:"Plan vs Actual", mRen:"Tukar nama", mDel:"Buang dari papan", mRenLock:"Tukar nama / buang: admin sahaja", renQ:"Nama baru",
+  mOpen:"Buka pekerja ini di", mCal:"Kalendar Kuda", mPlan:"Plan vs Actual", mRen:"Ubah nama & Staff ID", mDel:"Buang dari papan", mRenLock:"Ubah nama & ID / buang: admin sahaja", renQ:"Nama baru",
   adminIn:"Log masuk", adminOn:"Admin", adminOut:"Log keluar", viewOnly:"Lihat sahaja", lockT:"Log masuk untuk membuat perubahan", lockP:"Staf hanya boleh ubah OT sendiri selepas log masuk dengan Staff ID. Status kerja, grup dan staf diubah oleh admin.", login:"Log masuk", loginT:"Log masuk", loginP:"Staf: guna nombor Staff ID anda (tertera di bawah nama, cth. 1001). Dalam demo ini nama juga boleh (cth. Person A; huruf besar atau kecil sama sahaja, tapi jarak mesti ada). Manager: guna ID admin.", uid:"Staff ID / ID Admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi", stOn:"Staf", stTip:"Log masuk sebagai staf. Anda hanya boleh ubah OT sendiri. Tamat selepas 5 minit tanpa aktiviti.", tStIn:n=>`Selamat datang, ${n}. Anda hanya boleh ubah baris OT sendiri.`, tStOut:"Telah log keluar.", tStIdle:"Log keluar selepas 5 minit tanpa aktiviti.", tNotYours:n=>`Anda hanya boleh ubah baris sendiri (${n}).`, tAdmOnly:"Hanya admin boleh buat ini.", tAprTap:"Ketik petak OT anda untuk hantar permohonan kepada admin.",
-  myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Staf", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
+  myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Nama", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", edT:"Ubah nama & Staff ID staf", edP:"Hanya admin boleh ubah ini. Staff ID diguna untuk log masuk; nama tidak boleh sama dengan staf lain.", edName:"Nama", edSid:"Staff ID", edSave:"Simpan", eNameEmpty:"Nama tidak boleh kosong.", tEdSaved:n=>`Disimpan: ${n}.`, tNameSaved:"Nama disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
   rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
@@ -569,6 +576,11 @@ function ensureIds() {                                  // every staff member ge
 }
 const nmId = P => `${P.name} (ID ${sidOf(P)})`;
 // names are also accepted at login (demo), so two staff may not share a name, and a name may not equal another person's Staff ID
+const cleanNm = v => String(v).trim().replace(/\s+/g, " ");
+function badName(v, pid) { return !v ? X.eNameEmpty : nameTaken(v, pid) ? X.tNameDup(v) : ""; }
+function badSid(v, pid) { return !v ? X.eSidEmpty : (nid(v) === "1" || S.people.some(o => o.id !== pid && (nid(sidOf(o)) === nid(v) || nid(o.name) === nid(v)))) ? X.eSidDup : ""; }
+let edP = null;
+function openEdit(P) { if (!admin) return void can(); edP = P.id; $("edName").value = P.name; $("edSid").value = sidOf(P); $("edErr").textContent = ""; openModal("mEd"); setTimeout(() => $("edName").focus(), 50); }
 const nameTaken = (v, pid) => S.people.some(o => o.id !== pid && (nid(o.name) === nid(v) || nid(sidOf(o)) === nid(v))) || nid(v) === "1";
 function pwOk(P, pw) { const a = S.acc && S.acc[P.id]; return a && a.h ? a.h === hsh(P.id + ":" + pw) : pw === DEF_PW; }
 function setPw(P, pw) { const a = acc(P.id); if (pw === null) delete a.h; else a.h = hsh(P.id + ":" + pw); save(); }
@@ -872,15 +884,7 @@ document.addEventListener("click", e => {
   }
   else if (go === "ren") {
     closeMenu(); if (!admin) return void can();
-    const span = document.querySelector(`[data-pm="${P.id}"]`); span.contentEditable = "true"; span.focus();
-    const sel = getSelection(), rg = document.createRange(); rg.selectNodeContents(span); sel.removeAllRanges(); sel.addRange(rg);
-    const done = () => {
-      span.contentEditable = "false"; const v = span.textContent.trim().replace(/\s+/g, " ");
-      if (v && v !== P.name && nameTaken(v, P.id)) { render(); return toast(X.tNameDup(v)); }
-      P.name = v || P.name; save(); render();
-    };
-    span.addEventListener("blur", done, {once: true});
-    span.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); span.blur(); } });
+    openEdit(P);
   }
   else if (go === "del") {
     if (!can()) return closeMenu();
@@ -1178,15 +1182,30 @@ function paintAcc() {
     h += `<tr class="gh"><td colspan="4">${esc(G.name)}</td></tr>`;
     for (const P of mem) {
       const a = (S.acc && S.acc[P.id]) || {};
-      h += `<tr><td>${esc(P.name)}</td><td><input data-sid="${P.id}" value="${esc(sidOf(P))}" aria-label="${X.accSid} ${esc(P.name)}"></td>`
+      h += `<tr><td><input data-snm="${P.id}" value="${esc(P.name)}" aria-label="${X.accName}"></td><td><input data-sid="${P.id}" value="${esc(sidOf(P))}" aria-label="${X.accSid} ${esc(P.name)}"></td>`
         + `<td><div class="pws"><span class="tagd${a.h ? " c" : ""}">${a.h ? X.accCus : X.accDef}</span><input type="password" data-npw="${P.id}" placeholder="${X.accNewPh}" autocomplete="new-password" aria-label="${X.accNewPh} ${esc(P.name)}"><button type="button" data-pset="${P.id}">${X.accSet}</button><button type="button" class="alt" data-preset="${P.id}">↺ ${X.accReset}</button></div></td>`
         + `<td>${a.at ? fmtT(a.at) : X.accNever}</td></tr>`;
     }
   }
   $("accTbl").innerHTML = h + "</tbody>";
 }
+$("edForm").onsubmit = e => {
+  e.preventDefault(); if (!admin) return void can();
+  const P = S.people.find(p => p.id === edP); if (!P) return closeModal();
+  const nm = cleanNm($("edName").value), sd = $("edSid").value.trim();
+  const er = badName(nm, P.id) || badSid(sd, P.id);
+  if (er) { $("edErr").textContent = er; return; }
+  P.name = nm; acc(P.id).sid = sd; save(); closeModal(); render(); toast(X.tEdSaved(nmId(P)));
+};
+["edName", "edSid"].forEach(id => $(id).addEventListener("input", () => { $("edErr").textContent = ""; }));
 $("accApr").addEventListener("change", e => { if (!admin) return; S.apr = e.target.checked; save(); render(); });
 document.addEventListener("change", e => {
+  const nmI = e.target.closest && e.target.closest("[data-snm]");
+  if (nmI && admin) {
+    const P = S.people.find(p => p.id === nmI.dataset.snm), v = cleanNm(nmI.value), er = v === P.name ? "" : badName(v, P.id);
+    if (er) { $("accErr").textContent = er; nmI.value = P.name; return; }
+    P.name = v; nmI.value = v; save(); render(); $("accErr").textContent = ""; return toast(X.tNameSaved);
+  }
   const i = e.target.closest && e.target.closest("[data-sid]"); if (!i || !admin) return;
   const P = S.people.find(p => p.id === i.dataset.sid), v = i.value.trim();
   if (!v) { $("accErr").textContent = X.eSidEmpty; i.value = sidOf(P); return; }
