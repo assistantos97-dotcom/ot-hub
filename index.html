@@ -159,6 +159,11 @@ body.view td.cell{cursor:pointer}
 td.cell.req{outline:2px dashed #f59e0b;outline-offset:-4px}
 td.cell.mvto .pchip{display:inline-flex;white-space:nowrap;align-items:center;gap:2px;padding:1px 5px;border-radius:6px;border:1.5px dashed #f59e0b;color:#f59e0b;font-weight:700;font-size:11px;background:transparent;cursor:help}
 .lmv{color:#f59e0b;font-weight:700}
+.rqi .idp{color:var(--pri);font-weight:700}
+.rqday{margin:0 0 6px;font-weight:600}
+.psid{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.2px;margin-top:1px}
+tr.mine .psid{color:var(--pri)}
+.rqwho{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--soft,rgba(127,127,127,.12));border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:13px}.rqwho b{font-size:14px}.rqwho .idp{font-weight:700;color:var(--pri)}
 td.cell.mvfrom .chip{box-shadow:0 0 0 2px #f59e0b}
 .badge.wait{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid #f59e0b;cursor:pointer}
 .rqmv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:14px}.rqmv b{white-space:nowrap}
@@ -371,13 +376,13 @@ tr.grp .nm{color:var(--pri)}
 <div class="ntfp" id="ntfP"><div class="nh"><h4 id="ntfT"></h4><button class="alt" type="button" id="ntfAll"></button><button class="alt" type="button" id="ntfX" aria-label="Close">✕</button></div><div id="ntfL"></div><div class="nf"><label><input type="checkbox" id="ntfOs"> <span id="ntfOsL"></span></label><br><span id="ntfNote"></span></div></div>
 
 <div class="modal" id="mReq" role="dialog" aria-modal="true" aria-labelledby="mReqT">
-  <form class="mbox" id="reqForm"><h3 id="mReqT" data-t="rqT"></h3><p id="rqWho"></p>
+  <form class="mbox" id="reqForm"><h3 id="mReqT" data-t="rqT"></h3><div class="rqwho" id="rqWho"></div><p id="rqDay" class="rqday"></p>
     <div class="rqmv" id="rqMvRow" hidden><span data-t="rqMvL"></span><b id="rqMvFrom"></b><span>→</span><b id="rqMvTo"></b></div>
     <div id="rqHrs"><div class="rqrow"><span data-t="rqCur"></span><b id="rqNow"></b></div>
     <div class="rqlbl" data-t="rqNew"></div>
     <div class="pnew" id="rqPick"><button type="button" class="chip pk rk rk0" data-rh="0" data-t="rqNone"></button><button type="button" class="chip pk rk" data-rh="1">1h</button><button type="button" class="chip pk rk" data-rh="2">2h</button><button type="button" class="chip pk rk" data-rh="3">3h</button><button type="button" class="chip pk rk" data-rh="4">4h</button><button type="button" class="chip pk rk" data-rh="5">5h</button><button type="button" class="chip pk rk" data-rh="8">8h</button><button type="button" class="chip pk rk" data-rh="11">11h</button></div></div>
     <label><span id="rqWhyL" data-t="rqWhyL"></span><textarea id="rqWhy" maxlength="200" rows="2"></textarea></label>
-    <label><span data-t="rqByL"></span><input id="rqBy" maxlength="40" autocomplete="name"></label>
+    <label id="rqByW"><span data-t="rqByL"></span><input id="rqBy" maxlength="40" autocomplete="name"></label>
     <p class="err" id="rqErr"></p>
     <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="rqSend"></button></div>
     <p class="hint" style="text-align:right;margin-top:10px"><a href="#" id="rqAdm" data-t="rqAdm"></a></p>
@@ -441,11 +446,11 @@ const TX = {
   tDel:"OT block deleted", tCopy:v=>`Copied ${v}h. Tap empty cells to paste. Press Esc or tap outside the board to stop.`, tRm:n=>`${n} removed`, rmQ:"Remove?", tSample:"Sample plan loaded (December 2026)", tClr:"Month cleared", tHol:"Holidays saved", person:"Person",
   copyPrev:m=>`⧉ Copy from ${m}`, copyQ:"Tap again to replace this month", tCopied:(a,b,n)=>`Copied ${a} → ${b}: ${n} OT blocks. Adjust and you are done.`, noSrc:m=>`${m} has no OT to copy.`, pick:"OT hours:", pickWs:"Work status:", wsName:{W:"Working day",O:"Off day",R:"Rest day"}, ovTip:n=>`${n} staff from this group on OT this day`, ovN:n=>`${n} day${n>1?"s":""} all on OT`, kPend:"Pending requests", kOv2:"Overlap days", chT:"Daily OT", chS:"OT hours planned for each day of the month (groups shown on the board)", chPeak:"Peak", chAvg:"Avg / working day", chTip:(d,h,n)=>`${d}: ${h}h · ${n} staff`, rqMini:"Change requests", rqSee:"Open", qPh:"Search staff",
   mOpen:"Open this person in", mCal:"Horse Calendar", mPlan:"Plan vs Actual", mRen:"Rename", mDel:"Remove from board", mRenLock:"Rename / remove: admin only", renQ:"New name",
-  adminIn:"Log in", adminOn:"Admin", adminOut:"Log out", viewOnly:"View only", lockT:"Log in to make changes", lockP:"Staff can change only their own OT after logging in with their Staff ID. Work status, groups and staff are changed by the admin.", login:"Log in", loginT:"Log in", loginP:"Staff: use your Staff ID (in this demo, your name, e.g. Person A; capital or small letters both work, but keep the space). Managers: use the admin ID.", uid:"Staff ID / Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left", stOn:"Staff", stTip:"Logged in as staff. You can change only your own OT. Ends after 5 minutes without activity.", tStIn:n=>`Welcome, ${n}. You can change only your own OT row.`, tStOut:"Logged out.", tStIdle:"Logged out after 5 minutes without activity.", tNotYours:n=>`You can only change your own row (${n}).`, tAdmOnly:"Only the admin can do this.", tAprTap:"Tap your own OT cell to send a change request to the admin.",
+  adminIn:"Log in", adminOn:"Admin", adminOut:"Log out", viewOnly:"View only", lockT:"Log in to make changes", lockP:"Staff can change only their own OT after logging in with their Staff ID. Work status, groups and staff are changed by the admin.", login:"Log in", loginT:"Log in", loginP:"Staff: use your Staff ID number (shown under your name, e.g. 1001). In this demo your name also works (e.g. Person A; capital or small letters both work, but keep the space). Managers: use the admin ID.", uid:"Staff ID / Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left", stOn:"Staff", stTip:"Logged in as staff. You can change only your own OT. Ends after 5 minutes without activity.", tStIn:n=>`Welcome, ${n}. You can change only your own OT row.`, tStOut:"Logged out.", tStIdle:"Logged out after 5 minutes without activity.", tNotYours:n=>`You can only change your own row (${n}).`, tAdmOnly:"Only the admin can do this.", tAprTap:"Tap your own OT cell to send a change request to the admin.",
   myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Staff", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
-  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`,
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:",
   nBtn:"Lark", nT:"Lark inbox (simulation)", nAll:"Mark all read", nEmpty:"No messages yet.", nOs:"Also show desktop notifications", nNote:"Demo only: no message is sent to the real Lark. In the real system, a Lark bot sends these to the manager and staff.", nSim:"SIMULATION", nBot:"OT Hub Bot", nNow:"now", nTo:"To", nAdm:"Admin / Manager",
   nReqT:"New OT change request", nMvT:"New request to move OT", nCanT:"Request cancelled by staff", nOkT:"Your OT request was approved", nNoT:"Your OT request was rejected",
   nOpen:"Open in OT Hub", nApprove:"Approve", nReject:"Reject", nOsDenied:"Desktop notifications are blocked in this browser.",
@@ -467,11 +472,11 @@ const TX = {
   tDel:"Blok OT dipadam", tCopy:v=>`${v}j disalin. Ketik petak kosong untuk tampal. Tekan Esc atau ketik luar papan untuk berhenti.`, tRm:n=>`${n} dibuang`, rmQ:"Buang?", tSample:"Contoh dimuatkan (Disember 2026)", tClr:"Bulan dikosongkan", tHol:"Cuti disimpan", person:"Person",
   copyPrev:m=>`⧉ Salin dari ${m}`, copyQ:"Tekan lagi untuk ganti bulan ini", tCopied:(a,b,n)=>`Disalin ${a} → ${b}: ${n} blok OT. Ubah sikit dan siap.`, noSrc:m=>`${m} tiada OT untuk disalin.`, pick:"Jam OT:", pickWs:"Status kerja:", wsName:{W:"Hari bekerja",O:"Hari cuti (OFF)",R:"Hari rehat (REST)"}, ovTip:n=>`${n} pekerja grup ini OT hari ini`, ovN:n=>`${n} hari semua OT`, kPend:"Permohonan menunggu", kOv2:"Hari bertindih", chT:"OT Harian", chS:"Jam OT dirancang bagi setiap hari dalam bulan (grup yang dipapar di papan)", chPeak:"Puncak", chAvg:"Purata / hari kerja", chTip:(d,h,n)=>`${d}: ${h}j · ${n} pekerja`, rqMini:"Permohonan perubahan", rqSee:"Buka", qPh:"Cari pekerja",
   mOpen:"Buka pekerja ini di", mCal:"Kalendar Kuda", mPlan:"Plan vs Actual", mRen:"Tukar nama", mDel:"Buang dari papan", mRenLock:"Tukar nama / buang: admin sahaja", renQ:"Nama baru",
-  adminIn:"Log masuk", adminOn:"Admin", adminOut:"Log keluar", viewOnly:"Lihat sahaja", lockT:"Log masuk untuk membuat perubahan", lockP:"Staf hanya boleh ubah OT sendiri selepas log masuk dengan Staff ID. Status kerja, grup dan staf diubah oleh admin.", login:"Log masuk", loginT:"Log masuk", loginP:"Staf: guna Staff ID anda (dalam demo ini, nama anda, cth. Person A; huruf besar atau kecil sama sahaja, tapi jarak mesti ada). Manager: guna ID admin.", uid:"Staff ID / ID Admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi", stOn:"Staf", stTip:"Log masuk sebagai staf. Anda hanya boleh ubah OT sendiri. Tamat selepas 5 minit tanpa aktiviti.", tStIn:n=>`Selamat datang, ${n}. Anda hanya boleh ubah baris OT sendiri.`, tStOut:"Telah log keluar.", tStIdle:"Log keluar selepas 5 minit tanpa aktiviti.", tNotYours:n=>`Anda hanya boleh ubah baris sendiri (${n}).`, tAdmOnly:"Hanya admin boleh buat ini.", tAprTap:"Ketik petak OT anda untuk hantar permohonan kepada admin.",
+  adminIn:"Log masuk", adminOn:"Admin", adminOut:"Log keluar", viewOnly:"Lihat sahaja", lockT:"Log masuk untuk membuat perubahan", lockP:"Staf hanya boleh ubah OT sendiri selepas log masuk dengan Staff ID. Status kerja, grup dan staf diubah oleh admin.", login:"Log masuk", loginT:"Log masuk", loginP:"Staf: guna nombor Staff ID anda (tertera di bawah nama, cth. 1001). Dalam demo ini nama juga boleh (cth. Person A; huruf besar atau kecil sama sahaja, tapi jarak mesti ada). Manager: guna ID admin.", uid:"Staff ID / ID Admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi", stOn:"Staf", stTip:"Log masuk sebagai staf. Anda hanya boleh ubah OT sendiri. Tamat selepas 5 minit tanpa aktiviti.", tStIn:n=>`Selamat datang, ${n}. Anda hanya boleh ubah baris OT sendiri.`, tStOut:"Telah log keluar.", tStIdle:"Log keluar selepas 5 minit tanpa aktiviti.", tNotYours:n=>`Anda hanya boleh ubah baris sendiri (${n}).`, tAdmOnly:"Hanya admin boleh buat ini.", tAprTap:"Ketik petak OT anda untuk hantar permohonan kepada admin.",
   myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Staf", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
-  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`,
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:",
   nBtn:"Lark", nT:"Peti Lark (simulasi)", nAll:"Tanda semua dibaca", nEmpty:"Belum ada mesej.", nOs:"Papar juga notifikasi desktop", nNote:"Demo sahaja: tiada mesej dihantar ke Lark sebenar. Dalam sistem sebenar, bot Lark hantar mesej ini kepada manager dan staf.", nSim:"SIMULASI", nBot:"Bot OT Hub", nNow:"baru", nTo:"Kepada", nAdm:"Admin / Manager",
   nReqT:"Permohonan ubah OT baru", nMvT:"Permohonan alih OT baru", nCanT:"Permohonan dibatalkan oleh staf", nOkT:"Permohonan OT anda diluluskan", nNoT:"Permohonan OT anda ditolak",
   nOpen:"Buka di OT Hub", nApprove:"Lulus", nReject:"Tolak", nOsDenied:"Notifikasi desktop disekat dalam browser ini.",
@@ -539,7 +544,7 @@ function paintAdmin() {
   const mm = t => `${Math.floor(t / 60)}:${pad(t % 60)}`, P = typeof meP === "function" ? meP() : null;
   $("adm").innerHTML = admin
     ? `<button class="alt" type="button" id="accOpen">${X.accBtn}</button><span class="badge" title="${X.tIn}"><i></i>${X.adminOn} · ${mm(idleLeft)} ${X.left}</span><button class="alt" type="button" id="aOut">${X.adminOut}</button>`
-    : P ? `<span class="badge st" title="${X.stTip}"><i></i>👤 ${esc(P.name)} · ${mm(sIdle)}</span>${(n => n ? `<button type="button" class="badge wait" id="myWait">${X.waitN(n)}</button>` : "")(pend().filter(r => r.p === P.id).length)}<button class="alt" type="button" id="pwOpen">🔑 ${X.myPw}</button><button class="alt" type="button" id="sOut">${X.adminOut}</button>`
+    : P ? `<span class="badge st" title="${X.stTip}"><i></i>👤 ${esc(P.name)} · ID ${esc(sidOf(P))} · ${mm(sIdle)}</span>${(n => n ? `<button type="button" class="badge wait" id="myWait">${X.waitN(n)}</button>` : "")(pend().filter(r => r.p === P.id).length)}<button class="alt" type="button" id="pwOpen">🔑 ${X.myPw}</button><button class="alt" type="button" id="sOut">${X.adminOut}</button>`
     : `<span class="lockbar">🔒 ${X.viewOnly}</span><button type="button" id="aIn">${X.adminIn}</button>`;
 }
 function startAdmin() { if (me) { me = null; clearInterval(sT); try { sessionStorage.removeItem("otb-staff"); } catch (e) {} } admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); const n = pend().length; render(); toast(X.tIn + (n ? " " + X.tPend(n) : "")); }
@@ -556,6 +561,13 @@ function hsh(str) { let h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7; for (let i = 0
 function acc(pid) { if (!S.acc) S.acc = {}; return S.acc[pid] || (S.acc[pid] = {}); }
 const nid = v => String(v).trim().toLowerCase();
 function sidOf(P) { const a = S.acc && S.acc[P.id]; return (a && a.sid) || P.name; }
+function ensureIds() {                                  // every staff member gets a Staff ID number (demo: 1001, 1002, ...)
+  let next = 1000, ch = false;
+  for (const P of S.people) { const v = +((S.acc && S.acc[P.id] || {}).sid); if (v > next) next = v; }
+  for (const P of S.people) { const a = acc(P.id); if (!a.sid) { a.sid = String(++next); ch = true; } }
+  if (ch) save();
+}
+const nmId = P => `${P.name} (ID ${sidOf(P)})`;
 function pwOk(P, pw) { const a = S.acc && S.acc[P.id]; return a && a.h ? a.h === hsh(P.id + ":" + pw) : pw === DEF_PW; }
 function setPw(P, pw) { const a = acc(P.id); if (pw === null) delete a.h; else a.h = hsh(P.id + ":" + pw); save(); }
 function meP() { return me && S.people.find(p => p.id === me); }
@@ -588,13 +600,14 @@ $("loginForm").onsubmit = e => {
   e.preventDefault();
   const id = $("uid").value.trim(), pw = $("pwd").value, back = loginBack;
   if (id === "1" && pw === "1") { loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); popUnread(); return; }
-  const P = S.people.find(p => nid(sidOf(p)) === nid(id));
+  const P = S.people.find(p => nid(sidOf(p)) === nid(id)) || S.people.find(p => nid(p.name) === nid(id));   // demo: the name also works
   if (P && pwOk(P, pw)) { loginBack = false; closeModal(); startStaff(P); if (back) openReqs(); popUnread(); return; }
   $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus();
 };
 
 // ---------- render ----------
 function render() {
+  ensureIds();
   const {y, m} = S, nd = new Date(y, m + 1, 0).getDate(), H = holidays();
   $("mTitle").textContent = `${X.MN[m]} ${y}`;
   const days = [];
@@ -612,9 +625,9 @@ function render() {
     gh += `<tr class="grp"><th class="nm"><span class="gname">${esc(G.name)}</span> <span class="gcnt">${mem.length}</span><button type="button" class="gadd" data-add="${G.id}" title="${X.addTo} ${esc(G.name)}" aria-label="${X.addTo} ${esc(G.name)}">+</button><button type="button" class="x gdel" data-gdel="${G.id}" title="${X.gDel}" aria-label="${X.gDel} ${esc(G.name)}">×</button></th><td class="grow" colspan="${days.length + 1}"></td></tr>`;
     for (const P of mem) {
       let pH = 0, pN = 0, rowOt = "", rh = ""; shown++;
-      const show = !q || P.name.toLowerCase().includes(q); if (show) vis++;
+      const show = !q || P.name.toLowerCase().includes(q) || sidOf(P).toLowerCase().includes(q); if (show) vis++;
       const mine = me === P.id;
-      rh += `<tr class="wsr${mine ? " mine" : ""}"><th class="nm" rowspan="2"><span class="pn" role="button" tabindex="0" data-pm="${P.id}">${esc(P.name)}</span></th>`;
+      rh += `<tr class="wsr${mine ? " mine" : ""}"><th class="nm" rowspan="2"><span class="pn" role="button" tabindex="0" data-pm="${P.id}">${esc(P.name)}</span><small class="psid">ID ${esc(sidOf(P))}</small></th>`;
       for (const D of days) { const w = wsOf(P.id, D.k); rh += `<td class="wsc ${cls(D)}" data-p="${P.id}" data-k="${D.k}" title="${X.wsName[w]}"><span class="st st${w}" data-ws="${w}" data-p="${P.id}" data-k="${D.k}">${w}</span></td>`; }
       days.forEach((D, i) => {
         const v = S.ot[`${P.id}|${D.k}`];
@@ -963,12 +976,16 @@ function openReq(at, preset) {
   rqPick = preset !== undefined ? preset : ex && !ex.mv ? ex.want : null;
   let nm = ""; try { nm = localStorage.getItem("otb:me") || ""; } catch (e) {}
   const SP = meP(); if (SP) nm = SP.name;
-  $("rqBy").readOnly = !!SP;
-  $("rqWho").textContent = `${P.name} · ${fmtD(at.k)}`;
+  $("rqBy").readOnly = !!SP; $("rqByW").style.display = SP ? "none" : "";
+  whoBox(P); $("rqDay").textContent = fmtD(at.k);
   $("rqNow").textContent = hTxt(cur);
   $("rqWhy").value = ex ? ex.why : ""; $("rqBy").value = SP ? SP.name : ex ? ex.by : nm;
   $("rqErr").textContent = ex ? X.rqDup : "";
   paintPick(); openModal("mReq");
+}
+function whoBox(P) {
+  const G = S.groups.find(g => g.id === P.g);
+  $("rqWho").innerHTML = `<span>${X.rqWhoL}</span><b>${esc(P.name)}</b><span class="idp">ID ${esc(sidOf(P))}</span>${G ? `<span class="gtag">${esc(G.name)}</span>` : ""}`;
 }
 function openMove(from, toK) {
   const P = S.people.find(p => p.id === from.p); if (!P) return;
@@ -976,7 +993,7 @@ function openMove(from, toK) {
   if (S.ot[`${from.p}|${toK}`]) return void toast(X.rqMvBusy);
   closePop(); rqAt = from; reqMode(toK); rqPick = h;
   const PM = pendMap(), ex = PM[`${from.p}|${from.k}`] || PM[`${from.p}|${toK}`], SP = meP();
-  $("rqWho").textContent = P.name;
+  whoBox(P); $("rqDay").textContent = ""; $("rqByW").style.display = SP ? "none" : "";
   $("rqMvFrom").textContent = `${fmtD(from.k)} (${h}h)`; $("rqMvTo").textContent = fmtD(toK);
   $("rqWhy").value = ex && ex.mv === toK ? ex.why : ""; $("rqBy").readOnly = !!SP; $("rqBy").value = SP ? SP.name : P.name;
   $("rqErr").textContent = ex ? X.rqMvDup : "";
@@ -994,7 +1011,7 @@ $("reqForm").onsubmit = e => {
     if (S.ot[`${rqAt.p}|${to}`]) return void ($("rqErr").textContent = X.rqMvBusy);
     const hit = r => r.st === "p" && r.p === rqAt.p && [r.k, r.mv].some(x => x && (x === rqAt.k || x === to));
     R = R.filter(r => !hit(r));
-    R.push({id: "r" + Date.now().toString(36), p: rqAt.p, k: rqAt.k, mv: to, cur, want: cur, why, by, at: Date.now(), st: "p"});
+    R.push({id: "r" + Date.now().toString(36), p: rqAt.p, sid: sidOf(S.people.find(x => x.id === rqAt.p)), k: rqAt.k, mv: to, cur, want: cur, why, by, at: Date.now(), st: "p"});
     const a = fmtD(rqAt.k), b = fmtD(to);
     saveR(); closeModal(); rqAt = null; reqMode(null); render(); toast(X.tMv(a, b));
     const nr = R[R.length - 1]; return void setTimeout(() => notify("admin", "rq", X.nMvT, reqBody(nr), nr.id), 700);
@@ -1004,7 +1021,7 @@ $("reqForm").onsubmit = e => {
   if (!by) { $("rqErr").textContent = X.rqErrBy; return $("rqBy").focus(); }
   try { localStorage.setItem("otb:me", by); } catch (e) {}
   R = R.filter(r => !(r.st === "p" && r.p === rqAt.p && (r.k === rqAt.k || r.mv === rqAt.k)));
-  R.push({id: "r" + Date.now().toString(36), p: rqAt.p, k: rqAt.k, cur, want: rqPick, why: $("rqWhy").value.trim(), by, at: Date.now(), st: "p"});
+  R.push({id: "r" + Date.now().toString(36), p: rqAt.p, sid: sidOf(S.people.find(x => x.id === rqAt.p)), k: rqAt.k, cur, want: rqPick, why: $("rqWhy").value.trim(), by, at: Date.now(), st: "p"});
   saveR(); closeModal(); rqAt = null; render(); toast(X.tReq);
   const nr = R[R.length - 1]; setTimeout(() => notify("admin", "rq", X.nReqT, reqBody(nr), nr.id), 700);
 };
@@ -1015,7 +1032,7 @@ let rqTab = "p";
 function openReqs() { rqTab = pend().length || !R.length ? "p" : "h"; paintReqs(); openModal("mReqs"); }
 function larkMsg(r) {
   const P = S.people.find(p => p.id === r.p), G = P && S.groups.find(g => g.id === P.g);
-  return [`🔔 ${X.lkT}`, `${X.lkStaff}: ${P ? P.name : "?"}${G ? ` (${G.name})` : ""}`, ...(r.mv ? [`${X.lkMv}: ${hTxt(r.want)} · ${fmtD(r.k)} → ${fmtD(r.mv)}`] : [`${X.lkDate}: ${fmtD(r.k)}`, `${X.lkChg}: ${hTxt(r.cur)} → ${hTxt(r.want)}`]),
+  return [`🔔 ${X.lkT}`, `${X.lkStaff}: ${P ? nmId(P) : "?"}${G ? ` · ${G.name}` : ""}`, ...(r.mv ? [`${X.lkMv}: ${hTxt(r.want)} · ${fmtD(r.k)} → ${fmtD(r.mv)}`] : [`${X.lkDate}: ${fmtD(r.k)}`, `${X.lkChg}: ${hTxt(r.cur)} → ${hTxt(r.want)}`]),
     r.why ? `${X.lkWhy}: ${r.why}` : null, `${X.lkBy}: ${r.by} · ${fmtT(r.at)}`, `${X.lkLink}: ${link("#req")}`].filter(Boolean).join("\n");
 }
 function paintReqs() {
@@ -1031,7 +1048,7 @@ function paintReqs() {
       ? (!admin && me === r.p ? `<button class="alt" type="button" data-rlark="${r.id}">⧉ ${X.rqLark}</button><button class="warn" type="button" data-rcan="${r.id}">✕ ${X.rqCan}</button>`
         : `<button class="alt" type="button" data-rlark="${r.id}">⧉ ${X.rqLark}</button><button class="warn" type="button" data-rno="${r.id}">✕ ${X.rqNo}</button><button type="button" data-rok="${r.id}"${P ? "" : " disabled"}>✓ ${X.rqOk}</button>`)
       : `<span class="pill ${r.st}">${r.st === "a" ? X.rqOkd : X.rqNod}</span><small>${fmtT(r.done || r.at)}</small>`;
-    return `<div class="rqi ${r.st}"><div class="rqm"><div><b>${esc(P ? P.name : X.rqGone)}</b>${G ? `<span class="gtag">${esc(G.name)}</span>` : ""}</div>`
+    return `<div class="rqi ${r.st}"><div class="rqm"><div><b>${esc(P ? P.name : X.rqGone)}</b>${P ? ` <small class="idp">ID ${esc(sidOf(P))}</small>` : ""}${G ? `<span class="gtag">${esc(G.name)}</span>` : ""}</div>`
       + (r.mv ? `<div class="rqd"><span class="chg">⏳ ${X.rqMvTxt(fmtD(r.k), `<b>${fmtD(r.mv)}</b>`, hTxt(r.want))}</span></div>`
         : `<div class="rqd">${fmtD(r.k)} · <span class="chg">${hTxt(r.cur)} → <b>${hTxt(r.want)}</b></span>${moved ? ` <span class="tag">${X.rqMoved(hTxt(now))}</span>` : ""}</div>`)
       + `${r.why ? `<div class="why">“${esc(r.why)}”</div>` : ""}<small>${X.rqByW} ${esc(r.by)} · ${fmtT(r.at)}</small></div><div class="rqa">${act}</div></div>`;
@@ -1095,7 +1112,7 @@ function popUnread() { const w = whoAmI(); const U = N.filter(x => x.to === w &&
 function hideCard(c) { c.classList.remove("on"); setTimeout(() => c.remove(), 350); }
 function reqBody(r) {
   const P = S.people.find(p => p.id === r.p);
-  return [`${X.lkStaff}: ${P ? P.name : "?"}`, r.mv ? `${X.lkMv}: ${hTxt(r.want)} · ${fmtD(r.k)} → ${fmtD(r.mv)}` : `${fmtD(r.k)}: ${hTxt(r.cur)} → ${hTxt(r.want)}`, r.why ? `${X.lkWhy}: ${r.why}` : ""].filter(Boolean).join("\n");
+  return [`${X.lkStaff}: ${P ? nmId(P) : "?"}`, r.mv ? `${X.lkMv}: ${hTxt(r.want)} · ${fmtD(r.k)} → ${fmtD(r.mv)}` : `${fmtD(r.k)}: ${hTxt(r.cur)} → ${hTxt(r.want)}`, r.why ? `${X.lkWhy}: ${r.why}` : ""].filter(Boolean).join("\n");
 }
 function decide(r, ok) {                                // shared by the Requests panel and the Lark card
   if (ok && r.mv) {                                    // move: source -> target (swap if the target got OT meanwhile)
@@ -1167,8 +1184,8 @@ document.addEventListener("change", e => {
   const i = e.target.closest && e.target.closest("[data-sid]"); if (!i || !admin) return;
   const P = S.people.find(p => p.id === i.dataset.sid), v = i.value.trim();
   if (!v) { $("accErr").textContent = X.eSidEmpty; i.value = sidOf(P); return; }
-  if (nid(v) === "1" || S.people.some(o => o.id !== P.id && nid(sidOf(o)) === nid(v))) { $("accErr").textContent = X.eSidDup; i.value = sidOf(P); return; }
-  const a = acc(P.id); if (v === P.name) delete a.sid; else a.sid = v; save(); $("accErr").textContent = ""; toast(X.tSidSaved);
+  if (nid(v) === "1" || S.people.some(o => o.id !== P.id && (nid(sidOf(o)) === nid(v) || nid(o.name) === nid(v)))) { $("accErr").textContent = X.eSidDup; i.value = sidOf(P); return; }
+  const a = acc(P.id); a.sid = v; save(); render(); $("accErr").textContent = ""; toast(X.tSidSaved);
 });
 document.addEventListener("click", e => {
   const st = e.target.closest("[data-pset]"), rs = e.target.closest("[data-preset]");
