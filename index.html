@@ -178,30 +178,122 @@ table.sx tr.gt td{font-weight:800;border-top:2px solid var(--ink)}
   table.sx tr,.cov .cg,.kpi{break-inside:avoid}
   @page{size:A4;margin:12mm}
 }
+/* v6: dashboard layout (sidebar shell, KPI cards, chart, pill blocks) */
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mpill{display:flex;align-items:center;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
+.mpill h2{margin:0;font-size:16px;font-weight:800;min-width:170px;text-align:center}
+.mpill button.ico{width:36px;height:36px;min-height:36px;border-radius:50%;padding:0;font-size:18px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.mpill button.ico:hover{border-color:var(--pri)}
+.topbar .dept{font-size:13px}
+.tb-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.tb-act button{border-radius:999px}
+.tb-act .adm{margin-left:0}
+.kpis-top{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.kc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.kc small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}
+.kc b{display:block;font-size:28px;font-weight:800;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+.kc i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--priSoft);color:var(--pri);border:1px solid var(--line);flex:none}
+.kc i svg{width:20px;height:20px}
+.kc.hot b{color:var(--warn)}.kc.hot i{color:var(--warn);background:#f59e0b1f}
+.mid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;align-items:start}
+.side-col{display:grid;gap:16px}
+.ch-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ch-h h2{margin:0;font-size:18px;font-weight:800}
+.ch-h .hint{margin:2px 0 0}
+.ch-k{display:flex;gap:8px;flex-wrap:wrap}
+.ch-k span{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.ch-k span b{color:var(--ink)}
+#chart svg{width:100%;height:auto;display:block}
+#chart text{fill:var(--mute);font:600 10px var(--font)}
+button.sm{min-height:30px;padding:0 12px;font-size:12.5px;border-radius:999px}
+.rqm2{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid #f59e0b;border-radius:12px;background:var(--soft);cursor:pointer;margin-top:8px}
+.rqm2:hover{border-color:var(--pri)}
+.rqm2 b{font-size:14px}.rqm2 span{font-size:12.5px;color:var(--mute)}
+.board{padding:16px 16px 14px}
+.board .pal{margin-top:0;padding-top:0;border-top:0}
+.board .pal button,.board .pal select{border-radius:999px}
+.grow{flex:1}
+.srch{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px;color:var(--mute)}
+.srch svg{width:16px;height:16px;flex:none}
+.srch input{border:0;background:transparent;min-height:38px;width:180px;padding:0 6px;font-size:14px}
+.srch input:focus-visible{outline:0}
+.srch:focus-within{border-color:var(--pri)}
+#gview{border-radius:999px}
+.pal2{margin:12px 0 12px;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.trash{border-radius:999px}
+.wrap{border-radius:14px;border:1px solid var(--line);background:var(--card)}
+th,td{border-right:1px solid var(--line)}
+thead th{background:var(--card)}
+.day{height:58px}
+.day .d{font-size:15px;font-weight:800}
+.day .w{font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.chip{border-radius:10px;background:var(--ot);color:var(--otInk);box-shadow:inset 0 0 0 1px var(--otLine);font-weight:800}
+td.cell .chip{border-radius:8px}
+.pal2 .chip{height:32px}
+td.cell:not(:has(.chip)):hover::before{content:"+";position:absolute;inset:6px 3px;display:grid;place-items:center;border-radius:8px;background:var(--soft);color:var(--mute);font-size:16px;font-weight:600;border:1px dashed var(--line2)}
+td.cell.req:not(:has(.chip)):hover::before{display:none}
+tr.grp th,tr.grp td{background:var(--priSoft)}
+tr.grp .nm{color:var(--pri)}
+.gadd{border-radius:8px}
+.st{border-radius:6px}
+.wchip{border-radius:10px;border:0}
+.legend{margin-top:12px}
+.hlist li{padding:8px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.hlist .dt{min-width:0}
+.menu,.pop,.mbox{border-radius:16px}
+@media(max-width:1200px){.kpis-top{grid-template-columns:repeat(3,minmax(0,1fr))}.mid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.kpis-top{grid-template-columns:repeat(2,minmax(0,1fr))}.kc b{font-size:22px}.srch input{width:120px}.mpill h2{min-width:130px;font-size:14px}}
 </style>
 </head>
 <body data-page="board" data-help="guide.html#board">
 <header id="hub"></header><script src="hub.js"></script>
 <main>
-  <section class="card">
-    <div class="bar">
-      <div class="mblock"><div class="month"><button class="alt ico" id="prev" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button class="alt ico" id="next" aria-label="Next month">›</button></div><div class="dept"><span data-t="dept"></span> <b>ME</b> · Manufacturing Engineering</div></div>
-      <div class="stats">
-        <div class="stat"><small data-t="sHrs"></small><b id="sHrs">0</b></div>
-        <div class="stat"><small data-t="sCnt"></small><b id="sCnt">0</b></div>
-        <div class="stat"><small data-t="sPpl"></small><b id="sPpl">0</b></div>
+  <div class="topbar">
+    <div class="mpill"><button class="ico" id="prev" type="button" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button class="ico" id="next" type="button" aria-label="Next month">›</button></div>
+    <div class="dept"><span data-t="dept"></span> <b>ME</b> · Manufacturing Engineering</div>
+    <div class="tb-act"><button class="alt" id="rqBtn" type="button"></button><button class="alt" id="sumBtn" type="button"></button><div class="adm" id="adm"></div></div>
+  </div>
+
+  <section class="kpis-top">
+    <div class="kc"><div><small data-t="sHrs"></small><b id="sHrs">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i></div>
+    <div class="kc"><div><small data-t="sCnt"></small><b id="sCnt">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></i></div>
+    <div class="kc"><div><small data-t="sPpl"></small><b id="sPpl">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14c1.6.6 2.7 2.4 3 5"/></svg></i></div>
+    <div class="kc" id="kcPend"><div><small data-t="kPend"></small><b id="kPend">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i></div>
+    <div class="kc" id="kcOv"><div><small data-t="kOv2"></small><b id="kOv">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19h18.4zM12 10v4M12 17h.01"/></svg></i></div>
+  </section>
+
+  <section class="mid">
+    <div class="card chart">
+      <div class="ch-h"><div><h2 data-t="chT"></h2><p class="hint" data-t="chS"></p></div><div class="ch-k" id="chK"></div></div>
+      <div id="chart"></div>
+    </div>
+    <div class="side-col">
+      <div class="card">
+        <div class="ch-h"><h2 data-t="rqMini"></h2><button class="alt sm" id="rqOpen" type="button" data-t="rqSee"></button></div>
+        <div id="rqMini"></div>
+      </div>
+      <div class="card">
+        <h2 data-t="hTitle"></h2>
+        <ul class="hlist" id="hlist"></ul>
+        <details style="margin-top:12px"><summary data-t="hEdit"></summary>
+          <textarea id="hol"></textarea>
+          <p class="hint" data-t="hHint"></p>
+          <button id="holSave" style="margin-top:8px" data-t="hSave"></button>
+        </details>
       </div>
     </div>
+  </section>
+
+  <section class="card board">
     <div class="pal">
+      <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" data-tp="qPh" aria-label="Search staff" autocomplete="off"></label>
       <span class="lbl" data-t="grpL"></span><select id="gview" aria-label="Group"></select>
       <button class="alt" id="gNew" type="button" data-t="gNew"></button>
       <form id="gForm" class="gform" hidden><input id="gName" maxlength="40" data-tp="gPh" aria-label="Group name"><button type="submit" data-t="gAdd"></button><button type="button" class="alt" id="gCancel" data-t="cancel"></button></form>
-      <button class="alt" id="rqBtn" type="button"></button>
-      <button class="alt" id="sumBtn" type="button"></button>
+      <span class="grow"></span>
       <button class="alt" id="copyPrev" type="button"></button>
       <button class="alt" id="sample" type="button" data-t="sample"></button>
       <button class="warn" id="clear" type="button" data-t="clear"></button>
-      <div class="adm" id="adm"></div>
     </div>
     <div class="pal2">
       <span class="lbl" data-t="drag"></span>
@@ -211,21 +303,9 @@ table.sx tr.gt td{font-weight:800;border-top:2px solid var(--ink)}
       <span class="wchip stW" data-nws="W">W</span><span class="wchip stO" data-nws="O">OFF</span><span class="wchip stR" data-nws="R">REST</span>
       <div class="trash" id="trash" data-t="trash"></div>
     </div>
-  </section>
-
-  <section class="card">
     <div class="wrap" id="wrap"><table id="grid"></table></div>
-    <div class="legend"><span><i style="background:var(--ot)"></i><span data-t="lgOt"></span></span><span><i style="background:var(--we)"></i><span data-t="lgWe"></span></span><span><i style="background:var(--ph)"></i><span data-t="lgPh"></span></span><span><span class="st stW">W</span> <span class="st stO">O</span> <span class="st stR">R</span> <span data-t="lgWs"></span></span><span><i class="lov"></i><span data-t="lgOv"></span></span><span><i class="lrq"></i><span data-t="lgRq"></span></span><span data-t="lgTip"></span></div>
-  </section>
-
-  <section class="card">
-    <h2 style="margin:0" data-t="hTitle"></h2>
-    <ul class="hlist" id="hlist"></ul>
-    <details style="margin-top:14px"><summary data-t="hEdit"></summary>
-      <textarea id="hol"></textarea>
-      <p class="hint" data-t="hHint"></p>
-      <button id="holSave" style="margin-top:8px" data-t="hSave"></button>
-    </details>
+    <div class="legend"><span><i style="background:var(--ot);box-shadow:inset 0 0 0 1px var(--otLine)"></i><span data-t="lgOt"></span></span><span><i style="background:var(--we)"></i><span data-t="lgWe"></span></span><span><i style="background:var(--ph)"></i><span data-t="lgPh"></span></span><span><span class="st stW">W</span> <span class="st stO">O</span> <span class="st stR">R</span> <span data-t="lgWs"></span></span><span><i class="lov"></i><span data-t="lgOv"></span></span><span><i class="lrq"></i><span data-t="lgRq"></span></span></div>
+    <p class="hint" data-t="lgTip"></p>
   </section>
 </main>
 
@@ -294,7 +374,7 @@ const TX = {
   hTitle:"Public holidays this month", hEdit:"Edit holiday list", hHint:"One per line: YYYY-MM-DD Name. Shared with the Horse Calendar.", hSave:"Save holidays", copy:"Copy", del:"Delete",
   staff:"Staff", total:"Total", dtot:"Daily total", gtot:"Group total", day:"day", days:"days", noHol:"No public holidays in this month.", sun:"Falls on Sunday: check replacement holiday", sat:"Falls on Saturday",
   tDel:"OT block deleted", tCopy:v=>`Copied ${v}h. Tap empty cells to paste. Press Esc or tap outside the board to stop.`, tRm:n=>`${n} removed`, rmQ:"Remove?", tSample:"Sample plan loaded (December 2026)", tClr:"Month cleared", tHol:"Holidays saved", person:"Person",
-  copyPrev:m=>`⧉ Copy from ${m}`, copyQ:"Tap again to replace this month", tCopied:(a,b,n)=>`Copied ${a} → ${b}: ${n} OT blocks. Adjust and you are done.`, noSrc:m=>`${m} has no OT to copy.`, pick:"OT hours:", pickWs:"Work status:", wsName:{W:"Working day",O:"Off day",R:"Rest day"}, ovTip:n=>`${n} staff from this group on OT this day`, ovN:n=>`${n} day${n>1?"s":""} all on OT`,
+  copyPrev:m=>`⧉ Copy from ${m}`, copyQ:"Tap again to replace this month", tCopied:(a,b,n)=>`Copied ${a} → ${b}: ${n} OT blocks. Adjust and you are done.`, noSrc:m=>`${m} has no OT to copy.`, pick:"OT hours:", pickWs:"Work status:", wsName:{W:"Working day",O:"Off day",R:"Rest day"}, ovTip:n=>`${n} staff from this group on OT this day`, ovN:n=>`${n} day${n>1?"s":""} all on OT`, kPend:"Pending requests", kOv2:"Overlap days", chT:"Daily OT", chS:"OT hours planned for each day of the month (groups shown on the board)", chPeak:"Peak", chAvg:"Avg / working day", chTip:(d,h,n)=>`${d}: ${h}h · ${n} staff`, rqMini:"Change requests", rqSee:"Open", qPh:"Search staff",
   mOpen:"Open this person in", mCal:"Horse Calendar", mPlan:"Plan vs Actual", mRen:"Rename", mDel:"Remove from board", renQ:"New name",
   adminIn:"Admin login", adminOn:"Admin", adminOut:"Exit admin", viewOnly:"View only", lockT:"Admin permission needed", lockP:"Only an admin can change the board directly. To change your own OT, tap the OT cell and send a request.", login:"Log in", loginT:"Admin login", loginP:"Enter your admin ID and password.", uid:"Admin ID", pwd:"Password", bad:"Wrong ID or password.", tIn:"Admin mode on. It ends after 3 minutes without activity.", tOut:"Admin mode ended.", tIdle:"Admin mode ended after 3 minutes without activity.", left:"left",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin",
@@ -315,7 +395,7 @@ const TX = {
   hTitle:"Cuti umum bulan ini", hEdit:"Ubah senarai cuti", hHint:"Satu baris setiap cuti: YYYY-MM-DD Nama. Dikongsi dengan Kalendar Kuda.", hSave:"Simpan cuti", copy:"Salin", del:"Padam",
   staff:"Pekerja", total:"Jumlah", dtot:"Jumlah harian", gtot:"Jumlah grup", day:"hari", days:"hari", noHol:"Tiada cuti umum bulan ini.", sun:"Jatuh hari Ahad: semak cuti ganti", sat:"Jatuh hari Sabtu",
   tDel:"Blok OT dipadam", tCopy:v=>`${v}j disalin. Ketik petak kosong untuk tampal. Tekan Esc atau ketik luar papan untuk berhenti.`, tRm:n=>`${n} dibuang`, rmQ:"Buang?", tSample:"Contoh dimuatkan (Disember 2026)", tClr:"Bulan dikosongkan", tHol:"Cuti disimpan", person:"Person",
-  copyPrev:m=>`⧉ Salin dari ${m}`, copyQ:"Tekan lagi untuk ganti bulan ini", tCopied:(a,b,n)=>`Disalin ${a} → ${b}: ${n} blok OT. Ubah sikit dan siap.`, noSrc:m=>`${m} tiada OT untuk disalin.`, pick:"Jam OT:", pickWs:"Status kerja:", wsName:{W:"Hari bekerja",O:"Hari cuti (OFF)",R:"Hari rehat (REST)"}, ovTip:n=>`${n} pekerja grup ini OT hari ini`, ovN:n=>`${n} hari semua OT`,
+  copyPrev:m=>`⧉ Salin dari ${m}`, copyQ:"Tekan lagi untuk ganti bulan ini", tCopied:(a,b,n)=>`Disalin ${a} → ${b}: ${n} blok OT. Ubah sikit dan siap.`, noSrc:m=>`${m} tiada OT untuk disalin.`, pick:"Jam OT:", pickWs:"Status kerja:", wsName:{W:"Hari bekerja",O:"Hari cuti (OFF)",R:"Hari rehat (REST)"}, ovTip:n=>`${n} pekerja grup ini OT hari ini`, ovN:n=>`${n} hari semua OT`, kPend:"Permohonan menunggu", kOv2:"Hari bertindih", chT:"OT Harian", chS:"Jam OT dirancang bagi setiap hari dalam bulan (grup yang dipapar di papan)", chPeak:"Puncak", chAvg:"Purata / hari kerja", chTip:(d,h,n)=>`${d}: ${h}j · ${n} pekerja`, rqMini:"Permohonan perubahan", rqSee:"Buka", qPh:"Cari pekerja",
   mOpen:"Buka pekerja ini di", mCal:"Kalendar Kuda", mPlan:"Plan vs Actual", mRen:"Tukar nama", mDel:"Buang dari papan", renQ:"Nama baru",
   adminIn:"Log masuk admin", adminOn:"Admin", adminOut:"Keluar admin", viewOnly:"Lihat sahaja", lockT:"Perlu kebenaran admin", lockP:"Hanya admin boleh ubah papan secara terus. Untuk ubah OT anda, ketik petak OT dan hantar permohonan.", login:"Log masuk", loginT:"Log masuk admin", loginP:"Masukkan ID dan kata laluan admin.", uid:"ID admin", pwd:"Kata laluan", bad:"ID atau kata laluan salah.", tIn:"Mod admin aktif. Tamat selepas 3 minit tanpa aktiviti.", tOut:"Mod admin tamat.", tIdle:"Mod admin tamat selepas 3 minit tanpa aktiviti.", left:"lagi",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin",
@@ -418,15 +498,17 @@ function render() {
   for (const D of days) h += `<th class="day ${cls(D)}"><span class="d">${D.d}</span><span class="w">${X.WD[D.w]}</span>${D.hol ? `<button type="button" class="hico" data-hol="${D.k}" aria-label="${esc(D.hol)}">!</button>` : ""}</th>`;
   h += `<th class="tot">${X.total}</th></tr></thead><tbody>`;
   const dayTot = days.map(() => ({h: 0, n: 0}));
-  let gH = 0, gN = 0, ppl = 0, shown = 0;
-  const PM = pendMap();
+  let gH = 0, gN = 0, ppl = 0, shown = 0, ovAll = 0;
+  const PM = pendMap(), q = Q.trim().toLowerCase();
   for (const G of S.groups.filter(G => S.view === "all" || S.view === G.id)) {
     const mem = S.people.filter(P => P.g === G.id), gt = days.map(() => ({h: 0, n: 0}));
-    h += `<tr class="grp"><th class="nm"><span class="gname">${esc(G.name)}</span> <span class="gcnt">${mem.length}</span><button type="button" class="gadd" data-add="${G.id}" title="${X.addTo} ${esc(G.name)}" aria-label="${X.addTo} ${esc(G.name)}">+</button><button type="button" class="x gdel" data-gdel="${G.id}" title="${X.gDel}" aria-label="${X.gDel} ${esc(G.name)}">×</button></th><td class="grow" colspan="${days.length + 1}"></td></tr>`;
+    let gh = "", vis = 0;
+    gh += `<tr class="grp"><th class="nm"><span class="gname">${esc(G.name)}</span> <span class="gcnt">${mem.length}</span><button type="button" class="gadd" data-add="${G.id}" title="${X.addTo} ${esc(G.name)}" aria-label="${X.addTo} ${esc(G.name)}">+</button><button type="button" class="x gdel" data-gdel="${G.id}" title="${X.gDel}" aria-label="${X.gDel} ${esc(G.name)}">×</button></th><td class="grow" colspan="${days.length + 1}"></td></tr>`;
     for (const P of mem) {
-      let pH = 0, pN = 0, rowOt = ""; shown++;
-      h += `<tr class="wsr"><th class="nm" rowspan="2"><span class="pn" role="button" tabindex="0" data-pm="${P.id}">${esc(P.name)}</span></th>`;
-      for (const D of days) { const w = wsOf(P.id, D.k); h += `<td class="wsc ${cls(D)}" data-p="${P.id}" data-k="${D.k}" title="${X.wsName[w]}"><span class="st st${w}" data-ws="${w}" data-p="${P.id}" data-k="${D.k}">${w}</span></td>`; }
+      let pH = 0, pN = 0, rowOt = "", rh = ""; shown++;
+      const show = !q || P.name.toLowerCase().includes(q); if (show) vis++;
+      rh += `<tr class="wsr"><th class="nm" rowspan="2"><span class="pn" role="button" tabindex="0" data-pm="${P.id}">${esc(P.name)}</span></th>`;
+      for (const D of days) { const w = wsOf(P.id, D.k); rh += `<td class="wsc ${cls(D)}" data-p="${P.id}" data-k="${D.k}" title="${X.wsName[w]}"><span class="st st${w}" data-ws="${w}" data-p="${P.id}" data-k="${D.k}">${w}</span></td>`; }
       days.forEach((D, i) => {
         const v = S.ot[`${P.id}|${D.k}`];
         if (v) { pH += v; pN++; dayTot[i].h += v; dayTot[i].n++; gt[i].h += v; gt[i].n++; }
@@ -434,18 +516,23 @@ function render() {
         rowOt += `<td class="cell ${cls(D)}${rq ? " req" : ""}" data-p="${P.id}" data-k="${D.k}"${rq ? ` title="${esc(X.lgRq)}: ${esc(hTxt(rq.cur))} → ${esc(hTxt(rq.want))}"` : ""}>${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : ""}</td>`;
       });
       if (pN) ppl++; gH += pH; gN += pN;
-      h += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr">${rowOt}</tr>`;
+      rh += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr">${rowOt}</tr>`;
+      if (show) gh += rh;
     }
-    const lim = Math.max(2, mem.length), gSum = gt.reduce((a, b) => a + b.h, 0), ov = gt.filter(t => t.n >= lim).length;
-    h += `<tr class="gsum"><th class="nm">${X.gtot}</th>`;
-    days.forEach((D, i) => h += `<td class="${cls(D)}${gt[i].n >= lim ? " ov" : ""}"${gt[i].n ? ` title="${X.ovTip(gt[i].n)}"` : ""}>${gt[i].n ? gt[i].n + "p" : ""}</td>`);
-    h += `<td class="tot">${gSum}h${ov ? `<small class="ovc">${X.ovN(ov)}</small>` : ""}</td></tr>`;
+    const lim = Math.max(2, mem.length), gSum = gt.reduce((a, b) => a + b.h, 0), ov = mem.length ? gt.filter(t => t.n >= lim).length : 0;
+    ovAll += ov;
+    gh += `<tr class="gsum"><th class="nm">${X.gtot}</th>`;
+    days.forEach((D, i) => gh += `<td class="${cls(D)}${gt[i].n >= lim ? " ov" : ""}"${gt[i].n ? ` title="${X.ovTip(gt[i].n)}"` : ""}>${gt[i].n ? gt[i].n + "p" : ""}</td>`);
+    gh += `<td class="tot">${gSum}h${ov ? `<small class="ovc">${X.ovN(ov)}</small>` : ""}</td></tr>`;
+    if (!q || vis) h += gh;
   }
   h += `</tbody><tfoot><tr><td class="nm">${X.dtot}</td>`;
   days.forEach((D, i) => h += `<td class="${cls(D)}">${dayTot[i].h || ""}<small>${dayTot[i].n ? dayTot[i].n + "p" : ""}</small></td>`);
   h += `<td class="tot">${gH}h</td></tr></tfoot>`;
   $("grid").innerHTML = h;
-  $("sHrs").textContent = gH; $("sCnt").textContent = gN; $("sPpl").textContent = `${ppl} / ${shown}`;
+  $("sHrs").textContent = gH + "h"; $("sCnt").textContent = gN; $("sPpl").textContent = `${ppl} / ${shown}`;
+  $("kOv").textContent = ovAll; $("kcOv").classList.toggle("hot", ovAll > 0);
+  drawChart(days, dayTot);
   $("gview").innerHTML = [["all", X.all], ...S.groups.map(G => [G.id, G.name])].map(([v, t]) => `<option value="${v}"${v === S.view ? " selected" : ""}>${esc(t)}</option>`).join("");
   const list = days.filter(D => D.hol);
   $("hlist").innerHTML = list.length ? list.map(D => `<li><span class="dt">${D.d} ${X.MN[m].slice(0, 3)} (${X.WD[D.w]})</span><span>${esc(D.hol)}</span>${D.w === 0 ? `<span class="tag">${X.sun}</span>` : D.w === 6 ? `<span class="tag">${X.sat}</span>` : ""}</li>`).join("") : `<li style="color:var(--mute)">${X.noHol}</li>`;
@@ -454,8 +541,41 @@ function render() {
   const np = pend().length;
   $("rqBtn").innerHTML = `🔔 ${X.rqBtn}${np ? `<span class="nb">${np}</span>` : ""}`; $("rqBtn").classList.toggle("hot", !!(np && admin));
   $("sumBtn").textContent = X.sumBtn;
+  $("kPend").textContent = np; $("kcPend").classList.toggle("hot", np > 0);
+  const pl = pend().sort((a, b) => b.at - a.at);
+  $("rqMini").innerHTML = pl.length ? pl.slice(0, 4).map(r => { const P = S.people.find(p => p.id === r.p); return `<div class="rqm2" role="button" tabindex="0" data-rqo="1"><b>${esc(P ? P.name : X.rqGone)}</b><span>${fmtD(r.k)} · ${hTxt(r.cur)} → ${hTxt(r.want)}</span></div>`; }).join("") + (pl.length > 4 ? `<p class="hint">+${pl.length - 4}</p>` : "") : `<p class="hint">${X.rqEmpty}</p>`;
   paintAdmin();
 }
+// ---------- daily OT chart (inline SVG) ----------
+let Q = "";
+function drawChart(days, dayTot) {
+  const n = days.length, W = 760, Hh = 210, L = 34, R = 12, T = 14, B = 26;
+  const max = Math.max(4, ...dayTot.map(t => t.h)), step = Math.max(1, Math.ceil(max / 4)), top = step * 4;
+  const x = i => L + i * (W - L - R) / (n - 1), y = v => T + (Hh - T - B) * (1 - v / top), cw = (W - L - R) / (n - 1);
+  let g = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(X.chT)}"><defs><linearGradient id="chG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pri);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--pri);stop-opacity:0"/></linearGradient></defs>`;
+  days.forEach((D, i) => { if (D.hol || D.wk) g += `<rect x="${x(i) - cw / 2}" y="${T}" width="${cw}" height="${Hh - T - B}" style="fill:${D.hol ? "var(--ph)" : "var(--we)"}" opacity=".9"/>`; });
+  for (let k = 0; k <= 4; k++) { const v = step * k, yy = y(v); g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" style="stroke:var(--line)" stroke-dasharray="${k ? "3 4" : "0"}"/><text x="${L - 8}" y="${yy + 3}" text-anchor="end">${v}</text>`; }
+  const pts = dayTot.map((t, i) => [x(i), y(t.h)]);
+  // monotone cubic curve (Fritsch-Carlson): smooth like the reference, never overshoots below 0
+  const dx = pts.slice(1).map((p, i) => p[0] - pts[i][0]), sl = pts.slice(1).map((p, i) => (p[1] - pts[i][1]) / dx[i]);
+  const tg = pts.map((p, i) => i === 0 ? sl[0] : i === n - 1 ? sl[n - 2] : sl[i - 1] * sl[i] <= 0 ? 0 : (sl[i - 1] + sl[i]) / 2);
+  for (let i = 0; i < n - 1; i++) { if (sl[i] === 0) { tg[i] = tg[i + 1] = 0; continue; } const a2 = tg[i] / sl[i], b2 = tg[i + 1] / sl[i], h2 = a2 * a2 + b2 * b2; if (h2 > 9) { const t3 = 3 / Math.sqrt(h2); tg[i] = t3 * a2 * sl[i]; tg[i + 1] = t3 * b2 * sl[i]; } }
+  const f = v => v.toFixed(1);
+  let line = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < n - 1; i++) { const d3 = dx[i] / 3; line += ` C${f(pts[i][0] + d3)} ${f(pts[i][1] + tg[i] * d3)} ${f(pts[i + 1][0] - d3)} ${f(pts[i + 1][1] - tg[i + 1] * d3)} ${f(pts[i + 1][0])} ${f(pts[i + 1][1])}`; }
+  g += `<path d="${line} L${x(n - 1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="url(#chG)"/><path d="${line}" fill="none" style="stroke:var(--pri)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  pts.forEach((p, i) => { if (dayTot[i].h) g += `<circle cx="${p[0]}" cy="${p[1]}" r="2.8" style="fill:var(--card);stroke:var(--pri)" stroke-width="1.8"/>`; });
+  days.forEach((D, i) => { if (D.d === 1 || D.d % 5 === 0 || D.d === n) g += `<text x="${x(i)}" y="${Hh - 8}" text-anchor="middle">${D.d}</text>`; });
+  days.forEach((D, i) => g += `<rect x="${x(i) - cw / 2}" y="${T}" width="${cw}" height="${Hh - T - B}" fill="transparent"><title>${esc(X.chTip(`${D.d} ${X.MN[S.m].slice(0, 3)} (${X.WD[D.w]})${D.hol ? " · " + D.hol : ""}`, dayTot[i].h, dayTot[i].n))}</title></rect>`);
+  $("chart").innerHTML = g + "</svg>";
+  let pk = 0; dayTot.forEach((t, i) => { if (t.h > dayTot[pk].h) pk = i; });
+  const wd = days.map((D, i) => [D, i]).filter(([D]) => !D.wk && !D.hol), avg = wd.length ? wd.reduce((a, [, i]) => a + dayTot[i].h, 0) / wd.length : 0;
+  $("chK").innerHTML = dayTot[pk].h ? `<span>${X.chPeak}: <b>${days[pk].d} ${X.MN[S.m].slice(0, 3)} · ${dayTot[pk].h}h</b></span><span>${X.chAvg}: <b>${Math.round(avg * 10) / 10}h</b></span>` : "";
+}
+$("q").addEventListener("input", e => { Q = e.target.value; render(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-rqo]") || e.target.closest("#rqOpen")) openReqs(); });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-rqo]")) { e.preventDefault(); openReqs(); } });
+
 function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2200); }
 
 // ---------- holiday tooltip ----------
