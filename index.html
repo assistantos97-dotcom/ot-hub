@@ -1122,6 +1122,7 @@ function chime() {
 const toName = to => to === "admin" ? X.nAdm : (S.people.find(p => p.id === to) || {}).name || "?";
 function notify(to, kind, title, body, rid) {
   const n = {id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), to, kind, title, body, rid, at: Date.now(), read: false};
+  n.pop = whoAmI() === to;                              // the recipient saw it pop up now: don't pop it again at their next login
   N.push(n); saveN(); paintNtfBtn(); showCard(n); chime();
   try { if (localStorage.getItem("otb:ntfOs") === "1" && "Notification" in window && Notification.permission === "granted") new Notification(`${X.nBot} · ${title}`, {body: `${X.nTo}: ${toName(to)}\n${body}`, tag: n.id}); } catch (e) {}
 }
@@ -1136,7 +1137,9 @@ function showCard(n) {
   c.t = setTimeout(() => hideCard(c), 9000);
   c.addEventListener("mouseenter", () => clearTimeout(c.t)); c.addEventListener("mouseleave", () => { c.t = setTimeout(() => hideCard(c), 4000); });
 }
-function popUnread() { const w = whoAmI(); const U = N.filter(x => x.to === w && !x.read).sort((a, b) => a.at - b.at).slice(-2); if (!U.length) return; U.forEach((n, i) => setTimeout(() => showCard(n), 400 + i * 350)); setTimeout(chime, 400); }
+function popUnread() {                                 // each message pops up once for its recipient; after that it waits in the 💬 Lark inbox
+  const w = whoAmI(); const U = N.filter(x => x.to === w && !x.read && !x.pop).sort((a, b) => a.at - b.at).slice(-2); if (!U.length) return;
+  N.forEach(x => { if (x.to === w && !x.read) x.pop = true; }); saveN(); U.forEach((n, i) => setTimeout(() => showCard(n), 400 + i * 350)); setTimeout(chime, 400); }
 function hideCard(c) { c.classList.remove("on"); setTimeout(() => c.remove(), 350); }
 function reqBody(r) {
   const P = S.people.find(p => p.id === r.p);
