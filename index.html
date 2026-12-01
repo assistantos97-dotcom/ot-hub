@@ -564,7 +564,7 @@ const IDLE = 180;
 let admin = false, idleLeft = IDLE, idleT = null;
 try { const u = +sessionStorage.getItem("otb-admin-until"); if (u > Date.now()) { admin = true; idleLeft = Math.round((u - Date.now()) / 1000); } } catch (e) {}
 function paintAdmin() {
-  $("impBtn").textContent = X.impBtn; ["impBtn", "sample", "clear"].forEach(id => { $(id).hidden = !admin; });
+  $("impBtn").textContent = X.impBtn; ["impBtn", "copyPrev", "sample", "clear"].forEach(id => { $(id).hidden = !admin; });
   document.body.classList.toggle("view", !admin); document.body.classList.toggle("staff", !!me);
   const mm = t => `${Math.floor(t / 60)}:${pad(t % 60)}`, P = typeof meP === "function" ? meP() : null;
   $("adm").innerHTML = admin
