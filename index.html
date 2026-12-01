@@ -161,6 +161,12 @@ td.cell.mvto .pchip{display:inline-flex;white-space:nowrap;align-items:center;ga
 .lmv{color:#f59e0b;font-weight:700}
 .rqi .idp{color:var(--pri);font-weight:700}
 .rqday{margin:0 0 6px;font-weight:600}
+.improw{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:6px 0 8px}.improw label{display:flex;flex-direction:column;gap:3px;font-size:12px}.improw label.tgl{flex-direction:row;align-items:center;gap:6px;font-size:13px}
+.improw select,.improw input[type=time],.improw input[type=number]{min-height:34px;padding:4px 8px;border-radius:8px}.improw input[type=number]{width:70px}
+#impTxt{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre;overflow:auto}
+table.imp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}table.imp th,table.imp td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.imp .new{color:#16a34a;font-weight:700}table.imp .upd{color:#3b82f6;font-weight:700}table.imp .mvg{color:#f59e0b;font-weight:700}table.imp .bad{color:#e5262d;font-weight:700}
+.impsum{margin-top:8px;font-weight:600}
 .psid{display:block;font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:.2px;margin-top:1px}
 tr.mine .psid{color:var(--pri)}
 .rqwho{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--soft,rgba(127,127,127,.12));border-radius:8px;padding:7px 10px;margin:4px 0 8px;font-size:13px}.rqwho b{font-size:14px}.rqwho .idp{font-weight:700;color:var(--pri)}
@@ -343,6 +349,7 @@ tr.grp .nm{color:var(--pri)}
       <button class="alt" id="gNew" type="button" data-t="gNew"></button>
       <form id="gForm" class="gform" hidden><input id="gName" maxlength="40" data-tp="gPh" aria-label="Group name"><button type="submit" data-t="gAdd"></button><button type="button" class="alt" id="gCancel" data-t="cancel"></button></form>
       <span class="grow"></span>
+      <button class="alt" id="impBtn" type="button"></button>
       <button class="alt" id="copyPrev" type="button"></button>
       <button class="alt" id="sample" type="button" data-t="sample"></button>
       <button class="warn" id="clear" type="button" data-t="clear"></button>
@@ -402,6 +409,16 @@ tr.grp .nm{color:var(--pri)}
     <div class="accw"><table class="sx acc" id="accTbl"></table></div>
     <p class="err" id="accErr"></p><p class="hint" data-t="accNote"></p></div>
 </div>
+<div class="modal" id="mImp" role="dialog" aria-modal="true" aria-labelledby="mImpT">
+  <div class="mbox wide"><div class="mhd"><h3 id="mImpT" data-t="impT"></h3><span class="grow"></span><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div><p class="hint" data-t="impP"></p>
+    <div class="improw"><label><span data-t="impGrp"></span><select id="impG"></select></label>
+      <label><span data-t="impEnd"></span><input id="impEnd" type="time" value="17:00"></label><label><span data-t="impOff"></span><input id="impOff" type="time" value="08:00"></label><label><span data-t="impBrk"></span><input id="impBrk" type="number" min="0" step="0.5" value="1"></label></div>
+    <textarea id="impTxt" rows="6" spellcheck="false" data-tp="impPh"></textarea>
+    <div class="improw"><label class="tgl"><input type="checkbox" id="impRep" checked> <span data-t="impRep"></span></label><label class="tgl"><input type="checkbox" id="impWs" checked> <span data-t="impWs"></span></label></div>
+    <div class="act" style="justify-content:flex-start"><button class="alt" type="button" id="impEx" data-t="impEx"></button><button class="alt" type="button" id="impUndo" data-t="impUndo"></button><span class="grow"></span><button class="alt" type="button" id="impChk" data-t="impChk"></button><button type="button" id="impGo" data-t="impGo" disabled></button></div>
+    <p class="err" id="impErr"></p><div id="impPrev"></div>
+  </div>
+</div>
 <div class="modal" id="mEd" role="dialog" aria-modal="true" aria-labelledby="mEdT">
   <form class="mbox" id="edForm"><h3 id="mEdT" data-t="edT"></h3><p class="hint" data-t="edP"></p>
     <label><span data-t="edName"></span><input id="edName" maxlength="60" autocomplete="off"></label>
@@ -457,7 +474,7 @@ const TX = {
   myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Name", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", edT:"Edit staff name & Staff ID", edP:"Only the admin can change these. The Staff ID is used to log in; the name must not be the same as another staff member\u2019s.", edName:"Name", edSid:"Staff ID", edSave:"Save", eNameEmpty:"Name cannot be empty.", tEdSaved:n=>`Saved: ${n}.`, tNameSaved:"Name saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
-  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", impBtn:"📥 Import Excel", impT:"Import OT plan from Excel", impP:"Copy the rows from your Excel OT plan (Fieldname / Shiftcode / WorkStatus / OT, same format as the Horse Calendar) and paste below. Paste one group at a time and choose that group first.", impGrp:"Put these staff in group", impEnd:"Normal shift ends", impOff:"OFF-day OT starts", impBrk:"OFF-day break (hrs)", impPh:"Paste the Excel rows here (Ctrl+V)", impRep:"Replace these staff\u2019s OT on the pasted dates", impWs:"Also take W / OFF / REST from Excel", impEx:"Load example", impUndo:"↶ Undo last import", impChk:"Check", impGo:"Import", impNone:"No staff found. Copy the Fieldname row (with dates) and the Shiftcode / WorkStatus / OT rows.", impName:"Staff", impId:"Staff ID", impGroup:"Group", impSt:"Status", impDays:"OT days", impHrs:"OT hours", impXls:"Excel total", stNew:"New", stUpd:"Update", stMv:g=>`Move from ${g}`, impSum:(n,d,h,m)=>`${n} staff · ${d} OT days · ${h} hours · month: ${m}`, tImp:(n,d)=>`Imported ${n} staff and ${d} OT days.`, tUndo:"Last import undone.", impNoUndo:"Nothing to undo.", impBadH:n=>`${n} OT time(s) could not be turned into hours and were skipped.`, tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Lark inbox (simulation)", nAll:"Mark all read", nEmpty:"No messages yet.", nOs:"Also show desktop notifications", nNote:"Demo only: no message is sent to the real Lark. In the real system, a Lark bot sends these to the manager and staff.", nSim:"SIMULATION", nBot:"OT Hub Bot", nNow:"now", nTo:"To", nAdm:"Admin / Manager",
   nReqT:"New OT change request", nMvT:"New request to move OT", nCanT:"Request cancelled by staff", nOkT:"Your OT request was approved", nNoT:"Your OT request was rejected",
   nOpen:"Open in OT Hub", nApprove:"Approve", nReject:"Reject", nOsDenied:"Desktop notifications are blocked in this browser.",
@@ -483,7 +500,7 @@ const TX = {
   myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Nama", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", edT:"Ubah nama & Staff ID staf", edP:"Hanya admin boleh ubah ini. Staff ID diguna untuk log masuk; nama tidak boleh sama dengan staf lain.", edName:"Nama", edSid:"Staff ID", edSave:"Simpan", eNameEmpty:"Nama tidak boleh kosong.", tEdSaved:n=>`Disimpan: ${n}.`, tNameSaved:"Nama disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
-  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", impBtn:"📥 Import Excel", impT:"Import pelan OT dari Excel", impP:"Copy baris dari pelan OT Excel anda (Fieldname / Shiftcode / WorkStatus / OT, format sama seperti Kalendar Kuda) dan tampal di bawah. Tampal satu grup pada satu masa dan pilih grup itu dahulu.", impGrp:"Masukkan staf ke grup", impEnd:"Shift biasa tamat", impOff:"OT hari OFF mula", impBrk:"Rehat hari OFF (jam)", impPh:"Tampal baris Excel di sini (Ctrl+V)", impRep:"Ganti OT staf ini pada tarikh yang ditampal", impWs:"Ambil juga W / OFF / REST dari Excel", impEx:"Isi contoh", impUndo:"↶ Batal import terakhir", impChk:"Semak", impGo:"Import", impNone:"Tiada staf dijumpai. Copy baris Fieldname (dengan tarikh) serta baris Shiftcode / WorkStatus / OT.", impName:"Staf", impId:"Staff ID", impGroup:"Grup", impSt:"Status", impDays:"Hari OT", impHrs:"Jam OT", impXls:"Jumlah Excel", stNew:"Baru", stUpd:"Kemas kini", stMv:g=>`Pindah dari ${g}`, impSum:(n,d,h,m)=>`${n} staf · ${d} hari OT · ${h} jam · bulan: ${m}`, tImp:(n,d)=>`${n} staf dan ${d} hari OT diimport.`, tUndo:"Import terakhir dibatalkan.", impNoUndo:"Tiada import untuk dibatalkan.", impBadH:n=>`${n} masa OT tidak dapat ditukar ke jam dan dilangkau.`, tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Peti Lark (simulasi)", nAll:"Tanda semua dibaca", nEmpty:"Belum ada mesej.", nOs:"Papar juga notifikasi desktop", nNote:"Demo sahaja: tiada mesej dihantar ke Lark sebenar. Dalam sistem sebenar, bot Lark hantar mesej ini kepada manager dan staf.", nSim:"SIMULASI", nBot:"Bot OT Hub", nNow:"baru", nTo:"Kepada", nAdm:"Admin / Manager",
   nReqT:"Permohonan ubah OT baru", nMvT:"Permohonan alih OT baru", nCanT:"Permohonan dibatalkan oleh staf", nOkT:"Permohonan OT anda diluluskan", nNoT:"Permohonan OT anda ditolak",
   nOpen:"Buka di OT Hub", nApprove:"Lulus", nReject:"Tolak", nOsDenied:"Notifikasi desktop disekat dalam browser ini.",
@@ -547,6 +564,7 @@ const IDLE = 180;
 let admin = false, idleLeft = IDLE, idleT = null;
 try { const u = +sessionStorage.getItem("otb-admin-until"); if (u > Date.now()) { admin = true; idleLeft = Math.round((u - Date.now()) / 1000); } } catch (e) {}
 function paintAdmin() {
+  $("impBtn").textContent = X.impBtn; $("impBtn").hidden = !admin;
   document.body.classList.toggle("view", !admin); document.body.classList.toggle("staff", !!me);
   const mm = t => `${Math.floor(t / 60)}:${pad(t % 60)}`, P = typeof meP === "function" ? meP() : null;
   $("adm").innerHTML = admin
@@ -1309,6 +1327,115 @@ document.addEventListener("click", e => {
 // ---------- month & toolbar ----------
 $("prev").onclick = () => { S.m--; if (S.m < 0) { S.m = 11; S.y--; } save(); render(); };
 $("next").onclick = () => { S.m++; if (S.m > 11) { S.m = 0; S.y++; } save(); render(); };
+// ---------- import an OT plan pasted from Excel (admin) ----------
+function xlsParse(text) {                               // same Fieldname / Shiftcode / WorkStatus / OT format as the Horse Calendar
+  const KEYS = ["fieldname", "shiftcode", "workstatus", "ot"], norm = v => (v || "").toLowerCase().replace(/\s+/g, "");
+  const blocks = [];
+  for (const raw of text.split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    let c = (raw.includes("\t") ? raw.split("\t") : raw.trim().split(/\s{2,}/)).map(v => (v || "").trim());
+    const ki = c.findIndex((v, i) => i < 8 && KEYS.includes(norm(v))); if (ki < 0) continue;
+    const pre = c.slice(0, ki).filter(Boolean); c = c.slice(ki); const key = norm(c[0]);
+    if (key === "fieldname") {
+      const dates = {}; let total = -1, nameCol = -1, idCol = -1;
+      c.forEach((v, i) => { const m = v.match(/(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) dates[i] = iso(+m[1], +m[2] - 1, +m[3]); else if (/total/i.test(v)) total = i; else if (/^name$/i.test(v) && nameCol < 0) nameCol = i; else if (/^(id|id ?no\.?|id number|staff ?id|staff ?no\.?|emp(loyee)? ?(id|no\.?)|no\.? ?pekerja)$/i.test(v) && idCol < 0) idCol = i; });
+      if (Object.keys(dates).length) blocks.push({c, dates, total, nameCol, idCol, rows: []});
+    } else if (blocks.length) blocks[blocks.length - 1].rows.push({key, c, sid: pre.length ? pre[pre.length - 1] : ""});
+  }
+  const people = {}, order = []; let last = "";
+  for (const B of blocks) {
+    const idx = Object.keys(B.dates).map(Number), d0 = Math.min(...idx), ws = B.rows.find(r => r.key === "workstatus");
+    const lenOff = B.rows.length ? Math.max(0, B.rows[0].c.length - B.c.length) : 0; let off = lenOff;
+    if (ws) { let best = -1; for (let o = 0; o <= 6; o++) { let sc = 0; for (const i of idx) if (/^[A-Za-z]{1,3}$/.test(ws.c[i + o] || "")) sc++; if (sc > best || (sc === best && o === lenOff)) { best = sc; off = o; } } }
+    const nameOf = c => { if (B.nameCol >= 0) { const v = c[B.nameCol + off] || ""; if (v && !/^\d+$/.test(v)) return v; } for (let i = 1; i < d0 + off; i++) { const v = c[i] || ""; if (v && !/^[\d.]+$/.test(v)) return v; } return ""; };
+    let bName = ""; for (const r of B.rows) { const n = nameOf(r.c); if (n) { bName = n; break; } }
+    for (const r of B.rows) {
+      const nm = cleanNm(nameOf(r.c) || bName || last); if (!nm) continue; last = nm;
+      const P = people[nm] || (people[nm] = (order.push(nm), {name: nm, sid: "", days: {}, total: null}));
+      const rid = B.idCol >= 0 ? (r.c[B.idCol + off] || "") : r.sid;
+      if (rid && !P.sid && !/^(no|bil|#|id.*)$/i.test(rid)) P.sid = rid;
+      for (const [i, k] of Object.entries(B.dates)) {
+        const v = r.c[+i + off] || "", D = P.days[k] || (P.days[k] = {shift: "", ws: "", ot: ""});
+        if (r.key === "shiftcode") D.shift = v.toUpperCase(); else if (r.key === "workstatus") D.ws = v.toUpperCase().slice(0, 1);
+        else D.ot = /^\d{1,2}[:.]\d{2}$/.test(v) ? v.replace(".", ":") : "";
+      }
+      if (r.key === "ot" && B.total >= 0) { const t = parseFloat((r.c[B.total + off] || "").replace(",", ".")); if (!isNaN(t)) P.total = (P.total || 0) + t; }
+    }
+  }
+  return order.map(n => people[n]);
+}
+let IMP = null, impUndo = null;
+const tmin = t => { const [a, b] = String(t || "0:0").split(":").map(Number); return a * 60 + (b || 0); };
+function impPlan() {
+  const L = xlsParse($("impTxt").value), gid = $("impG").value, sEnd = tmin($("impEnd").value), oSt = tmin($("impOff").value), brk = (+$("impBrk").value || 0) * 60;
+  let bad = 0; const months = new Set();
+  const rows = L.map(x => {
+    const P = (x.sid && S.people.find(p => nid(sidOf(p)) === nid(x.sid))) || S.people.find(p => nid(p.name) === nid(x.name)) || null;
+    const ot = {}, ws = {};
+    for (const [k, D] of Object.entries(x.days)) {
+      months.add(k.slice(0, 7));
+      const st = D.ws === "O" || D.shift === "OFF" ? "O" : D.ws === "R" || D.shift === "REST" ? "R" : D.ws === "W" || D.shift ? "W" : defWs(wkOf(k));
+      ws[k] = st;
+      if (D.ot) { const h = Math.round(((st === "W" ? tmin(D.ot) - sEnd : tmin(D.ot) - oSt - brk) / 60) * 2) / 2; if (h > 0) ot[k] = h; else bad++; }
+    }
+    const hrs = Object.values(ot).reduce((a, b) => a + b, 0);
+    return {x, P, ot, ws, hrs, st: !P ? "new" : P.g !== gid ? "mv" : "upd"};
+  });
+  return {rows, bad, months: [...months].sort(), gid};
+}
+function impPreview() {
+  IMP = impPlan(); const {rows, bad, months} = IMP, G = id => (S.groups.find(g => g.id === id) || {}).name || "?";
+  $("impErr").textContent = rows.length ? (bad ? X.impBadH(bad) : "") : X.impNone; $("impGo").disabled = !rows.length;
+  if (!rows.length) return void ($("impPrev").innerHTML = "");
+  const dTot = rows.reduce((a, r) => a + Object.keys(r.ot).length, 0), hTot = rows.reduce((a, r) => a + r.hrs, 0);
+  $("impPrev").innerHTML = `<table class="imp"><thead><tr><th>${X.impName}</th><th>${X.impId}</th><th>${X.impSt}</th><th>${X.impDays}</th><th>${X.impHrs}</th><th>${X.impXls}</th></tr></thead><tbody>`
+    + rows.map(r => `<tr><td>${esc(r.x.name)}</td><td>${esc(r.x.sid || (r.P ? sidOf(r.P) : "auto"))}</td><td class="${r.st === "new" ? "new" : r.st === "mv" ? "mvg" : "upd"}">${r.st === "new" ? X.stNew : r.st === "mv" ? X.stMv(G(r.P.g)) : X.stUpd}</td><td>${Object.keys(r.ot).length}</td><td>${r.hrs}</td><td${r.x.total !== null && Math.abs(r.x.total - r.hrs) > 0.01 ? ' class="bad"' : ""}>${r.x.total === null ? "–" : r.x.total}${r.x.total !== null ? (Math.abs(r.x.total - r.hrs) > 0.01 ? " ≠" : " ✓") : ""}</td></tr>`).join("")
+    + `</tbody></table><p class="impsum">${X.impSum(rows.length, dTot, hTot, months.map(m => { const [y, mo] = m.split("-"); return `${X.MN[+mo - 1]} ${y}`; }).join(", "))}</p>`;
+}
+function openImp() {
+  if (!can()) return;
+  const g = v => { try { const x = localStorage.getItem("ot:f:" + v); return x === null ? null : JSON.parse(x); } catch (e) { return null; } };
+  if (g("sEnd")) $("impEnd").value = g("sEnd"); if (g("oStart")) $("impOff").value = g("oStart"); if (g("brk") !== null) $("impBrk").value = g("brk");
+  $("impG").innerHTML = S.groups.map(G => `<option value="${G.id}">${esc(G.name)}</option>`).join("");
+  const gv = $("gview").value; if (S.groups.some(G => G.id === gv)) $("impG").value = gv;
+  $("impErr").textContent = ""; $("impPrev").innerHTML = ""; $("impGo").disabled = true; $("impUndo").disabled = !impUndo; IMP = null;
+  openModal("mImp"); setTimeout(() => $("impTxt").focus(), 50);
+}
+$("impBtn").onclick = openImp;
+$("impChk").onclick = impPreview;
+$("impTxt").addEventListener("paste", () => setTimeout(impPreview, 30));
+["impG", "impEnd", "impOff", "impBrk"].forEach(id => $(id).addEventListener("change", () => { if ($("impTxt").value.trim()) impPreview(); }));
+$("impEx").onclick = () => {
+  const G = S.groups.find(x => x.id === $("impG").value), base = new Date(S.y, S.m, 1), nd = new Date(S.y, S.m + 1, 0).getDate(), ks = [];
+  for (let d = 1; d <= nd; d++) ks.push(iso(S.y, S.m, d));
+  const mk = (id, nm, pat) => { const w = ks.map(k => defWs(wkOf(k))), o = ks.map((k, i) => pat(i, w[i]));
+    return [`Fieldname\tID Number\tName\t${ks.join("\t")}\tTotal OT (Hrs)`, `Shiftcode\t${id}\t${nm}\t${w.map(x => x === "W" ? "M001-new" : x === "O" ? "OFF" : "REST").join("\t")}\t`, `WorkStatus\t${id}\t${nm}\t${w.join("\t")}\t`, `OT\t${id}\t${nm}\t${o.join("\t")}\t`].join("\n"); };
+  const tag = (G ? G.name : "ME").replace(/[^A-Za-z]/g, "").slice(0, 4).toUpperCase() || "ME";
+  $("impTxt").value = [mk(`${tag}201`, `Excel Staff 1 ${G ? G.name : ""}`.trim(), (i, w) => w === "W" && i % 7 === 1 ? "20:00" : w === "O" && i % 14 < 7 ? "17:00" : ""),
+                       mk(`${tag}202`, `Excel Staff 2 ${G ? G.name : ""}`.trim(), (i, w) => w === "W" && i % 7 === 3 ? "19:00" : w === "W" && i % 7 === 4 ? "21:00" : "")].join("\n");
+  impPreview();
+};
+$("impGo").onclick = () => {
+  if (!admin) return void can(); impPreview(); if (!IMP || !IMP.rows.length) return;
+  impUndo = JSON.stringify(S);
+  const gid = IMP.gid; let n = 0, d = 0;
+  for (const r of IMP.rows) {
+    let P = r.P;
+    if (!P) { let nm = r.x.name; P = {id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: nm, g: gid}; S.people.push(P); }
+    else P.g = gid;
+    if (r.x.sid && !badSid(r.x.sid, P.id)) acc(P.id).sid = r.x.sid;
+    const ks = Object.keys(r.ws);
+    if ($("impRep").checked) for (const k of ks) delete S.ot[`${P.id}|${k}`];
+    for (const [k, h] of Object.entries(r.ot)) S.ot[`${P.id}|${k}`] = h;
+    if ($("impWs").checked) for (const k of ks) setWs(P.id, k, r.ws[k]);
+    n++; d += Object.keys(r.ot).length;
+  }
+  if (IMP.months.length) { const [y, m] = IMP.months[0].split("-").map(Number); S.y = y; S.m = m - 1; }
+  try { localStorage.setItem("ot:f:sEnd", JSON.stringify($("impEnd").value)); localStorage.setItem("ot:f:oStart", JSON.stringify($("impOff").value)); localStorage.setItem("ot:f:brk", JSON.stringify(+$("impBrk").value)); } catch (e) {}
+  save(); closeModal(); render(); toast(X.tImp(n, d));
+};
+$("impUndo").onclick = () => { if (!admin) return void can(); if (!impUndo) return toast(X.impNoUndo); S = JSON.parse(impUndo); impUndo = null; save(); closeModal(); render(); toast(X.tUndo); };
+
 $("sample").onclick = () => { if (!can()) return; S = sample(); save(); R = demoReq(); saveR(); render(); toast(X.tSample); };
 let clrArm = 0;
 $("clear").onclick = () => {
