@@ -2,13 +2,13 @@
 const IMG = window.KK_IMG || {};
 const $ = id => document.getElementById(id);
 const T = {
- ms: {title:'Kalendar Kuda <b>OT</b>', sub:'Paste jadual dari Excel → dapat kalendar kuda PNG untuk setiap orang.', h1:'1. Paste data Excel', ph:'Copy baris Fieldname / Shiftcode / WorkStatus / OT dari Excel, kemudian paste di sini',
-  hint1:'Copy terus dari Excel (Ctrl+C), termasuk baris <b>Fieldname</b> yang ada tarikh. Boleh paste ramai orang sekali gus; setiap nama dapat kalendar sendiri. Lajur "Total OT (Hrs)" dipakai kalau ada.',
-  go:'Jana kalendar',send:'Hantar ke Plan vs Actual',noSend:'Paste data Excel dulu.', sample:'Isi contoh', clear:'Kosongkan', h2:'2. Tetapan (cuti umum &amp; kiraan jam OT)', hint2:'Cuti umum: satu baris setiap tarikh, format <code>YYYY-MM-DD Nama</code>.', hint3:'Jam OT hanya dikira di sini kalau data tiada lajur Total.',
-  lw:'OT hari kerja (jam)', lo:'OT hari OFF/REST (jam)', sop:'📘 SOP',
-  nodata:"Tiada data dijumpai. Pastikan baris 'Fieldname' (dengan tarikh) dan baris Shiftcode / WorkStatus / OT turut di-copy.", dlfail:'Download dibatalkan. Tekan lama pada gambar untuk simpan.', save:'Atau tekan lama / klik kanan gambar → Save image.',
-  done:(n,x)=>`Siap: ${n} kalendar (${x}).`, ph_hol:'Cuti Umum',
-  c_title:'JADUAL KERJA & OT', c_total:'Jumlah OT', c_hrs:'Jam', c_leg:'Petunjuk:', c_l:['(Bekerja)','(Cuti)','(Rehat)','(Masa OT)'], c_time:'Masa OT:'},
+ zh: {title:'<b>马历</b> OT', sub:'从 Excel 贴上排班表 → 为每个人生成马历 PNG。', h1:'1. 贴上 Excel 数据', ph:'从 Excel 复制 Fieldname / Shiftcode / WorkStatus / OT 行，然后贴在这里',
+  hint1:'直接从 Excel 复制（Ctrl+C），包括有日期的 <b>Fieldname</b> 行。可一次贴上多人；每个名字各生成一张日历。如有 "Total OT (Hrs)" 列会优先使用。',
+  go:'生成日历',send:'发送到计划对比实际',noSend:'请先贴上 Excel 数据。', sample:'载入例子', clear:'清空', h2:'2. 设置（公共假期 &amp; OT 时数）', hint2:'公共假期：每行一个日期，格式 <code>YYYY-MM-DD 名称</code>。', hint3:'只有在数据没有 Total 列时才会在这里计算 OT 时数。',
+  lw:'工作日 OT（小时）', lo:'休息日 / 例假 OT（小时）', sop:'📘 SOP',
+  nodata:"找不到数据。请确认也复制了 'Fieldname' 行（含日期）以及 Shiftcode / WorkStatus / OT 行。", dlfail:'下载已取消。长按图片即可保存。', save:'或长按 / 右键点击图片 → 保存图片。',
+  done:(n,x)=>`完成：${n} 张日历（${x}）。`, ph_hol:'公共假期',
+  c_title:'工作与 OT 时间表', c_total:'OT 总计', c_hrs:'小时', c_leg:'图例：', c_l:['（上班）','（休息）','（例假）','（OT 时间）'], c_time:'OT 时间：'},
  en: {title:'Horse Calendar <b>OT</b>', sub:'Paste your roster from Excel → get a horse-style calendar PNG for each person.', h1:'1. Paste Excel data', ph:'Copy the Fieldname / Shiftcode / WorkStatus / OT rows from Excel, then paste here',
   hint1:'Copy straight from Excel (Ctrl+C), including the <b>Fieldname</b> row with the dates. You can paste several people at once; each name gets its own calendar. The "Total OT (Hrs)" column is used when present.',
   go:'Generate calendar',send:'Send to Plan vs Actual',noSend:'Paste the Excel data first.', sample:'Load example', clear:'Clear', h2:'2. Settings (public holidays &amp; OT hours)', hint2:'Public holidays: one line per date, format <code>YYYY-MM-DD Name</code>.', hint3:'OT hours are only calculated here when the data has no Total column.',
@@ -17,7 +17,7 @@ const T = {
   done:(n,x)=>`Done: ${n} calendar(s) (${x}).`, ph_hol:'Public Holiday',
   c_title:'WORK & OT SCHEDULE', c_total:'Total OT', c_hrs:'Hrs', c_leg:'Legend:', c_l:['(Working)','(Off day)','(Rest day)','(OT hours)'], c_time:'OT Time:'}
 };
-let LANG = 'ms';
+let LANG = 'en';
 try { LANG = new URLSearchParams(location.search).get('lang') || localStorage.getItem('kk-lang') || 'en'; } catch (e) {}
 if (!T[LANG]) LANG = 'en';
 let L = T[LANG];
@@ -37,7 +37,7 @@ const SAMPLE = "Fieldname\tName\t2026-12-01\t2026-12-02\t2026-12-03\t2026-12-04\
 const SANS = '"Arial Black","Segoe UI Black","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif';
 const BOLD = '"Segoe UI","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif';
 const SERIF = 'Georgia,"Times New Roman","Noto Serif SC",serif';
-const MS = ["JANUARI","FEBRUARI","MAC","APRIL","MEI","JUN","JULAI","OGOS","SEPTEMBER","OKTOBER","NOVEMBER","DISEMBER"];
+const ZHM = ["一月","二月","三月","四月","五月","六月","七月","八月","九月","十月","十一月","十二月"];
 const EN = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const CND = ["初一","初二","初三","初四","初五","初六","初七","初八","初九","初十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","廿一","廿二","廿三","廿四","廿五","廿六","廿七","廿八","廿九","三十"];
 const DAYS = [["星期日","AHAD","SUN","#fde9c8","#d7141a"],["星期一","ISNIN","MON","#c9f5c0","#111"],["星期二","SELASA","TUE","#8fd3f5","#111"],["星期三","RABU","WED","#c9a6f0","#111"],["星期四","KHAMIS","THU","#f5a6e6","#111"],["星期五","JUMAAT","FRI","#fbc39c","#111"],["星期六","SABTU","SAT","#c9a6f0","#111"]];
@@ -193,9 +193,9 @@ function draw(P, hol, hW, hO) {
   g.fillStyle = "#fff"; g.fillRect(456, 22, 4, 102);
   rr(g, 474, 20, 410, 106, 18, "#c8101e", "#ffd24a", 3);
   txt(g, String(M + 1), 540, 75, fit(g, String(M + 1), 110, 88, SANS, 900), "#fff");
-  txt(g, `${(LANG==="en"?EN:MS)[M]} ${Y}`, 742, 50, fit(g, `${(LANG==="en"?EN:MS)[M]} ${Y}`, 260, 32, SERIF, 900), "#fff");
+  txt(g, `${(LANG==="en"?EN:ZHM)[M]} ${Y}`, 742, 50, fit(g, `${(LANG==="en"?EN:ZHM)[M]} ${Y}`, 260, 32, SERIF, 900), "#fff");
   rr(g, 604, 76, 274, 40, 20, "#ffd21a");
-  txt(g, `${(LANG==="en"?MS:EN)[M]} ${Y}`, 741, 97, fit(g, `${(LANG==="en"?MS:EN)[M]} ${Y}`, 250, 26, SANS, 900), "#111");
+  txt(g, `${(LANG==="en"?ZHM:EN)[M]} ${Y}`, 741, 97, fit(g, `${(LANG==="en"?ZHM:EN)[M]} ${Y}`, 250, 26, SANS, 900), "#111");
   rr(g, 900, 8, W - 906, 128, 18, "#dcecfb", "#9cc3ec", 3);
   txt(g, `${L.c_total} (${P.name})`, 1047, 38, fit(g, `${L.c_total} (${P.name})`, 270, 26, BOLD, 700), "#0b2a6f");
   g.font = `900 64px ${SANS}`; const nw = g.measureText(totTxt).width;
@@ -304,7 +304,7 @@ async function run() {
     const url = cv.toDataURL("image/png");
     const fname = `OT_${p.name.replace(/\s+/g, "_")}_${EN[M]}_${Y}.png`;
     const box = document.createElement("div"); box.className = "cal";
-    const h = document.createElement("h3"); h.textContent = `${p.name} · ${(LANG==="en"?EN:MS)[M]} ${Y}`; box.append(h);
+    const h = document.createElement("h3"); h.textContent = `${p.name} · ${(LANG==="en"?EN:ZHM)[M]} ${Y}`; box.append(h);
     const img = document.createElement("img"); img.src = url; img.alt = `OT ${p.name}`; box.append(img);
     const row = document.createElement("div"); row.className = "row";
     const b = document.createElement("button"); b.className = "dl"; b.textContent = "Download PNG"; b.hidden = false;

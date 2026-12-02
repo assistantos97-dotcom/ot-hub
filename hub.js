@@ -15,15 +15,15 @@
         guide: ["User <b>Guide</b>", "Step-by-step instructions for the Planning Board (staff and managers), Horse Calendar and Plan vs Actual."]
       }
     },
-    ms: {
-      tag: "Pengurusan Kerja Lebih Masa", board: "Papan Perancangan", calendar: "Kalendar Kuda", plan: "Plan vs Actual", guide: "Panduan",
-      dark: "Mod gelap", light: "Mod cerah", help: "Cara guna page ini", menu: "Menu", note: "Prototaip. Data kekal dalam browser ini.", demo: "Prototaip · Demo", demo2: "⚠ Prototaip untuk ujian sahaja. Bukan sistem rasmi Linergy.", mini: "Kecilkan menu", maxi: "Besarkan menu", foot: "Prototaip OT Hub. Data yang diisi kekal dalam browser ini.", loading: "Menyediakan ruang kerja anda",
-      steps: {calendar: ["Tampal jadual", "Jana", "Muat turun PNG"], plan: ["Tampal jadual", "Isi jam sebenar", "Banding"], guide: [["Papan Perancangan", "#board"], ["Kalendar Kuda", "#calendar"], ["Plan vs Actual", "#plan"], ["Salin dari Excel", "#data"]]},
+    zh: {
+      tag: "加班管理", board: "计划表", calendar: "马历", plan: "计划对比实际", guide: "使用指南",
+      dark: "深色模式", light: "浅色模式", help: "如何使用本页", menu: "菜单", note: "原型。数据只保存在此浏览器。", demo: "原型 · 示例", demo2: "⚠ 仅供测试的原型，并非 Linergy 正式系统。", mini: "收起菜单", maxi: "展开菜单", foot: "OT Hub 原型。你输入的数据只保存在此浏览器。", loading: "正在载入工作区",
+      steps: {calendar: ["贴上排班表", "生成", "下载 PNG"], plan: ["贴上排班表", "输入实际时数", "对比"], guide: [["计划表", "#board"], ["马历", "#calendar"], ["计划对比实际", "#plan"], ["从 Excel 复制", "#data"]]},
       t: {
-        board: ["Papan Perancangan <b>OT</b>", "Susun OT untuk sebulan penuh. Heret blok antara pekerja dan hari; cuti umum dan hujung minggu ditanda."],
-        calendar: ["Kalendar <b>Kuda</b>", "Paste jadual dari Excel dan dapat kalendar kuda PNG untuk setiap orang."],
-        plan: ["OT <b>Plan vs Actual</b>", "Paste jadual, isi jam OT sebenar, dan banding jam serta RM dengan plan."],
-        guide: ["<b>Panduan</b> Pengguna", "Langkah demi langkah untuk Papan Perancangan (staf dan manager), Kalendar Kuda dan Plan vs Actual."]
+        board: ["OT <b>计划表</b>", "安排整个月的 OT。在员工和日期之间拖动时段；公共假期和周末已标出。"],
+        calendar: ["<b>马历</b>", "从 Excel 贴上排班表，为每个人生成马历风格的 PNG。"],
+        plan: ["OT <b>计划对比实际</b>", "贴上排班表，输入实际 OT 时数，并与计划对比时数和 RM。"],
+        guide: ["使用<b>指南</b>", "计划表（员工和经理）、马历及计划对比实际的逐步说明。"]
       }
     }
   };
@@ -53,7 +53,7 @@
       <div class="hub-sec" id="hubMenu"></div>
       <nav class="hub-nav" aria-label="Main">${NAV.map(([k, u]) => `<a href="${u}" data-k="${k}"${k === page ? ' class="on" aria-current="page"' : ""}>${svg(k)}<span></span></a>`).join("")}</nav>
       <div class="hub-tools">
-        <div class="hub-seg" role="group" aria-label="Language"><button type="button" data-l="ms">BM</button><button type="button" data-l="en">EN</button></div>
+        <div class="hub-seg" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></div>
         <button type="button" class="hub-theme" id="hubTheme"></button>
         <div class="hub-note" id="hubNote"></div>
       </div></aside>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,7 +45,7 @@ tfoot td.n{color:var(--pri)}
 </style>
 </head>
 <body data-page="plan" data-help="guide.html#plan">
-<header id="hub"></header><script src="hub.js"></script>
+<header id="hub"></header><script src="hub.js?v=84"></script>
 <main>
   <section class="card in">
     <h2 data-i="h1"></h2>
@@ -85,19 +85,19 @@ tfoot td.n{color:var(--pri)}
 {
 const $ = id => document.getElementById(id);
 const T = {
- ms:{title:'OT <b>Plan vs Actual</b>',sub:'Paste jadual dari Excel → jam & RM plan dikira sendiri → isi jam actual → banding.',cal:'Kalendar Kuda',
-  h1:'1. Paste jadual Excel & pilih cut-off',ph:'Copy baris Fieldname / Shiftcode / WorkStatus / OT dari Excel, paste di sini',
-  hint1:'Copy terus dari Excel (boleh penuh, termasuk ID / lajur tersembunyi). Isi tarikh cut-off sendiri. Jam actual disimpan dalam browser ini; tekan Reset untuk kosongkan semua.',
-  from:'Cut-off mula',to:'Cut-off tamat',go:'Kira',reset:'Reset',resetQ:'Tekan sekali lagi untuk padam semua',resetDone:'Semua data dikosongkan.',h2:'2. Tetapan kiraan (waktu shift, cuti umum, kadar)',
-  sEnd:'Shift biasa tamat',oStart:'OT hari OFF mula',brk:'Rehat hari OFF (jam)',hint2:'Jam plan = masa tamat OT − tamat shift (hari kerja), atau − mula OFF − rehat (hari OFF/REST). Jam dibundarkan ke bawah untuk bayaran; minimum 1 jam.',
-  hol:'Cuti umum (YYYY-MM-DD Nama, satu baris)',rt:'Kadar OT (Revised, MJG9–MJG14)',
-  day:'Hari',date:'Tarikh',type:'Jenis',plan:'Plan (jam)',planrm:'Plan RM',act:'Actual (jam)',actrm:'Actual RM',diff:'Beza RM',total:'Jumlah',
-  hrs:'Jam OT',rm:'Ringgit (RM)',tgt:'Sasaran',vs:'Actual vs Plan',left:'baki ke sasaran',
-  N:'Biasa',O:'OFF',P:'Cuti Umum',
-  nodata:"Tiada data dijumpai. Pastikan baris 'Fieldname' (dengan tarikh) dan baris WorkStatus / OT turut di-copy.",
-  done:(n,x)=>`Siap: ${n} orang (${x}).`,legend:['Sabtu/Ahad','Hari OFF/REST','Cuti umum'],
-  days:['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],
-  r:[['Hari biasa','Jam 1–2: RM10/jam','Jam ke-3 ke atas: RM30/jam'],['Hari OFF','1–7 jam: RM10/jam','8–10 jam: RM12.50/jam dari jam 1; 11 jam: RM200; jam ke-12+: +RM30/jam'],['Cuti umum','1–7 jam: RM20/jam','8 jam ke atas: RM25/jam dari jam 1']]},
+ zh:{title:'OT <b>计划对比实际</b>',sub:'从 Excel 贴上排班表 → 自动计算计划时数和 RM → 输入实际时数 → 对比。',cal:'马历',
+  h1:'1. 贴上 Excel 排班表并设定截止日',ph:'从 Excel 复制 Fieldname / Shiftcode / WorkStatus / OT 行，贴在这里',
+  hint1:'直接从 Excel 复制（整行也可以，包括编号 / 隐藏列）。自行填写截止日期。实际时数保存在此浏览器；按重设可清空全部。',
+  from:'截止开始',to:'截止结束',go:'计算',reset:'重设',resetQ:'再按一次以清空全部',resetDone:'所有数据已清空。',h2:'2. 计算设置（班次时间、公共假期、费率）',
+  sEnd:'正常下班时间',oStart:'休息日 OT 开始',brk:'休息日休息（小时）',hint2:'计划时数 = OT 结束时间 − 下班时间（工作日），或 − 休息日开始 − 休息（休息日 / 例假）。计算薪酬时小时向下取整；最少 1 小时。',
+  hol:'公共假期（YYYY-MM-DD 名称，每行一个）',rt:'OT 费率（Revised，MJG9–MJG14）',
+  day:'星期',date:'日期',type:'类型',plan:'计划（小时）',planrm:'计划 RM',act:'实际（小时）',actrm:'实际 RM',diff:'差额 RM',total:'合计',
+  hrs:'OT 时数',rm:'令吉 (RM)',tgt:'目标',vs:'实际对比计划',left:'距离目标',
+  N:'平日',O:'休息日',P:'公共假期',
+  nodata:"找不到数据。请确认也复制了 'Fieldname' 行（含日期）以及 WorkStatus / OT 行。",
+  done:(n,x)=>`完成：${n} 人（${x}）。`,legend:['周六/周日','休息日 / 例假','公共假期'],
+  days:['星期日','星期一','星期二','星期三','星期四','星期五','星期六'],
+  r:[['平日','第 1–2 小时：RM10/小时','第 3 小时起：RM30/小时'],['休息日','1–7 小时：RM10/小时','8–10 小时：从第 1 小时起 RM12.50/小时；11 小时：RM200；第 12 小时起：+RM30/小时'],['公共假期','1–7 小时：RM20/小时','8 小时以上：从第 1 小时起 RM25/小时']]},
  en:{title:'OT <b>Plan vs Actual</b>',sub:'Paste the roster from Excel → plan hours & RM are calculated → key in actual hours → compare.',cal:'Horse Calendar',
   h1:'1. Paste Excel roster & set the cut-off',ph:'Copy the Fieldname / Shiftcode / WorkStatus / OT rows from Excel, paste here',
   hint1:'Copy straight from Excel (full rows are fine, ID / hidden columns included). Enter your own cut-off dates. Actual hours are saved in this browser; press Reset to clear everything.',
@@ -112,7 +112,7 @@ const T = {
   days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
   r:[['Normal day','Hours 1–2: RM10/hr','From the 3rd hour: RM30/hr'],['OFF day','1–7 hrs: RM10/hr','8–10 hrs: RM12.50/hr from hour 1; 11 hrs: RM200; 12th hr+: +RM30/hr'],['Public holiday','1–7 hrs: RM20/hr','8 hrs and above: RM25/hr from hour 1']]}
 };
-let LANG='ms'; try{LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('kk-lang')||'en'}catch(e){} if(!T[LANG])LANG='en';
+let LANG='en'; try{LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('kk-lang')||'en'}catch(e){} if(!T[LANG])LANG='en';
 let L=T[LANG];
 
 // ---------- pay rules (Revised OT allowance MJG9–MJG14) ----------
