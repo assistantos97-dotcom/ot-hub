@@ -500,6 +500,91 @@ body.dev .wg.whide::before{content:"HIDDEN";position:absolute;inset:auto 12px 12
 @media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b-hero h2{font-size:22px}.big{font-size:32px}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1200px){.kpis-top{grid-template-columns:repeat(3,minmax(0,1fr))}.mid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.kpis-top{grid-template-columns:repeat(2,minmax(0,1fr))}.kc b{font-size:22px}.srch input{width:120px}.mpill h2{min-width:130px;font-size:14px}}
+/* ---------- v8.3 dashboard lists: search, sort, who's on OT ---------- */
+.dsr{position:relative;display:flex;align-items:center;gap:8px;height:38px;margin:4px 0 10px;padding:0 6px 0 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--mute);transition:border-color .25s,box-shadow .3s,background .25s}
+.dsr svg{width:16px;height:16px;flex:none;transition:color .25s,transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.dsr input{flex:1;min-width:0;border:0;background:transparent;min-height:0;height:100%;padding:0;font-size:13.5px;color:var(--ink);box-shadow:none}
+.dsr input:focus,.dsr input:focus-visible{outline:0;box-shadow:none}
+.dsr input::-webkit-search-cancel-button{display:none}
+.dsr:focus-within{border-color:var(--pri);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent),0 8px 22px color-mix(in srgb,var(--pri) 18%,transparent)}
+.dsr:focus-within svg{color:var(--pri);transform:rotate(-12deg) scale(1.12)}
+.dsr::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--pri),transparent);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.dsr:focus-within::after{transform:scaleX(1)}
+.dsx{display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:8px;background:var(--line);color:var(--ink);font-size:15px;line-height:1;cursor:pointer;opacity:0;transform:scale(.5) rotate(-90deg);pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1.5),background .2s;box-shadow:none}
+.dsr.has .dsx{opacity:1;transform:none;pointer-events:auto}.dsx:hover{background:var(--pri);color:#fff}
+.dlist-w{position:relative}
+.dlist{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:2px 4px 6px 2px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8px,#000 calc(100% - 18px),transparent 100%)}
+.dlist::-webkit-scrollbar{width:6px}.dlist::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px}.dlist::-webkit-scrollbar-thumb:hover{background:var(--pri)}
+.dnone{text-align:center;padding:18px 6px;grid-column:1/-1}
+mark{background:color-mix(in srgb,var(--pri) 26%,transparent);color:var(--ink);border-radius:4px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--pri);animation:markIn .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes markIn{from{background:var(--pri);color:#fff}}
+.dcnt{font-variant-numeric:tabular-nums}
+/* top OT: full ranked list */
+.tops.dlist{max-height:318px;gap:8px}
+.tp{cursor:pointer;grid-template-columns:28px auto 1fr auto;position:relative;overflow:hidden}
+.tp:hover{border-color:var(--line2);background:var(--card)}
+.tp .rk{position:relative;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;font-size:12px;color:var(--mute);background:transparent}
+.tp .rk em{font-style:normal;position:relative;z-index:1}
+.tp .rk svg{position:absolute;width:15px;height:15px;top:-9px;left:6.5px;color:#fbbf24;filter:drop-shadow(0 2px 4px rgba(251,191,36,.6));animation:crown 2.8s ease-in-out infinite}
+@keyframes crown{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-2px) rotate(6deg)}}
+.tp.r1 .rk{background:linear-gradient(140deg,#ff5a5f,#b3121a);color:#fff;box-shadow:0 6px 16px rgba(229,38,45,.45)}
+.tp.r2 .rk{background:linear-gradient(140deg,#4a4e58,#1c1e23);color:#fff}
+.tp.r3 .rk{background:var(--soft);color:var(--ink);border:1px solid var(--line2)}
+.tp.r1{border-color:color-mix(in srgb,var(--pri) 45%,var(--line));background:linear-gradient(100deg,color-mix(in srgb,var(--pri) 14%,var(--soft)),var(--soft) 60%)}
+.tp.r1::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.13) 45%,transparent 60%);background-size:250% 100%;animation:shine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+.tp .tph{background:#16181c}.tp.r1 .tph{background:var(--pri)}
+:root[data-theme="light"] .tp .tph{background:#26282e}:root[data-theme="light"] .tp.r1 .tph{background:var(--pri)}
+.tp.me{box-shadow:inset 3px 0 0 var(--pri)}
+.tpb{display:block;height:3px;margin-top:5px;border-radius:3px;background:var(--line);overflow:hidden}.tpb u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 55%,transparent),var(--pri));transform-origin:left;animation:growX .9s cubic-bezier(.2,.9,.3,1) both}
+/* who's on OT (selected day) */
+.dday{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.live{display:inline-flex;align-items:center;gap:5px;color:var(--pri);font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--pri);box-shadow:0 0 0 0 var(--pri);animation:livePing 1.6s ease-out infinite}
+@keyframes livePing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 70%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+.tlg{display:flex;align-items:center;gap:12px;margin:-2px 0 8px;font-size:11.5px;color:var(--mute);flex-wrap:wrap}
+.tlg span{display:inline-flex;align-items:center;gap:5px}.tlg b{font-weight:700}
+.tlg i{width:9px;height:9px;border-radius:50%}.tlg .on i{background:var(--ok);box-shadow:0 0 8px var(--ok)}.tlg .off i{background:var(--line2)}
+.tlg small{margin-left:auto;font-size:11px;opacity:.8}
+.team.dlist{max-height:286px;align-content:start}
+.tm{position:relative;padding:8px 2px 8px;border:1px solid transparent;transition:transform .25s,background .2s,border-color .25s,opacity .3s,filter .3s}
+.tm .av{transition:transform .25s,box-shadow .3s,filter .3s}
+.tm.on .av{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ok)}
+.tm.on .av::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:okRing 2.4s ease-out infinite;animation-delay:calc(var(--k,0) * .3s)}
+@keyframes okRing{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.tm.on .av::after{background:var(--ok)}
+.tm.off{opacity:.62}.tm.off .av{filter:grayscale(1) brightness(.85);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--line2)}.tm.off .av::after{background:var(--line2)}
+.tm.off:hover{opacity:1}.tm.off:hover .av{filter:none}
+.tm.me .av{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--pri)}
+.tm:hover{border-color:var(--line);background:var(--soft)}
+.tmh{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+.tm.on .tmh{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.tm.off .tmh{background:var(--soft);color:var(--mute);border:1px solid var(--line)}
+.cnt.bump,.big.bump{animation:bump .55s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.25);color:var(--pri)}100%{transform:scale(1)}}
+.big{display:inline-block;transform-origin:left center}
+/* OT hours: group tabs, search + sort */
+.b-hrs .wkg{margin:6px 0 4px}
+.dtool{display:flex;gap:8px;align-items:center;margin:4px 0 8px}.dtool .dsr{flex:1;margin:0;min-width:0}
+.dsel{position:relative;display:flex;align-items:center;gap:6px;height:38px;padding:0 4px 0 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;flex:none;transition:border-color .25s,box-shadow .3s}
+.dsel:focus-within{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
+.dsel select{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:700;min-height:0;height:100%;padding:0 4px;cursor:pointer;text-transform:none;letter-spacing:0;box-shadow:none;max-width:132px}
+.dsel select:focus{outline:0}.dsel select option{background:var(--card);color:var(--ink)}
+.pbars.dlist{max-height:300px;gap:4px}
+.gb em{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}.gb em small{font-size:10px;font-weight:700;color:var(--mute)}
+.gb.z{opacity:.55}.gb.me{box-shadow:inset 3px 0 0 var(--pri)}
+.gb i u{background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 55%,transparent),var(--pri));position:relative;overflow:hidden}
+.gb:hover i u::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);animation:barSweep .8s ease}
+@keyframes barSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.gbh{display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px;padding:6px 10px;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,var(--pri) 16%,transparent),transparent);border-left:3px solid var(--pri);font-size:12px}
+.gbh:first-child{margin-top:0}.gbh b{font-weight:800;letter-spacing:.02em}.gbh span{color:var(--mute);font-weight:600}.gbh em{font-style:normal;color:var(--ink);font-weight:800}
+/* card spotlight that follows the mouse */
+#bento>.card:not(.b-apr)::before{background:radial-gradient(360px circle at var(--mx,-600px) var(--my,-600px),color-mix(in srgb,var(--pri) 13%,transparent),transparent 62%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%)}
+:root[data-theme="light"] #bento>.card:not(.b-apr)::before{background:radial-gradient(360px circle at var(--mx,-600px) var(--my,-600px),color-mix(in srgb,var(--pri) 8%,transparent),transparent 62%)}
+@media (prefers-reduced-motion:reduce){.tp .rk svg,.tp.r1::after,.live i,.tm.on .av::before,mark,.tpb u{animation:none!important}}
+.tp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsel svg{width:15px;height:15px;color:var(--mute);flex:none}.dsel:focus-within svg{color:var(--pri)}
+.dtool .dsr{min-width:110px}
 </style>
 </head>
 <body data-page="board" data-help="guide.html#board">
@@ -529,8 +614,9 @@ body.dev .wg.whide::before{content:"HIDDEN";position:absolute;inset:auto 12px 12
         <div class="strip" id="strip"></div>
       </div>
       <div class="card b-top wg" data-w="top">
-        <div class="ch-h"><h2 data-t="topT"></h2><span class="hint" data-t="topS"></span></div>
-        <div class="tops" id="tops"></div>
+        <div class="ch-h"><h2 data-t="topT"></h2><span class="hint dcnt" id="topCnt"></span></div>
+        <label class="dsr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="qTop" type="search" data-tp="dqPh" autocomplete="off" spellcheck="false"><button type="button" class="dsx" data-dsx="qTop" aria-label="Clear">×</button></label>
+        <div class="dlist-w"><div class="tops dlist" id="tops"></div></div>
       </div>
       <div class="card b-act wg" data-w="act">
         <div class="ch-h"><h2 data-t="actT"></h2><button class="alt sm" id="rqOpen" type="button" data-t="rqSee"></button></div>
@@ -539,13 +625,17 @@ body.dev .wg.whide::before{content:"HIDDEN";position:absolute;inset:auto 12px 12
       </div>
 
     <div class="card b-team wg" data-w="team">
-      <div class="ch-h"><h2><span data-t="teamT"></span> <span class="cnt" id="teamN"></span></h2><span class="hint" id="sPpl"></span></div>
-      <div class="team" id="team"></div>
+      <div class="ch-h"><h2><span data-t="todT"></span> <span class="cnt" id="teamN"></span></h2><span class="hint dday" id="sPpl"></span></div>
+      <label class="dsr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="qTeam" type="search" data-tp="dqPh2" autocomplete="off" spellcheck="false"><button type="button" class="dsx" data-dsx="qTeam" aria-label="Clear">×</button></label>
+      <div class="tlg"><span class="on"><i></i><b data-t="dLgOn"></b></span><span class="off"><i></i><b data-t="dLgOff"></b></span><small id="tlgH"></small></div>
+      <div class="dlist-w"><div class="team dlist" id="team"></div></div>
     </div>
     <div class="card b-hrs wg" data-w="hrs">
       <div class="ch-h"><small data-t="hrsT"></small><span class="hint" id="sCnt"></span></div>
       <b class="big" id="sHrs">0</b>
-      <div class="pbars" id="gbars"></div>
+      <div class="tabs wkg" id="hrsTabs"></div>
+      <div class="dtool"><label class="dsr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="qHrs" type="search" data-tp="dqPh3" autocomplete="off" spellcheck="false"><button type="button" class="dsx" data-dsx="qHrs" aria-label="Clear">×</button></label><label class="dsel" data-tt="dSortL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg><select id="hrsSort"></select></label></div>
+      <div class="dlist-w"><div class="pbars dlist" id="gbars"></div></div>
     </div>
     <div class="card b-wk wg" data-w="wk">
       <div class="ch-h"><small data-t="wkT"></small><span class="hint" data-t="wkS"></span></div>
@@ -769,8 +859,10 @@ const TX = {
   ovL:"Semua OT (bertindih)", gapL:"Tiada siapa OT (Isn–Jum)", none:"Tiada", rmNote:"Anggaran bayaran guna kadar OT Revised MJG9–14 (jam dibundar ke bawah, minimum 1 j). Ini anggaran, bukan gaji sebenar.", rqStat:(p,a,r)=>`Permohonan bulan ini: ${p} menunggu · ${a} lulus · ${r} ditolak`, lkBoard:"Papan",
   WD:["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"], MN:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"]}
 };
+Object.assign(TX.en, {dqPh3:"Search…", todT:"Who's on OT", dqPh:"Search name or Staff ID", dqPh2:"Search anyone…", dLgOn:"On OT", dLgOff:"No OT", dNoOt:"No OT", dToday:"today", dHintQ:"Showing everyone who matches", dHintN:"Search to see staff without OT", dNobody:d=>`Nobody on OT on ${d}.`, dNoMatch:q=>`No one matches "${q}".`, dFound:(a,b)=>`${a} of ${b}`, topS2:n=>`${n} staff · ranked by hours`, dSortL:"Sort", sorts:{h:"Most hours", hA:"Fewest hours", n:"Most OT days", az:"Name A–Z", za:"Name Z–A", id:"Staff ID", grp:"By group"}, dDays:n=>`${n} day${n === 1 ? "" : "s"}`});
+Object.assign(TX.ms, {dqPh3:"Cari…", todT:"Siapa OT", dqPh:"Cari nama atau Staff ID", dqPh2:"Cari sesiapa…", dLgOn:"Ada OT", dLgOff:"Tiada OT", dNoOt:"Tiada OT", dToday:"hari ini", dHintQ:"Papar semua yang sepadan", dHintN:"Cari untuk lihat staf tanpa OT", dNobody:d=>`Tiada siapa OT pada ${d}.`, dNoMatch:q=>`Tiada padanan untuk "${q}".`, dFound:(a,b)=>`${a} daripada ${b}`, topS2:n=>`${n} staf · ikut jam`, dSortL:"Susun", sorts:{h:"Jam terbanyak", hA:"Jam tersedikit", n:"Hari OT terbanyak", az:"Nama A–Z", za:"Nama Z–A", id:"Staff ID", grp:"Ikut grup"}, dDays:n=>`${n} hari`});
 let X = TX.en;
-function applyT() { X = TX[(window.HUB && HUB.lang) || "en"] || TX.en; document.querySelectorAll("[data-t]").forEach(e => e.textContent = X[e.dataset.t]); document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = X[e.dataset.tp]); }
+function applyT() { X = TX[(window.HUB && HUB.lang) || "en"] || TX.en; document.querySelectorAll("[data-t]").forEach(e => e.textContent = X[e.dataset.t]); document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = X[e.dataset.tp]); document.querySelectorAll("[data-tt]").forEach(e => e.title = X[e.dataset.tt]); }
 
 // ---------- state ----------
 const KEY = "otb:v4";
@@ -1092,13 +1184,9 @@ function paintDash(D) {
   $("heroPill").innerHTML = `<i></i>${X.heroPill(ppl)}`;
   $("heroBtn").textContent = admin ? X.heroAdm(np) : me ? X.heroMe : ""; $("heroBtn").hidden = !admin && !me;
   // team
-  $("teamN").textContent = shown; $("sPpl").textContent = X.teamS(ppl);
-  const tm = ST.slice().sort((a, b) => (b.P.id === me) - (a.P.id === me) || b.h - a.h);
-  $("team").innerHTML = tm.map(x => `<div class="tm${x.n ? " on" : ""}${x.P.id === me ? " me" : ""}" role="button" tabindex="0" data-goto="${x.P.id}" title="${esc(X.goRow)}">${avt(x.P)}<b>${esc(x.P.name)}</b><small>ID ${esc(sidOf(x.P))}</small></div>`).join("") || `<p class="hint">${X.noStaff}</p>`;
+  lastD = D;
   // hours by group
-  $("sHrs").textContent = gH + "h"; $("sCnt").textContent = X.shiftsN(gN);
-  const pmx = Math.max(1, ...ST.map(x => x.h));
-  $("gbars").innerHTML = ST.slice().sort((a, b) => b.h - a.h).map(x => `<div class="gb" role="button" tabindex="0" data-goto="${x.P.id}" title="${esc(X.goRow)}">${avt(x.P)}<span>${esc(x.P.name)}<small>${esc(x.G.name)}</small></span><em>${x.h}h</em><i><u style="width:${Math.round(x.h / pmx * 100)}%"></u></i></div>`).join("") || `<p class="hint">${X.noStaff}</p>`;
+  paintHrs(false);
   // weekday load (Mon..Sun average)
   if (wkG !== "all" && !S.groups.some(g => g.id === wkG)) wkG = "all";
   $("wkTabs").innerHTML = [["all", X.all], ...S.groups.map(g => [g.id, g.name])].map(([k, t]) => `<button type="button" data-wk="${k}" class="${wkG === k ? "on" : ""}">${esc(t)}</button>`).join("");
@@ -1123,11 +1211,11 @@ function paintDash(D) {
   const smx = Math.max(1, ...dayTot.map(t => t.h));
   $("strip").innerHTML = days.map((x, i) => `<button type="button" class="sd${x.wk ? " wk" : ""}${x.hol ? " hl" : ""}${x.k === stripSel ? " on" : ""}" data-sd="${x.k}" title="${x.d} ${mon.slice(0, 3)} · ${dayTot[i].h}h${x.hol ? " · " + esc(x.hol) : ""}"><small>${esc(X.WD[x.w])}</small><b>${x.d}</b><i style="background:${dayTot[i].h ? `color-mix(in srgb, var(--pri) ${Math.round(25 + 75 * dayTot[i].h / smx)}%, transparent)` : "var(--line)"}"></i></button>`).join("");
   requestAnimationFrame(() => { const e = $("strip").querySelector(".sd.on"); if (e) $("strip").scrollLeft = e.offsetLeft - $("strip").clientWidth / 2 + e.offsetWidth / 2; });
-  // top OT
-  $("tops").innerHTML = onOt.slice(0, 4).map((x, i) => `<div class="tp"><span class="rk">${i + 1}</span>${avt(x.P)}<div><b>${esc(x.P.name)}</b><small>${esc(x.G.name)} · ${X.shiftsN(x.n)}</small></div><span class="tph">${x.h}h</span></div>`).join("") || `<p class="hint">${X.topNone}</p>`;
+  // top OT + who is on OT (selected day)
+  paintTop(false); paintTeam(false);
   if (dashFirst && window.HUB && HUB.motion) {
     dashFirst = false; document.body.classList.add("dash-first"); setTimeout(() => document.body.classList.remove("dash-first"), 3200 + HUB.delay);
-    const go = () => { HUB.count($("sHrs"), gH, "h", 1300); HUB.count($("covA"), withOt); HUB.count($("covB"), days.length); HUB.count($("kOv"), ovAll); HUB.count($("covNone"), none); HUB.count($("kPend"), np, "", 700); HUB.count($("teamN"), shown, "", 700); };
+    const go = () => { HUB.count($("sHrs"), hrsSum, "h", 1300); HUB.count($("covA"), withOt); HUB.count($("covB"), days.length); HUB.count($("kOv"), ovAll); HUB.count($("covNone"), none); HUB.count($("kPend"), np, "", 700); HUB.count($("teamN"), teamOn, "", 700); };
     [$("sHrs"), $("covA"), $("covB"), $("kOv"), $("covNone")].forEach(n => n.textContent = "0"); setTimeout(go, 350 + HUB.delay);
   } else { dashFirst = false; document.body.classList.remove("dash-first"); }
   // activity (requests history)
@@ -1141,7 +1229,7 @@ document.addEventListener("click", e => {
   const gt = e.target.closest("[data-goto]"); if (gt) return void gotoRow(gt.dataset.goto);
   const sd = e.target.closest("[data-sd]");
   if (sd) {
-    stripSel = sd.dataset.sd; document.querySelectorAll(".sd.on").forEach(x => x.classList.remove("on")); sd.classList.add("on");
+    stripSel = sd.dataset.sd; document.querySelectorAll(".sd.on").forEach(x => x.classList.remove("on")); sd.classList.add("on"); paintTeam(true, true);
     const th = [...document.querySelectorAll("#grid thead th.day")][+stripSel.slice(8) - 1];
     if (th) { th.scrollIntoView({behavior: "smooth", block: "nearest", inline: "center"}); th.classList.add("flash"); setTimeout(() => th.classList.remove("flash"), 1400); }
     return;
@@ -1150,6 +1238,87 @@ document.addEventListener("click", e => {
   if (ok || no) { const r = R.find(z => z.id === (ok || no).dataset[ok ? "dok" : "dno"]); if (!r || r.st !== "p") return; if (!admin) return void can(); decide(r, !!ok); return; }
   if (e.target.closest("#heroBtn")) { if (admin || me) openReqs(); else openModal("mLogin"); }
 });
+// ---------- v8.3 dashboard lists: search, sort, today's OT, FLIP motion ----------
+let lastD = null, hrsSum = 0, teamOn = 0;
+const dq = {qTop: "", qTeam: "", qHrs: ""};
+const DU = (() => { const d = {sort: "h", g: "all"}; try { return Object.assign(d, JSON.parse(localStorage.getItem("otb:dash")) || {}); } catch (e) { return d; } })();
+const saveDU = () => { try { localStorage.setItem("otb:dash", JSON.stringify({sort: DU.sort, g: DU.g})); } catch (e) {} };
+const qOk = (P, q) => !q || P.name.toLowerCase().includes(q) || String(sidOf(P)).toLowerCase().includes(q);
+const hl = (s, q) => { s = String(s); const i = q ? s.toLowerCase().indexOf(q) : -1; return i < 0 ? esc(s) : esc(s.slice(0, i)) + `<mark>${esc(s.slice(i, i + q.length))}</mark>` + esc(s.slice(i + q.length)); };
+const byName = (a, b) => a.P.name.localeCompare(b.P.name, undefined, {numeric: true, sensitivity: "base"});
+// FLIP: items that stay glide to their new place, new items rise in, removed items fade out
+function flip(box, html) {
+  if (RMO || !box.animate) { box.innerHTML = html; return; }
+  const old = new Map([...box.querySelectorAll("[data-fk]")].map(e => [e.dataset.fk, e.getBoundingClientRect()]));
+  box.innerHTML = html;
+  let k = 0;
+  box.querySelectorAll("[data-fk]").forEach(e => {
+    const o = old.get(e.dataset.fk), n = e.getBoundingClientRect();
+    if (o) { const dx = o.left - n.left, dy = o.top - n.top; if (dx || dy) e.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: "none"}], {duration: 520, easing: "cubic-bezier(.2,.9,.25,1)"}); }
+    else e.animate([{opacity: 0, transform: "translateY(10px) scale(.94)", filter: "blur(6px)"}, {opacity: 1, transform: "none", filter: "blur(0)"}], {duration: 420, delay: Math.min(k++, 10) * 35, easing: "cubic-bezier(.2,.9,.3,1.2)", fill: "backwards"});
+  });
+  const em = box.querySelector(".dnone"); if (em) em.animate([{opacity: 0, transform: "scale(.96)"}, {opacity: 1, transform: "none"}], {duration: 300, easing: "ease-out"});
+}
+const setL = (id, html, anim) => anim ? flip($(id), html) : ($(id).innerHTML = html);
+const markHas = id => { const i = $(id); if (i) i.closest(".dsr").classList.toggle("has", !!i.value); };
+
+function paintTop(anim) {
+  const D = lastD; if (!D) return; const q = dq.qTop.trim().toLowerCase();
+  const all = D.ST.filter(x => x.n).sort((a, b) => b.h - a.h || byName(a, b)), mx = Math.max(1, ...all.map(x => x.h));
+  const L = all.map((x, i) => ({x, r: i + 1})).filter(o => qOk(o.x.P, q));
+  $("topCnt").textContent = q ? X.dFound(L.length, all.length) : X.topS2(all.length);
+  setL("tops", L.map(({x, r}) => `<div class="tp${r <= 3 ? " r" + r : ""}${x.P.id === me ? " me" : ""}" role="button" tabindex="0" data-goto="${x.P.id}" data-fk="${x.P.id}" title="${esc(X.goRow)}" style="--i:${r}"><span class="rk">${r === 1 ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/></svg>` : ""}<em>${r}</em></span>${avt(x.P)}<div><b>${hl(x.P.name, q)}</b><small>${esc(x.G.name)} · ID ${hl(sidOf(x.P), q)} · ${X.dDays(x.n)}</small><i class="tpb"><u style="width:${Math.round(x.h / mx * 100)}%"></u></i></div><span class="tph">${x.h}h</span></div>`).join("")
+    || `<p class="hint dnone">${all.length ? esc(X.dNoMatch(dq.qTop.trim())) : X.topNone}</p>`, anim);
+}
+
+function paintTeam(anim, dayChange) {
+  const D = lastD; if (!D) return; const q = dq.qTeam.trim().toLowerCase();
+  const dd = D.days.find(x => x.k === stripSel) || D.days[0], now = new Date();
+  const isT = dd.k === iso(now.getFullYear(), now.getMonth(), now.getDate());
+  const L = D.ST.map(x => ({x, h: S.ot[`${x.P.id}|${dd.k}`] || 0}));
+  const on = L.filter(o => o.h); teamOn = on.length;
+  const show = (q ? L.filter(o => qOk(o.x.P, q)) : on).sort((a, b) => (b.x.P.id === me) - (a.x.P.id === me) || !!b.h - !!a.h || b.h - a.h || byName(a.x, b.x));
+  const dTxt = `${X.WD[dd.w]}, ${dd.d} ${X.MN[S.m].slice(0, 3)}`;
+  $("teamN").textContent = teamOn;
+  $("sPpl").innerHTML = `${isT ? `<b class="live"><i></i>${esc(X.dToday)}</b> · ` : ""}${esc(dTxt)}${dd.hol ? " · 🎌" : ""}`;
+  $("tlgH").textContent = q ? X.dHintQ : X.dHintN;
+  setL("team", show.map(({x, h}) => `<div class="tm ${h ? "on" : "off"}${x.P.id === me ? " me" : ""}" role="button" tabindex="0" data-goto="${x.P.id}" data-fk="${x.P.id}" title="${esc(X.goRow)}">${avt(x.P)}<b>${hl(x.P.name, q)}</b><small>ID ${hl(sidOf(x.P), q)}</small><span class="tmh">${h ? h + "h" : esc(X.dNoOt)}</span></div>`).join("")
+    || `<p class="hint dnone">${q ? esc(X.dNoMatch(dq.qTeam.trim())) : esc(X.dNobody(dTxt))}</p>`, anim);
+  if (dayChange && !RMO) { const c = $("teamN"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+}
+
+function paintHrs(anim) {
+  const D = lastD; if (!D) return; const q = dq.qHrs.trim().toLowerCase();
+  if (DU.g !== "all" && !S.groups.some(g => g.id === DU.g)) DU.g = "all";
+  if (!X.sorts[DU.sort]) DU.sort = "h";
+  $("hrsTabs").innerHTML = [["all", X.all], ...S.groups.map(g => [g.id, g.name])].map(([k, t]) => `<button type="button" data-hg="${k}" class="${DU.g === k ? "on" : ""}">${esc(t)}</button>`).join("");
+  const sel = $("hrsSort"); sel.innerHTML = Object.entries(X.sorts).filter(([k]) => k !== "grp" || DU.g === "all").map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join(""); sel.value = DU.sort === "grp" && DU.g !== "all" ? "h" : DU.sort;
+  const inG = D.ST.filter(x => DU.g === "all" || x.P.g === DU.g), L = inG.filter(x => qOk(x.P, q));
+  const gi = id => S.groups.findIndex(g => g.id === id), srt = sel.value;
+  const C = {h: (a, b) => b.h - a.h, hA: (a, b) => a.h - b.h, n: (a, b) => b.n - a.n || b.h - a.h, az: byName, za: (a, b) => byName(b, a), id: (a, b) => String(sidOf(a.P)).localeCompare(String(sidOf(b.P)), undefined, {numeric: true}), grp: (a, b) => gi(a.P.g) - gi(b.P.g) || b.h - a.h}[srt];
+  L.sort((a, b) => C(a, b) || byName(a, b));
+  const gN = inG.reduce((a, x) => a + x.n, 0); hrsSum = inG.reduce((a, x) => a + x.h, 0);
+  const prev = parseFloat($("sHrs").textContent) || 0;
+  if (anim && window.HUB && HUB.motion && prev !== hrsSum) { const c = $("sHrs"); HUB.count(c, hrsSum, "h", 700); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } else $("sHrs").textContent = hrsSum + "h";
+  $("sCnt").textContent = X.shiftsN(gN) + (q ? ` · ${X.dFound(L.length, inG.length)}` : "");
+  const pmx = Math.max(1, ...D.ST.map(x => x.h)), rank = new Map(inG.slice().sort((a, b) => b.h - a.h || byName(a, b)).map((x, i) => [x.P.id, i + 1]));
+  const row = x => `<div class="gb${x.P.id === me ? " me" : ""}${x.h ? "" : " z"}" role="button" tabindex="0" data-goto="${x.P.id}" data-fk="${x.P.id}" title="${esc(X.goRow)}">${avt(x.P)}<span>${hl(x.P.name, q)}<small>${esc(x.G.name)} · ID ${hl(sidOf(x.P), q)} · ${X.dDays(x.n)}</small></span><em>${x.h}h<small>#${rank.get(x.P.id)}</small></em><i><u style="width:${Math.round(x.h / pmx * 100)}%"></u></i></div>`;
+  let html = "";
+  if (srt === "grp") S.groups.forEach(g => { const m = L.filter(x => x.P.g === g.id); if (!m.length) return; const t = m.reduce((a, x) => a + x.h, 0); html += `<div class="gbh" data-fk="g-${g.id}"><b>${esc(g.name)}</b><span>${m.length} · <em>${t}h</em></span></div>` + m.map(row).join(""); });
+  else html = L.map(row).join("");
+  setL("gbars", html || `<p class="hint dnone">${q ? esc(X.dNoMatch(dq.qHrs.trim())) : X.noStaff}</p>`, anim);
+  if (anim && !RMO) $("gbars").querySelectorAll(".gb i u").forEach((u, i) => u.animate([{transform: "scaleX(0)"}, {transform: "none"}], {duration: 700, delay: 120 + Math.min(i, 12) * 30, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards"}));
+}
+const DPAINT = {qTop: paintTop, qTeam: paintTeam, qHrs: paintHrs};
+document.addEventListener("input", e => { const id = e.target.id; if (!(id in DPAINT)) return; dq[id] = e.target.value; markHas(id); DPAINT[id](true); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && e.target.id in DPAINT && e.target.value) { e.stopPropagation(); e.target.value = ""; e.target.dispatchEvent(new Event("input", {bubbles: true})); } }, true);
+document.addEventListener("click", e => {
+  const x = e.target.closest("[data-dsx]"); if (x) { e.preventDefault(); const i = $(x.dataset.dsx); i.value = ""; i.dispatchEvent(new Event("input", {bubbles: true})); i.focus(); return; }
+  const g = e.target.closest("[data-hg]"); if (g && !dev) { DU.g = g.dataset.hg; saveDU(); paintHrs(true); }
+});
+$("hrsSort").addEventListener("change", e => { DU.sort = e.target.value; saveDU(); paintHrs(true); });
+// card spotlight: soft red light follows the pointer over dashboard cards
+document.addEventListener("pointermove", e => { if (RMO || e.pointerType !== "mouse") return; const c = e.target.closest && e.target.closest("#bento > .card"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); }, {passive: true});
 // ---------- daily OT chart (inline SVG) ----------
 let Q = "";
 function drawChart(days, dayTot) {
