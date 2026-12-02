@@ -399,10 +399,36 @@ body.dash-first .sd{animation:fadeUp .4s both;animation-delay:calc(var(--d0,0ms)
 .b-wk .wkbars{height:132px}
 #grid tr.rowflash>*{animation:rowFlash 2.2s ease}
 @keyframes rowFlash{0%,35%{background:color-mix(in srgb,var(--pri) 28%,transparent);box-shadow:inset 0 0 0 1px var(--pri)}100%{background:inherit}}
+/* ---- developer mode: layout editor (front end only) ---- */
+.devbar{position:sticky;top:10px;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:18px;color:#fff;background:repeating-linear-gradient(135deg,rgba(229,38,45,.16) 0 12px,rgba(229,38,45,.06) 12px 24px),linear-gradient(120deg,#1c1e24,#121317);border:1px solid #e5262d;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.devbar[hidden]{display:none}
+.dv-t{display:flex;flex-direction:column;margin-right:auto;font-size:14px}.dv-t small{color:#b9bec7;font-size:12px}
+.dv-st{font-size:12px;font-weight:700;color:#fbbf24}.dv-st.ok{color:#4ade80}
+.devbar button{border-radius:999px;min-height:36px}
+body.dev .wg{outline:2px dashed rgba(229,38,45,.55);outline-offset:3px;cursor:grab;position:relative;overflow:visible!important;border-top:30px solid rgba(229,38,45,.22)!important}
+body.dev .wg.dragging{opacity:.35;outline-style:solid}
+body.dev .wg.drop-before{box-shadow:-6px 0 0 -1px #e5262d}body.dev .wg.drop-after{box-shadow:6px 0 0 -1px #e5262d}
+body.dev .wg *{pointer-events:none}body.dev .wg .wtool,body.dev .wg .wtool *,body.dev .wg .wgrip{pointer-events:auto}
+.wtool{position:absolute;top:-27px;left:8px;max-width:calc(100% - 20px);flex-wrap:wrap;z-index:20;display:flex;align-items:center;gap:3px;padding:3px;border-radius:14px;background:#16181c;border:1px solid #e5262d;box-shadow:0 8px 20px rgba(0,0,0,.4);color:#fff;font:700 11.5px var(--font)}
+.wtool b{padding:0 6px 0 8px;white-space:nowrap}
+.wtool button{min-height:24px;height:24px;min-width:24px;padding:0 7px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;font:800 11.5px var(--font);cursor:pointer}
+.wtool button:hover{background:#e5262d}
+.wtool button,.wtool .sz{display:none}body.dev .wg:hover .wtool button,body.dev .wg:hover .wtool .sz,body.dev .wg:focus-within .wtool button,body.dev .wg:focus-within .wtool .sz{display:inline-block}body.dev .wg:hover{z-index:5}
+@media(hover:none){.wtool button,.wtool .sz{display:inline-block}}
+.wtool .sz{color:#fbbf24;padding:0 4px;white-space:nowrap}
+.wgrip{position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:6px;background:#e5262d;cursor:nwse-resize;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.wgrip::after{content:"";position:absolute;inset:5px;border-right:2px solid #fff;border-bottom:2px solid #fff}
+.wg.whide{display:none}body.dev .wg.whide{display:block;opacity:.4;filter:grayscale(.6)}
+body.dev .wg.whide::before{content:"HIDDEN";position:absolute;inset:auto 12px 12px auto;z-index:5;font:800 11px var(--font);letter-spacing:.1em;color:#fff;background:#5d616b;border-radius:6px;padding:3px 8px}
+.wg.sty-dark{background:linear-gradient(150deg,#1c1e24,#121317)!important;color:#fff;border-color:rgba(255,255,255,.06)!important}.wg.sty-dark .hint,.wg.sty-dark small{color:#b9bec7}
+.wg.sty-red{background:radial-gradient(360px 200px at 100% 120%,rgba(229,38,45,.45),transparent 70%),linear-gradient(150deg,#2a0d10,#16181c)!important;color:#fff;border-color:rgba(229,38,45,.5)!important}.wg.sty-red .hint,.wg.sty-red small{color:#d5b9bb}
+.wg.sty-line{background:transparent!important;border:1.5px solid var(--pri)!important;box-shadow:none!important;backdrop-filter:none}
 #grid thead th.day.flash{background:var(--pri)!important;color:#fff;transition:background .3s}
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,340px);grid-template-rows:auto auto 1fr;gap:16px;align-items:start}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));min-height:40px;grid-auto-rows:4px;column-gap:16px;row-gap:0;align-items:start}
+.wg{grid-column:span var(--w,3);grid-row:span var(--rs,40);min-width:0;align-self:start}
+.wg.fixh{overflow:auto}
 .bento>.card,.b-apr,.b-hero{border-radius:24px}
-.b-hero{grid-column:1/4;position:relative;overflow:hidden;color:#fff;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:132px;
+.b-hero{position:relative;overflow:hidden;color:#fff;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:132px;
   background:radial-gradient(520px 220px at 88% 120%,rgba(229,38,45,.55),transparent 70%),radial-gradient(380px 200px at 0% -30%,rgba(255,255,255,.08),transparent 70%),linear-gradient(120deg,#1c1e24,#121317 60%,#22090b);box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}
 .b-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.07);box-shadow:0 0 0 30px rgba(255,255,255,.02),0 0 0 60px rgba(255,255,255,.015);pointer-events:none}
 .hero-txt{position:relative;z-index:1;min-width:0}
@@ -415,7 +441,7 @@ body.dash-first .sd{animation:fadeUp .4s both;animation-delay:calc(var(--d0,0ms)
 .avs{display:flex;align-items:center}.avs .av{margin-left:-7px;box-shadow:0 0 0 2px #17191d}.avs .av:first-child{margin-left:0}
 .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#fff;flex:none;letter-spacing:-.3px}
 .av.more{background:rgba(255,255,255,.14);font-size:11.5px}
-.b-side{grid-column:4;grid-row:1/span 3;display:grid;gap:16px;align-content:start;min-width:0}.b-side>.card,.bento>*{min-width:0}
+.bento>*{min-width:0}
 .cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.cal-h h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
 .cal-nav{display:flex;gap:6px}.cal-nav button.ico{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-size:17px}.cal-nav button.ico:hover{border-color:var(--pri)}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;scroll-snap-type:x proximity}
@@ -453,7 +479,6 @@ body.dash-first .sd{animation:fadeUp .4s both;animation-delay:calc(var(--d0,0ms)
 .wb i{width:100%;max-width:30px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:block;min-height:6px}
 .wb.mx i{background:linear-gradient(180deg,#ff5a5f,#e5262d);border-color:transparent;box-shadow:0 8px 18px rgba(229,38,45,.35)}
 .wb small{font-size:11px;color:var(--mute);font-weight:700}.wb b{font-size:11px;font-weight:800}
-.b-chart{grid-column:1/4}
 .pill{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .covbig{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px}.covbig b{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}.covbig i{font-style:normal;color:var(--line2);font-size:30px}.covbig small{color:var(--mute);font-size:12px}
 .dash{display:flex;gap:3px;height:20px;margin-bottom:14px}.dash i{flex:1;border-radius:2px;background:var(--line)}.dash i.on{background:var(--pri)}.dash i.ov{background:var(--warn)}
@@ -470,9 +495,9 @@ body.dash-first .sd{animation:fadeUp .4s both;animation-delay:calc(var(--d0,0ms)
 .apr .bt{display:flex;gap:6px}.apr .bt button{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;border:1px solid #e1e3e8;background:#fff;color:#16181d;font-weight:800;cursor:pointer;box-shadow:none}
 .apr .bt button.ok{background:#16181d;color:#fff;border-color:#16181d}.apr .bt button.op{width:auto;padding:0 14px;border-radius:999px;font-size:12px}
 .apr-more{margin:10px 4px 0;font-size:12px;color:#9ba0aa}.apr-none{margin:4px 0;font-size:14px;color:#d5d9e0}.apr-none b{color:#4ade80}
-@media(max-width:1280px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.b-hero,.b-chart{grid-column:1/-1}.b-side{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.b-hol{grid-column:1/-1}}
-@media(max-width:900px){.b-side{grid-template-columns:1fr}}
-@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b-team,.b-hrs,.b-wk{order:1}.b-side{order:2}.b-chart,.b-cov,.b-apr,.b-hol{order:3}.b-hero h2{font-size:22px}.big{font-size:32px}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1280px){.wg{grid-column:span var(--wm,6)}}
+
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b-hero h2{font-size:22px}.big{font-size:32px}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1200px){.kpis-top{grid-template-columns:repeat(3,minmax(0,1fr))}.mid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.kpis-top{grid-template-columns:repeat(2,minmax(0,1fr))}.kc b{font-size:22px}.srch input{width:120px}.mpill h2{min-width:130px;font-size:14px}}
 </style>
@@ -485,54 +510,60 @@ body.dash-first .sd{animation:fadeUp .4s both;animation-delay:calc(var(--d0,0ms)
     <div class="tb-act"><button class="alt" id="ntfBtn" type="button" hidden></button><button class="alt" id="rqBtn" type="button"></button><button class="alt" id="sumBtn" type="button"></button><div class="adm" id="adm"></div></div>
   </div>
 
-  <section class="bento">
-    <div class="b-hero" id="hero">
+  <div class="devbar" id="devBar" hidden>
+    <span class="dv-t">🛠 <b data-t="dvT"></b><small data-t="dvS"></small></span>
+    <span class="dv-st" id="dvState"></span>
+    <button type="button" class="alt" id="dvRevert" data-t="dvRevert"></button>
+    <button type="button" class="alt" id="dvOrig" data-t="dvOrig"></button>
+    <button type="button" id="dvSave" data-t="dvSave"></button>
+    <button type="button" class="alt" id="dvExit" data-t="dvExit"></button>
+  </div>
+  <section class="bento" id="bento">
+    <div class="b-hero wg" id="hero" data-w="hero">
       <div class="hero-txt"><h2 id="heroT"></h2><p id="heroS"></p></div>
       <div class="hero-act"><div class="avs" id="heroAv"></div><button type="button" class="hero-btn" id="heroBtn"></button><span class="hero-pill" id="heroPill"></span></div>
     </div>
 
-    <aside class="b-side">
-      <div class="card b-cal">
+      <div class="card b-cal wg" data-w="cal">
         <div class="cal-h"><h2 id="mTitle"></h2><div class="cal-nav"><button class="ico" id="prev" type="button" aria-label="Previous month">‹</button><button class="ico" id="next" type="button" aria-label="Next month">›</button></div></div>
         <div class="strip" id="strip"></div>
       </div>
-      <div class="card b-top">
+      <div class="card b-top wg" data-w="top">
         <div class="ch-h"><h2 data-t="topT"></h2><span class="hint" data-t="topS"></span></div>
         <div class="tops" id="tops"></div>
       </div>
-      <div class="card b-act">
+      <div class="card b-act wg" data-w="act">
         <div class="ch-h"><h2 data-t="actT"></h2><button class="alt sm" id="rqOpen" type="button" data-t="rqSee"></button></div>
         <div class="tabs" id="actTabs"></div>
         <div id="rqMini"></div>
       </div>
-    </aside>
 
-    <div class="card b-team">
+    <div class="card b-team wg" data-w="team">
       <div class="ch-h"><h2><span data-t="teamT"></span> <span class="cnt" id="teamN"></span></h2><span class="hint" id="sPpl"></span></div>
       <div class="team" id="team"></div>
     </div>
-    <div class="card b-hrs">
+    <div class="card b-hrs wg" data-w="hrs">
       <div class="ch-h"><small data-t="hrsT"></small><span class="hint" id="sCnt"></span></div>
       <b class="big" id="sHrs">0</b>
       <div class="pbars" id="gbars"></div>
     </div>
-    <div class="card b-wk">
+    <div class="card b-wk wg" data-w="wk">
       <div class="ch-h"><small data-t="wkT"></small><span class="hint" data-t="wkS"></span></div>
       <div class="tabs wkg" id="wkTabs"></div>
       <div class="wkbars" id="wkbars"></div>
     </div>
 
-    <div class="card b-cov" id="kcOv">
+    <div class="card b-cov wg" id="kcOv" data-w="cov">
       <div class="ch-h"><h2 data-t="covT"></h2><span class="pill" data-t="covS"></span></div>
       <div class="covbig"><b id="covA">0</b><i>|</i><b id="covB">0</b><small data-t="covL"></small></div>
       <div class="dash" id="covBar"></div>
       <div class="covt"><div><b id="kOv">0</b><small data-t="kOv2"></small></div><div><b id="covNone">0</b><small data-t="covNone"></small></div></div>
     </div>
-    <div class="b-apr" id="kcPend">
+    <div class="b-apr wg" id="kcPend" data-w="apr">
       <div class="apr-h"><span data-t="aprT"></span><b class="nb2" id="kPend">0</b></div>
       <div id="aprBody"></div>
     </div>
-    <div class="card b-hol">
+    <div class="card b-hol wg" data-w="hol">
       <h2 data-t="hTitle"></h2>
       <ul class="hlist" id="hlist"></ul>
       <details style="margin-top:12px"><summary data-t="hEdit"></summary>
@@ -698,7 +729,7 @@ const TX = {
   myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Name", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", edT:"Edit staff name & Staff ID", edP:"Only the admin can change these. The Staff ID is used to log in; the name must not be the same as another staff member\u2019s.", edName:"Name", edSid:"Staff ID", edSave:"Save", eNameEmpty:"Name cannot be empty.", tEdSaved:n=>`Saved: ${n}.`, tNameSaved:"Name saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
-  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", heroT:(m,w)=>`${m} OT is ${w}`, moodBusy:"busy", moodSteady:"steady", moodQuiet:"quiet", moodNone:"empty so far", heroS:(h,p,o)=>`<b>${h}h</b> planned · <b>${p}</b> request${p === 1 ? "" : "s"} waiting for approval · <b>${o}</b> overlap day${o === 1 ? "" : "s"}. Everything else is on track.`, heroPill:n=>`${n} staff on OT`, heroAdm:n=>n ? `Review ${n} request${n === 1 ? "" : "s"}` : "Open requests", heroMe:"My requests", heroView:"Log in", teamT:"Team", teamS:n=>`${n} on OT`, noStaff:"No staff yet.", hrsT:"OT hours · by person", goRow:"Show this person in the board", shiftsN:n=>`${n} shift${n === 1 ? "" : "s"}`, wkT:"Load by weekday", wkS:"avg h / day", covT:"Coverage", covS:"This month", covL:"days with OT / days", covNone:"Weekdays with no OT", aprT:"Needs approval", aprMv:"Move", aprChg:"Change", aprMore:n=>`+${n} more waiting`, aprNone:"Nothing waiting. All clear.", topT:"Top OT", topS:"most hours", topNone:"No OT planned yet.", actT:"Activity", actAll:"All", actWait:"Waiting", actDone:"Decided", actMv:(h,a,b)=>`asked to move ${h} · ${a} → ${b}`, actChg:(d,a,b)=>`asked to change ${d} · ${a} → ${b}`, stWait:"Waiting", stOk:"Approved", stNo:"Rejected", lgDemo:"Prototype · Demo", fgH1:"Forgot", fgH2:"password?", fgSub:"Passwords are reset by your admin. It only takes a minute.", fgS1:"Tell your admin your Staff ID (shown under your name).", fgS2:"The admin opens 👥 Staff accounts and presses Reset or Set.", fgS3:"Log in with the new password, then change it in 🔑 My password.", fgBack:"Back to log in", lgH1:"Welcome", lgH2:"back", lgSub:"Log in with your Staff ID to manage your OT.", lgIdPh:"e.g. 1001 or Person A", lgPwPh:"Your password", lgRem:"Remember my ID", lgForgot:"Forgot password?", lgForgotT:"Ask your admin: they can reset it in 👥 Staff accounts.", lgRoles:"Who logs in here", lgStaff:"Staff", lgStaffS:"Change your own OT only", lgAdm:"Admin", lgAdmS:"Plan, approve and manage", lgView:"Just looking?", lgBack:"Back to the board (view only)", impBtn:"📥 Import Excel", impT:"Import OT plan from Excel", impP:"Copy the rows from your Excel OT plan (Fieldname / Shiftcode / WorkStatus / OT, same format as the Horse Calendar) and paste below. Paste one group at a time and choose that group first.", impGrp:"Put these staff in group", impEnd:"Normal shift ends", impOff:"OFF-day OT starts", impBrk:"OFF-day break (hrs)", impPh:"Paste the Excel rows here (Ctrl+V)", impRep:"Replace these staff\u2019s OT on the pasted dates", impWs:"Also take W / OFF / REST from Excel", impEx:"Load example", impUndo:"↶ Undo last import", impChk:"Check", impGo:"Import", impNone:"No staff found. Copy the Fieldname row (with dates) and the Shiftcode / WorkStatus / OT rows.", impName:"Staff", impId:"Staff ID", impGroup:"Group", impSt:"Status", impDays:"OT days", impHrs:"OT hours", impXls:"Excel total", stNew:"New", stUpd:"Update", stMv:g=>`Move from ${g}`, impSum:(n,d,h,m)=>`${n} staff · ${d} OT days · ${h} hours · month: ${m}`, tImp:(n,d)=>`Imported ${n} staff and ${d} OT days.`, tUndo:"Last import undone.", impNoUndo:"Nothing to undo.", impBadH:n=>`${n} OT time(s) could not be turned into hours and were skipped.`, tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", dvT:"Developer mode", dvS:"Front end only: drag boxes to move, use the toolbar or the red corner to resize. Data and rules cannot be changed here.", dvRevert:"↶ Revert", dvOrig:"⟲ Original", dvSave:"💾 Save layout", dvExit:"Exit", dvDirty:"Unsaved changes", dvSaved:"Saved", tDvIn:"Developer mode on: edit the dashboard layout.", tDvSave:"Layout saved for this browser.", tDvRevert:"Back to the last saved layout.", tDvOrig:"Original layout restored. Press Save to keep it.", tDvOut:"Developer mode ended.", tDvDiscard:"Developer mode ended. Unsaved layout changes were discarded.", dvW:"Width", dvH:"Height", dvAuto:"auto", dvStyle:"Change style", dvHide:"Hide / show", dvMove:"Drag to move", wNames:{hero:"Banner", cal:"Calendar", top:"Top OT", act:"Activity", team:"Team", hrs:"OT hours", wk:"Weekday load", cov:"Coverage", apr:"Needs approval", hol:"Holidays"}, devBadge:"🛠 Developer", heroT:(m,w)=>`${m} OT is ${w}`, moodBusy:"busy", moodSteady:"steady", moodQuiet:"quiet", moodNone:"empty so far", heroS:(h,p,o)=>`<b>${h}h</b> planned · <b>${p}</b> request${p === 1 ? "" : "s"} waiting for approval · <b>${o}</b> overlap day${o === 1 ? "" : "s"}. Everything else is on track.`, heroPill:n=>`${n} staff on OT`, heroAdm:n=>n ? `Review ${n} request${n === 1 ? "" : "s"}` : "Open requests", heroMe:"My requests", heroView:"Log in", teamT:"Team", teamS:n=>`${n} on OT`, noStaff:"No staff yet.", hrsT:"OT hours · by person", goRow:"Show this person in the board", shiftsN:n=>`${n} shift${n === 1 ? "" : "s"}`, wkT:"Load by weekday", wkS:"avg h / day", covT:"Coverage", covS:"This month", covL:"days with OT / days", covNone:"Weekdays with no OT", aprT:"Needs approval", aprMv:"Move", aprChg:"Change", aprMore:n=>`+${n} more waiting`, aprNone:"Nothing waiting. All clear.", topT:"Top OT", topS:"most hours", topNone:"No OT planned yet.", actT:"Activity", actAll:"All", actWait:"Waiting", actDone:"Decided", actMv:(h,a,b)=>`asked to move ${h} · ${a} → ${b}`, actChg:(d,a,b)=>`asked to change ${d} · ${a} → ${b}`, stWait:"Waiting", stOk:"Approved", stNo:"Rejected", lgDemo:"Prototype · Demo", fgH1:"Forgot", fgH2:"password?", fgSub:"Passwords are reset by your admin. It only takes a minute.", fgS1:"Tell your admin your Staff ID (shown under your name).", fgS2:"The admin opens 👥 Staff accounts and presses Reset or Set.", fgS3:"Log in with the new password, then change it in 🔑 My password.", fgBack:"Back to log in", lgH1:"Welcome", lgH2:"back", lgSub:"Log in with your Staff ID to manage your OT.", lgIdPh:"e.g. 1001 or Person A", lgPwPh:"Your password", lgRem:"Remember my ID", lgForgot:"Forgot password?", lgForgotT:"Ask your admin: they can reset it in 👥 Staff accounts.", lgRoles:"Who logs in here", lgStaff:"Staff", lgStaffS:"Change your own OT only", lgAdm:"Admin", lgAdmS:"Plan, approve and manage", lgView:"Just looking?", lgBack:"Back to the board (view only)", impBtn:"📥 Import Excel", impT:"Import OT plan from Excel", impP:"Copy the rows from your Excel OT plan (Fieldname / Shiftcode / WorkStatus / OT, same format as the Horse Calendar) and paste below. Paste one group at a time and choose that group first.", impGrp:"Put these staff in group", impEnd:"Normal shift ends", impOff:"OFF-day OT starts", impBrk:"OFF-day break (hrs)", impPh:"Paste the Excel rows here (Ctrl+V)", impRep:"Replace these staff\u2019s OT on the pasted dates", impWs:"Also take W / OFF / REST from Excel", impEx:"Load example", impUndo:"↶ Undo last import", impChk:"Check", impGo:"Import", impNone:"No staff found. Copy the Fieldname row (with dates) and the Shiftcode / WorkStatus / OT rows.", impName:"Staff", impId:"Staff ID", impGroup:"Group", impSt:"Status", impDays:"OT days", impHrs:"OT hours", impXls:"Excel total", stNew:"New", stUpd:"Update", stMv:g=>`Move from ${g}`, impSum:(n,d,h,m)=>`${n} staff · ${d} OT days · ${h} hours · month: ${m}`, tImp:(n,d)=>`Imported ${n} staff and ${d} OT days.`, tUndo:"Last import undone.", impNoUndo:"Nothing to undo.", impBadH:n=>`${n} OT time(s) could not be turned into hours and were skipped.`, tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Lark inbox (simulation)", nAll:"Mark all read", nEmpty:"No messages yet.", nOs:"Also show desktop notifications", nNote:"Demo only: no message is sent to the real Lark. In the real system, a Lark bot sends these to the manager and staff.", nSim:"SIMULATION", nBot:"OT Hub Bot", nNow:"now", nTo:"To", nAdm:"Admin / Manager",
   nReqT:"New OT change request", nMvT:"New request to move OT", nCanT:"Request cancelled by staff", nOkT:"Your OT request was approved", nNoT:"Your OT request was rejected",
   nOpen:"Open in OT Hub", nApprove:"Approve", nReject:"Reject", nOsDenied:"Desktop notifications are blocked in this browser.",
@@ -724,7 +755,7 @@ const TX = {
   myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Nama", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", edT:"Ubah nama & Staff ID staf", edP:"Hanya admin boleh ubah ini. Staff ID diguna untuk log masuk; nama tidak boleh sama dengan staf lain.", edName:"Nama", edSid:"Staff ID", edSave:"Simpan", eNameEmpty:"Nama tidak boleh kosong.", tEdSaved:n=>`Disimpan: ${n}.`, tNameSaved:"Nama disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
-  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", heroT:(m,w)=>`OT ${m} ${w}`, moodBusy:"sibuk", moodSteady:"stabil", moodQuiet:"lengang", moodNone:"masih kosong", heroS:(h,p,o)=>`<b>${h}j</b> dirancang · <b>${p}</b> permohonan menunggu kelulusan · <b>${o}</b> hari bertindih. Yang lain berjalan lancar.`, heroPill:n=>`${n} staf ada OT`, heroAdm:n=>n ? `Semak ${n} permohonan` : "Buka permohonan", heroMe:"Permohonan saya", heroView:"Log masuk", teamT:"Pasukan", teamS:n=>`${n} ada OT`, noStaff:"Belum ada staf.", hrsT:"Jam OT · ikut staf", goRow:"Tunjuk staf ini dalam papan", shiftsN:n=>`${n} syif`, wkT:"Beban ikut hari", wkS:"purata j / hari", covT:"Liputan", covS:"Bulan ini", covL:"hari ada OT / hari", covNone:"Hari kerja tanpa OT", aprT:"Perlu kelulusan", aprMv:"Alih", aprChg:"Ubah", aprMore:n=>`+${n} lagi menunggu`, aprNone:"Tiada yang menunggu. Semua beres.", topT:"OT tertinggi", topS:"jam terbanyak", topNone:"Belum ada OT dirancang.", actT:"Aktiviti", actAll:"Semua", actWait:"Menunggu", actDone:"Diputuskan", actMv:(h,a,b)=>`mohon alih ${h} · ${a} → ${b}`, actChg:(d,a,b)=>`mohon ubah ${d} · ${a} → ${b}`, stWait:"Menunggu", stOk:"Lulus", stNo:"Ditolak", lgDemo:"Prototaip · Demo", fgH1:"Lupa", fgH2:"kata laluan?", fgSub:"Kata laluan direset oleh admin anda. Cuma seminit.", fgS1:"Beritahu admin Staff ID anda (tertera di bawah nama).", fgS2:"Admin buka 👥 Akaun staf dan tekan Reset atau Simpan.", fgS3:"Log masuk dengan kata laluan baru, kemudian tukar dalam 🔑 Kata laluan saya.", fgBack:"Kembali ke log masuk", lgH1:"Selamat", lgH2:"kembali", lgSub:"Log masuk dengan Staff ID untuk urus OT anda.", lgIdPh:"cth. 1001 atau Person A", lgPwPh:"Kata laluan anda", lgRem:"Ingat ID saya", lgForgot:"Lupa kata laluan?", lgForgotT:"Minta admin: mereka boleh reset dalam 👥 Akaun staf.", lgRoles:"Siapa log masuk di sini", lgStaff:"Staf", lgStaffS:"Ubah OT sendiri sahaja", lgAdm:"Admin", lgAdmS:"Rancang, lulus dan urus", lgView:"Sekadar melihat?", lgBack:"Kembali ke papan (lihat sahaja)", impBtn:"📥 Import Excel", impT:"Import pelan OT dari Excel", impP:"Copy baris dari pelan OT Excel anda (Fieldname / Shiftcode / WorkStatus / OT, format sama seperti Kalendar Kuda) dan tampal di bawah. Tampal satu grup pada satu masa dan pilih grup itu dahulu.", impGrp:"Masukkan staf ke grup", impEnd:"Shift biasa tamat", impOff:"OT hari OFF mula", impBrk:"Rehat hari OFF (jam)", impPh:"Tampal baris Excel di sini (Ctrl+V)", impRep:"Ganti OT staf ini pada tarikh yang ditampal", impWs:"Ambil juga W / OFF / REST dari Excel", impEx:"Isi contoh", impUndo:"↶ Batal import terakhir", impChk:"Semak", impGo:"Import", impNone:"Tiada staf dijumpai. Copy baris Fieldname (dengan tarikh) serta baris Shiftcode / WorkStatus / OT.", impName:"Staf", impId:"Staff ID", impGroup:"Grup", impSt:"Status", impDays:"Hari OT", impHrs:"Jam OT", impXls:"Jumlah Excel", stNew:"Baru", stUpd:"Kemas kini", stMv:g=>`Pindah dari ${g}`, impSum:(n,d,h,m)=>`${n} staf · ${d} hari OT · ${h} jam · bulan: ${m}`, tImp:(n,d)=>`${n} staf dan ${d} hari OT diimport.`, tUndo:"Import terakhir dibatalkan.", impNoUndo:"Tiada import untuk dibatalkan.", impBadH:n=>`${n} masa OT tidak dapat ditukar ke jam dan dilangkau.`, tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", dvT:"Mod developer", dvS:"Front end sahaja: heret kotak untuk alih, guna bar alat atau bucu merah untuk ubah saiz. Data dan peraturan tidak boleh diubah di sini.", dvRevert:"↶ Revert", dvOrig:"⟲ Asal", dvSave:"💾 Simpan susunan", dvExit:"Keluar", dvDirty:"Belum disimpan", dvSaved:"Disimpan", tDvIn:"Mod developer aktif: ubah susunan dashboard.", tDvSave:"Susunan disimpan untuk browser ini.", tDvRevert:"Kembali ke susunan terakhir disimpan.", tDvOrig:"Susunan asal dipulihkan. Tekan Simpan untuk kekalkan.", tDvOut:"Mod developer tamat.", tDvDiscard:"Mod developer tamat. Perubahan susunan yang belum disimpan dibuang.", dvW:"Lebar", dvH:"Tinggi", dvAuto:"auto", dvStyle:"Tukar gaya", dvHide:"Sorok / papar", dvMove:"Heret untuk alih", wNames:{hero:"Banner", cal:"Kalendar", top:"OT tertinggi", act:"Aktiviti", team:"Pasukan", hrs:"Jam OT", wk:"Beban hari", cov:"Liputan", apr:"Perlu kelulusan", hol:"Cuti umum"}, devBadge:"🛠 Developer", heroT:(m,w)=>`OT ${m} ${w}`, moodBusy:"sibuk", moodSteady:"stabil", moodQuiet:"lengang", moodNone:"masih kosong", heroS:(h,p,o)=>`<b>${h}j</b> dirancang · <b>${p}</b> permohonan menunggu kelulusan · <b>${o}</b> hari bertindih. Yang lain berjalan lancar.`, heroPill:n=>`${n} staf ada OT`, heroAdm:n=>n ? `Semak ${n} permohonan` : "Buka permohonan", heroMe:"Permohonan saya", heroView:"Log masuk", teamT:"Pasukan", teamS:n=>`${n} ada OT`, noStaff:"Belum ada staf.", hrsT:"Jam OT · ikut staf", goRow:"Tunjuk staf ini dalam papan", shiftsN:n=>`${n} syif`, wkT:"Beban ikut hari", wkS:"purata j / hari", covT:"Liputan", covS:"Bulan ini", covL:"hari ada OT / hari", covNone:"Hari kerja tanpa OT", aprT:"Perlu kelulusan", aprMv:"Alih", aprChg:"Ubah", aprMore:n=>`+${n} lagi menunggu`, aprNone:"Tiada yang menunggu. Semua beres.", topT:"OT tertinggi", topS:"jam terbanyak", topNone:"Belum ada OT dirancang.", actT:"Aktiviti", actAll:"Semua", actWait:"Menunggu", actDone:"Diputuskan", actMv:(h,a,b)=>`mohon alih ${h} · ${a} → ${b}`, actChg:(d,a,b)=>`mohon ubah ${d} · ${a} → ${b}`, stWait:"Menunggu", stOk:"Lulus", stNo:"Ditolak", lgDemo:"Prototaip · Demo", fgH1:"Lupa", fgH2:"kata laluan?", fgSub:"Kata laluan direset oleh admin anda. Cuma seminit.", fgS1:"Beritahu admin Staff ID anda (tertera di bawah nama).", fgS2:"Admin buka 👥 Akaun staf dan tekan Reset atau Simpan.", fgS3:"Log masuk dengan kata laluan baru, kemudian tukar dalam 🔑 Kata laluan saya.", fgBack:"Kembali ke log masuk", lgH1:"Selamat", lgH2:"kembali", lgSub:"Log masuk dengan Staff ID untuk urus OT anda.", lgIdPh:"cth. 1001 atau Person A", lgPwPh:"Kata laluan anda", lgRem:"Ingat ID saya", lgForgot:"Lupa kata laluan?", lgForgotT:"Minta admin: mereka boleh reset dalam 👥 Akaun staf.", lgRoles:"Siapa log masuk di sini", lgStaff:"Staf", lgStaffS:"Ubah OT sendiri sahaja", lgAdm:"Admin", lgAdmS:"Rancang, lulus dan urus", lgView:"Sekadar melihat?", lgBack:"Kembali ke papan (lihat sahaja)", impBtn:"📥 Import Excel", impT:"Import pelan OT dari Excel", impP:"Copy baris dari pelan OT Excel anda (Fieldname / Shiftcode / WorkStatus / OT, format sama seperti Kalendar Kuda) dan tampal di bawah. Tampal satu grup pada satu masa dan pilih grup itu dahulu.", impGrp:"Masukkan staf ke grup", impEnd:"Shift biasa tamat", impOff:"OT hari OFF mula", impBrk:"Rehat hari OFF (jam)", impPh:"Tampal baris Excel di sini (Ctrl+V)", impRep:"Ganti OT staf ini pada tarikh yang ditampal", impWs:"Ambil juga W / OFF / REST dari Excel", impEx:"Isi contoh", impUndo:"↶ Batal import terakhir", impChk:"Semak", impGo:"Import", impNone:"Tiada staf dijumpai. Copy baris Fieldname (dengan tarikh) serta baris Shiftcode / WorkStatus / OT.", impName:"Staf", impId:"Staff ID", impGroup:"Grup", impSt:"Status", impDays:"Hari OT", impHrs:"Jam OT", impXls:"Jumlah Excel", stNew:"Baru", stUpd:"Kemas kini", stMv:g=>`Pindah dari ${g}`, impSum:(n,d,h,m)=>`${n} staf · ${d} hari OT · ${h} jam · bulan: ${m}`, tImp:(n,d)=>`${n} staf dan ${d} hari OT diimport.`, tUndo:"Import terakhir dibatalkan.", impNoUndo:"Tiada import untuk dibatalkan.", impBadH:n=>`${n} masa OT tidak dapat ditukar ke jam dan dilangkau.`, tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Peti Lark (simulasi)", nAll:"Tanda semua dibaca", nEmpty:"Belum ada mesej.", nOs:"Papar juga notifikasi desktop", nNote:"Demo sahaja: tiada mesej dihantar ke Lark sebenar. Dalam sistem sebenar, bot Lark hantar mesej ini kepada manager dan staf.", nSim:"SIMULASI", nBot:"Bot OT Hub", nNow:"baru", nTo:"Kepada", nAdm:"Admin / Manager",
   nReqT:"Permohonan ubah OT baru", nMvT:"Permohonan alih OT baru", nCanT:"Permohonan dibatalkan oleh staf", nOkT:"Permohonan OT anda diluluskan", nNoT:"Permohonan OT anda ditolak",
   nOpen:"Buka di OT Hub", nApprove:"Lulus", nReject:"Tolak", nOsDenied:"Notifikasi desktop disekat dalam browser ini.",
@@ -820,10 +851,10 @@ const nmId = P => `${P.name} (ID ${sidOf(P)})`;
 // names are also accepted at login (demo), so two staff may not share a name, and a name may not equal another person's Staff ID
 const cleanNm = v => String(v).trim().replace(/\s+/g, " ");
 function badName(v, pid) { return !v ? X.eNameEmpty : nameTaken(v, pid) ? X.tNameDup(v) : ""; }
-function badSid(v, pid) { return !v ? X.eSidEmpty : (nid(v) === "1" || S.people.some(o => o.id !== pid && (nid(sidOf(o)) === nid(v) || nid(o.name) === nid(v)))) ? X.eSidDup : ""; }
+function badSid(v, pid) { return !v ? X.eSidEmpty : (nid(v) === "1" || nid(v) === "0000" || S.people.some(o => o.id !== pid && (nid(sidOf(o)) === nid(v) || nid(o.name) === nid(v)))) ? X.eSidDup : ""; }
 let edP = null;
 function openEdit(P) { if (!admin) return void can(); edP = P.id; $("edName").value = P.name; $("edSid").value = sidOf(P); $("edErr").textContent = ""; openModal("mEd"); setTimeout(() => $("edName").focus(), 50); }
-const nameTaken = (v, pid) => S.people.some(o => o.id !== pid && (nid(o.name) === nid(v) || nid(sidOf(o)) === nid(v))) || nid(v) === "1";
+const nameTaken = (v, pid) => S.people.some(o => o.id !== pid && (nid(o.name) === nid(v) || nid(sidOf(o)) === nid(v))) || nid(v) === "1" || nid(v) === "0000";
 function pwOk(P, pw) { const a = S.acc && S.acc[P.id]; return a && a.h ? a.h === hsh(P.id + ":" + pw) : pw === DEF_PW; }
 function setPw(P, pw) { const a = acc(P.id); if (pw === null) delete a.h; else a.h = hsh(P.id + ":" + pw); save(); }
 function meP() { return me && S.people.find(p => p.id === me); }
@@ -866,6 +897,7 @@ $("loginForm").onsubmit = e => {
   const id = $("uid").value.trim(), pw = $("pwd").value, back = loginBack;
   try { if ($("lgRem").checked && id && id !== "1") localStorage.setItem("otb:lgId", id); else if (!$("lgRem").checked) localStorage.removeItem("otb:lgId"); } catch (er) {}
   if (id === "1" && pw === "1") { loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); popUnread(); return; }
+  if (id === "0000" && pw === "0000") { loginBack = false; closeModal(); startDev(); return; }
   const P = S.people.find(p => nid(sidOf(p)) === nid(id)) || S.people.find(p => nid(p.name) === nid(id));   // demo: the name also works
   if (P && pwOk(P, pw)) { loginBack = false; closeModal(); startStaff(P); if (back) openReqs(); popUnread(); return; }
   $("lErr").classList.remove("info"); $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus();
@@ -933,6 +965,105 @@ function render() {
   paintDash({days, dayTot, ST, GT, gH, gN, ppl, shown, ovAll, np});
   paintAdmin();
 }
+// ---------- dashboard layout (12-column masonry) + developer mode ----------
+const LKEY = "otb:layout";
+const LDEF = {order: ["hero", "cal", "top", "team", "hrs", "wk", "cov", "apr", "hol", "act"], w: {hero: 9, cal: 3, team: 3, hrs: 3, wk: 3, top: 3, cov: 3, apr: 3, hol: 3, act: 3}, h: {}, hide: {}, sty: {}};
+const STY = ["", "sty-dark", "sty-red", "sty-line"];
+const clone = o => JSON.parse(JSON.stringify(o));
+const loadL = () => { try { const v = JSON.parse(localStorage.getItem(LKEY)); if (v && v.order) { const L = Object.assign(clone(LDEF), v); LDEF.order.forEach(k => { if (!L.order.includes(k)) L.order.push(k); }); return L; } } catch (e) {} return clone(LDEF); };
+let LAY = loadL(), dev = false, devDirty = false;
+const wgs = () => [...document.querySelectorAll("#bento > .wg")];
+function applyLayout() {
+  const B = $("bento"); if (!B) return;
+  LAY.order.forEach((k, i) => { const e = B.querySelector(`[data-w="${k}"]`); if (e) e.style.order = i; });
+  wgs().forEach(e => {
+    const k = e.dataset.w, w = Math.max(2, Math.min(12, LAY.w[k] || LDEF.w[k] || 3)), h = LAY.h[k] || 0;
+    e.style.setProperty("--w", w); e.style.setProperty("--wm", Math.min(12, w * 2));
+    e.style.height = h ? h + "px" : ""; e.classList.toggle("fixh", !!h);
+    e.classList.toggle("whide", !!LAY.hide[k]);
+    STY.forEach(c => c && e.classList.remove(c)); if (LAY.sty[k]) e.classList.add(LAY.sty[k]);
+    const sz = e.querySelector(".wtool .sz"); if (sz) sz.textContent = `${w}/12 · ${h ? h + "px" : X.dvAuto}`;
+  });
+  fitRows();
+}
+function fitRows() {   // masonry in saved order: each box goes to the lowest free spot that fits its width
+  const B = $("bento"); if (!B) return;
+  const cols = innerWidth <= 640 ? 1 : 12, mid = innerWidth <= 1280 && innerWidth > 640, H = new Array(cols).fill(0);
+  const list = LAY.order.map(k => B.querySelector(`[data-w="${k}"]`)).filter(e => e && (dev || !e.classList.contains("whide")));
+  list.forEach(e => {
+    const k = e.dataset.w, w0 = Math.max(2, Math.min(12, LAY.w[k] || LDEF.w[k] || 3)), w = cols === 1 ? 1 : Math.min(12, mid ? w0 * 2 : w0);
+    const rs = Math.max(1, Math.ceil((e.offsetHeight + 16) / 4));
+    let best = 0, top = Infinity;
+    for (let c = 0; c + w <= cols; c++) { const t = Math.max(...H.slice(c, c + w)); if (t < top) { top = t; best = c; } }
+    for (let c = best; c < best + w; c++) H[c] = top + rs;
+    e.style.gridColumn = `${best + 1} / span ${w}`; e.style.gridRow = `${top + 1} / span ${rs}`;
+  });
+}
+const RO = "ResizeObserver" in window ? new ResizeObserver(() => { cancelAnimationFrame(fitRows.r); fitRows.r = requestAnimationFrame(fitRows); }) : null;
+document.addEventListener("DOMContentLoaded", () => { wgs().forEach(e => RO && RO.observe(e)); applyLayout(); });
+addEventListener("resize", () => fitRows());
+function devState() { const e = $("dvState"); e.textContent = devDirty ? "● " + X.dvDirty : "✓ " + X.dvSaved; e.classList.toggle("ok", !devDirty); }
+function devTouch() { devDirty = true; applyLayout(); devState(); devIdle = 0; }
+let devIdle = 0;
+function startDev() {
+  if (admin) stopAdmin(X.tDvIn); if (me) stopStaff(X.tDvIn);
+  dev = true; devDirty = false; devIdle = 0; document.body.classList.add("dev"); $("devBar").hidden = false;
+  wgs().forEach(e => {
+    e.draggable = true;
+    const t = document.createElement("div"); t.className = "wtool";
+    t.innerHTML = `<b title="${esc(X.dvMove)}">⠿ ${esc(X.wNames[e.dataset.w] || e.dataset.w)}</b><button type="button" data-dv="w-" title="${X.dvW} −">◀</button><span class="sz"></span><button type="button" data-dv="w+" title="${X.dvW} +">▶</button><button type="button" data-dv="h-" title="${X.dvH} −">▲</button><button type="button" data-dv="h0" title="${X.dvH}: ${X.dvAuto}">A</button><button type="button" data-dv="h+" title="${X.dvH} +">▼</button><button type="button" data-dv="sty" title="${X.dvStyle}">🎨</button><button type="button" data-dv="hide" title="${X.dvHide}">👁</button>`;
+    const g = document.createElement("i"); g.className = "wgrip"; g.title = `${X.dvW} / ${X.dvH}`;
+    e.append(t, g);
+  });
+  applyLayout(); devState(); render(); toast(X.tDvIn);
+  clearInterval(startDev.t); startDev.t = setInterval(() => { if (++devIdle >= 900) stopDev(); }, 1000);   // ends after 15 minutes idle
+}
+function stopDev(silent) {
+  if (!dev) return; dev = false; clearInterval(startDev.t);
+  const dropped = devDirty; if (devDirty) { LAY = loadL(); devDirty = false; }
+  document.body.classList.remove("dev"); $("devBar").hidden = true;
+  wgs().forEach(e => { e.draggable = false; e.querySelectorAll(".wtool,.wgrip").forEach(x => x.remove()); e.classList.remove("dragging", "drop-before", "drop-after"); });
+  applyLayout(); render(); if (!silent) toast(dropped ? X.tDvDiscard : X.tDvOut);
+}
+$("dvSave").onclick = () => { try { localStorage.setItem(LKEY, JSON.stringify(LAY)); } catch (e) {} devDirty = false; devState(); toast(X.tDvSave); };
+$("dvRevert").onclick = () => { LAY = loadL(); devDirty = false; applyLayout(); devState(); toast(X.tDvRevert); };
+$("dvOrig").onclick = () => { LAY = clone(LDEF); devTouch(); toast(X.tDvOrig); };
+$("dvExit").onclick = () => stopDev();
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-dv]"); if (!b || !dev) return; e.stopPropagation();
+  const k = b.closest(".wg").dataset.w, a = b.dataset.dv, cur = LAY.w[k] || LDEF.w[k], wg = b.closest(".wg");
+  if (a === "w-") LAY.w[k] = Math.max(2, cur - 1); else if (a === "w+") LAY.w[k] = Math.min(12, cur + 1);
+  else if (a === "h0") delete LAY.h[k];
+  else if (a === "h-" || a === "h+") { const now = LAY.h[k] || Math.round(wg.getBoundingClientRect().height / 20) * 20; LAY.h[k] = Math.max(100, Math.min(900, now + (a === "h+" ? 40 : -40))); }
+  else if (a === "sty") LAY.sty[k] = STY[(STY.indexOf(LAY.sty[k] || "") + 1) % STY.length];
+  else if (a === "hide") LAY.hide[k] = !LAY.hide[k];
+  devTouch();
+}, true);
+// drag to reorder (native drag & drop on the boxes)
+let dragW = null;
+document.addEventListener("dragstart", e => { const w = dev && e.target.closest && e.target.closest("#bento > .wg"); if (!w) return; dragW = w; w.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", w.dataset.w); } catch (er) {} });
+document.addEventListener("dragover", e => {
+  if (!dragW) return; const t = e.target.closest && e.target.closest("#bento > .wg"); e.preventDefault();
+  document.querySelectorAll(".drop-before,.drop-after").forEach(x => x.classList.remove("drop-before", "drop-after"));
+  if (!t || t === dragW) return; const r = t.getBoundingClientRect(); t.classList.add(e.clientX < r.left + r.width / 2 ? "drop-before" : "drop-after");
+});
+document.addEventListener("drop", e => {
+  if (!dragW) return; e.preventDefault(); const t = e.target.closest && e.target.closest("#bento > .wg");
+  if (t && t !== dragW) { const o = LAY.order.filter(k => k !== dragW.dataset.w), r = t.getBoundingClientRect(), i = o.indexOf(t.dataset.w) + (e.clientX < r.left + r.width / 2 ? 0 : 1); o.splice(i, 0, dragW.dataset.w); LAY.order = o; devTouch(); }
+});
+document.addEventListener("dragend", () => { if (dragW) dragW.classList.remove("dragging"); dragW = null; document.querySelectorAll(".drop-before,.drop-after").forEach(x => x.classList.remove("drop-before", "drop-after")); });
+// red corner grip: drag to set width (snaps to columns) and height
+document.addEventListener("pointerdown", e => {
+  const g = dev && e.target.closest(".wgrip"); if (!g) return; e.preventDefault(); e.stopPropagation();
+  const w = g.closest(".wg"), k = w.dataset.w, r0 = w.getBoundingClientRect(), B = $("bento").getBoundingClientRect(), col = (B.width + 16) / 12, x0 = e.clientX, y0 = e.clientY;
+  w.draggable = false;
+  const mv = ev => { LAY.w[k] = Math.max(2, Math.min(12, Math.round((r0.width + ev.clientX - x0 + 16) / col))); LAY.h[k] = Math.max(100, Math.round((r0.height + ev.clientY - y0) / 10) * 10); devTouch(); };
+  const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); w.draggable = true; };
+  addEventListener("pointermove", mv); addEventListener("pointerup", up);
+}, true);
+// in developer mode the boxes are for layout only: block their own clicks
+document.addEventListener("click", e => { if (dev && e.target.closest("#bento > .wg") && !e.target.closest(".wtool")) { e.preventDefault(); e.stopPropagation(); } }, true);
+
 // ---------- v8 bento dashboard ----------
 const AVC = ["#e5262d", "#3b3f48", "#8b919c", "#b3121a", "#5d616b", "#ff6b6f", "#26282e"];
 const ini = n => String(n).trim().split(/\s+/).filter(w => !/^(bin|binti|bte|bt|a\/l|a\/p)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
