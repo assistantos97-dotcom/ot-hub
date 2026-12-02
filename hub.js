@@ -6,7 +6,8 @@
   const H = {
     en: {
       tag: "Overtime Management", board: "Planning Board", calendar: "Horse Calendar", plan: "Plan vs Actual", guide: "User Guide",
-      dark: "Dark mode", light: "Light mode", help: "How to use this page", menu: "Menu", note: "Prototype. Data stays in this browser.", demo: "Prototype · Demo", demo2: "⚠ Prototype for testing only. Not an official Linergy system.", mini: "Collapse menu", maxi: "Expand menu", foot: "OT Hub prototype. Data you enter stays in this browser.",
+      dark: "Dark mode", light: "Light mode", help: "How to use this page", menu: "Menu", note: "Prototype. Data stays in this browser.", demo: "Prototype · Demo", demo2: "⚠ Prototype for testing only. Not an official Linergy system.", mini: "Collapse menu", maxi: "Expand menu", foot: "OT Hub prototype. Data you enter stays in this browser.", loading: "Loading your workspace",
+      steps: {calendar: ["Paste roster", "Generate", "Download PNG"], plan: ["Paste roster", "Key in actual", "Compare"], guide: [["Planning Board", "#board"], ["Horse Calendar", "#calendar"], ["Plan vs Actual", "#plan"], ["Copy from Excel", "#data"]]},
       t: {
         board: ["OT Planning <b>Board</b>", "Arrange OT for the whole month. Drag blocks between staff and days; public holidays and weekends are marked."],
         calendar: ["Horse <b>Calendar</b>", "Paste the roster from Excel and get a horse-style calendar PNG for each person."],
@@ -16,7 +17,8 @@
     },
     ms: {
       tag: "Pengurusan Kerja Lebih Masa", board: "Papan Perancangan", calendar: "Kalendar Kuda", plan: "Plan vs Actual", guide: "Panduan",
-      dark: "Mod gelap", light: "Mod cerah", help: "Cara guna page ini", menu: "Menu", note: "Prototaip. Data kekal dalam browser ini.", demo: "Prototaip · Demo", demo2: "⚠ Prototaip untuk ujian sahaja. Bukan sistem rasmi Linergy.", mini: "Kecilkan menu", maxi: "Besarkan menu", foot: "Prototaip OT Hub. Data yang diisi kekal dalam browser ini.",
+      dark: "Mod gelap", light: "Mod cerah", help: "Cara guna page ini", menu: "Menu", note: "Prototaip. Data kekal dalam browser ini.", demo: "Prototaip · Demo", demo2: "⚠ Prototaip untuk ujian sahaja. Bukan sistem rasmi Linergy.", mini: "Kecilkan menu", maxi: "Besarkan menu", foot: "Prototaip OT Hub. Data yang diisi kekal dalam browser ini.", loading: "Menyediakan ruang kerja anda",
+      steps: {calendar: ["Tampal jadual", "Jana", "Muat turun PNG"], plan: ["Tampal jadual", "Isi jam sebenar", "Banding"], guide: [["Papan Perancangan", "#board"], ["Kalendar Kuda", "#calendar"], ["Plan vs Actual", "#plan"], ["Salin dari Excel", "#data"]]},
       t: {
         board: ["Papan Perancangan <b>OT</b>", "Susun OT untuk sebulan penuh. Heret blok antara pekerja dan hari; cuti umum dan hujung minggu ditanda."],
         calendar: ["Kalendar <b>Kuda</b>", "Paste jadual dari Excel dan dapat kalendar kuda PNG untuk setiap orang."],
@@ -55,7 +57,7 @@
         <button type="button" class="hub-theme" id="hubTheme"></button>
         <div class="hub-note" id="hubNote"></div>
       </div></aside>
-    <div class="hub-head"><div class="hub-in"><div><p class="hub-crumb">Linergy Power · OT Hub</p><h1 id="hubT"></h1><p class="sub" id="hubS"></p><span class="hub-demo2" id="hubDemo2"></span></div>
+    <div class="hub-head"><div class="hub-in"><div><p class="hub-crumb">Linergy Power · OT Hub</p><h1 id="hubT"></h1><p class="sub" id="hubS"></p><span class="hub-demo2" id="hubDemo2"></span>${page !== "board" ? '<div class="hub-steps" id="hubSteps"></div>' : ""}</div>${page !== "board" ? `<span class="hub-art" aria-hidden="true">${svg(page)}</span>` : ""}
       ${help ? `<a class="hub-help" id="hubHelp" href="${help}"><span aria-hidden="true">?</span> <span id="hubHelpT"></span></a>` : ""}</div></div>`;
 
   function paint() {
@@ -66,7 +68,11 @@
     document.getElementById("hubMenu").textContent = L.menu; document.getElementById("hubDemo").textContent = L.demo; document.getElementById("hubDemo2").textContent = L.demo2;
     const mb = document.getElementById("hubMini"), mini = document.body.classList.contains("side-mini"); mb.title = mb.ariaLabel = mini ? L.maxi : L.mini; document.getElementById("hubNote").textContent = L.note;
     el.querySelectorAll("[data-l]").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
-    document.getElementById("hubT").innerHTML = L.t[page][0];
+    const T = document.getElementById("hubT"); T.innerHTML = L.t[page][0];
+    // split the heading into letters for the wave-in animation (keeps the <b> accent)
+    let c = 0; const wrap = n => { [...n.childNodes].forEach(k => { if (k.nodeType === 3) { const f = document.createDocumentFragment(); [...k.textContent].forEach(ch => { const s = document.createElement("span"); s.className = "ch"; s.style.setProperty("--c", c++); s.textContent = ch; f.append(s); }); k.replaceWith(f); } else wrap(k); }); }; wrap(T);
+    const st = document.getElementById("hubSteps");
+    if (st) st.innerHTML = (L.steps[page] || []).map((x, i) => Array.isArray(x) ? `<a href="${x[1]}"><i>${i + 1}</i>${x[0]}</a>` : `<span><i>${i + 1}</i>${x}</span>`).join("");
     document.getElementById("hubS").textContent = L.t[page][1];
     const ht = document.getElementById("hubHelpT"); if (ht) ht.textContent = L.help;
     const tb = document.getElementById("hubTheme");
@@ -87,7 +93,50 @@
     const on = document.body.classList.toggle("side-mini"); ls("hub-side", on ? "mini" : "full"); paint();
     window.dispatchEvent(new Event("resize"));
   });
-  window.HUB = {get lang() { return lang; }, get theme() { return theme; }};
+  // ---------- motion (v8.1) ----------
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let splash = false;
+  if (!RM) {
+    try { sessionStorage.getItem("hub-splash") || (splash = true, sessionStorage.setItem("hub-splash", "1")); } catch (e) {}
+  }
+  const d0 = splash ? 1050 : 0;
+  document.documentElement.style.setProperty("--d0", d0 + "ms");
+  if (splash) {
+    const sp = document.createElement("div"); sp.className = "hub-splash"; sp.setAttribute("aria-hidden", "true");
+    sp.innerHTML = `<div class="sp-in"><span class="sp-logo">OT</span><b>OT Hub</b><small>${H[lang].demo}</small><span class="sp-bar"><i></i></span></div>`;
+    document.body.append(sp); setTimeout(() => sp.remove(), 2100);
+  }
+  if (!RM) {
+    document.body.classList.add("hub-in");
+    const stag = () => {
+      const groups = [document.querySelectorAll("main>*"), document.querySelectorAll(".bento>*"), document.querySelectorAll(".b-side>*")];
+      groups.forEach(g => g.forEach((e, i) => e.style.setProperty("--i", i + 1)));
+    };
+    document.addEventListener("DOMContentLoaded", stag); stag();
+    setTimeout(() => document.body.classList.remove("hub-in"), 2600 + d0);
+    // leave transition when moving to another page of the hub
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+      const u = new URL(a.href, location.href); if (u.origin !== location.origin || u.pathname === location.pathname || a.hasAttribute("download")) return;
+      e.preventDefault(); document.body.classList.add("hub-leave"); setTimeout(() => { location.href = a.href; }, 300);
+    });
+    addEventListener("pageshow", ev => { if (ev.persisted) document.body.classList.remove("hub-leave"); });
+    // ripple
+    document.addEventListener("pointerdown", e => {
+      const t = e.target.closest("button:not(.chip):not(.pk):not(.sd):not(.lg-eye):not(.ico),.hub-nav a,.hub-steps a,.hub-help"); if (!t) return;
+      const cs = getComputedStyle(t); if (cs.position === "static") t.style.position = "relative"; t.style.overflow = "hidden";
+      const r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement("span");
+      s.className = "rp"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      t.append(s); setTimeout(() => s.remove(), 650);
+    });
+  }
+  // tooltip for the icon sidebar
+  const tip = document.createElement("div"); tip.className = "hub-tip"; document.body.append(tip);
+  el.addEventListener("mouseover", e => { const a = e.target.closest(".hub-nav a"); if (!a || !document.body.classList.contains("side-mini") || innerWidth <= 900) return; const r = a.getBoundingClientRect(); tip.textContent = a.title; tip.style.left = (r.right + 12) + "px"; tip.style.top = (r.top + r.height / 2 - 14) + "px"; tip.classList.add("on"); });
+  el.addEventListener("mouseout", e => { if (e.target.closest(".hub-nav a")) tip.classList.remove("on"); });
+  // count-up helper for big numbers
+  const count = (node, to, suf = "", ms = 1100) => { if (!node) return; if (RM) { node.textContent = to + suf; return; } const t0 = performance.now(), from = 0; const f = t => { const k = Math.min(1, (t - t0) / ms), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); node.textContent = (Number.isInteger(to) ? Math.round(v) : Math.round(v * 10) / 10) + suf; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  window.HUB = {get lang() { return lang; }, get theme() { return theme; }, count, get delay() { return d0; }, get motion() { return !RM; }};
   paint();
   document.addEventListener("DOMContentLoaded", () => {
     if (!document.getElementById("hubFoot")) { const f = document.createElement("footer"); f.className = "hub-foot"; f.id = "hubFoot"; document.body.append(f); }
