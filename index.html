@@ -226,6 +226,43 @@ table.sx tr.gt td{font-weight:800;border-top:2px solid var(--ink)}
 tr.mine th.nm,tr.mine td.tot{box-shadow:inset 3px 0 0 var(--pri)}
 tr.mine th.nm .pn{color:var(--pri)}
 body.staff tr.wsr:not(.mine) + tr.otr td.cell,body.staff tr.otr:not(.mine) td.cell{cursor:not-allowed}
+/* ---- login: glass card with cut corners (Linergy red) ---- */
+.modal.lgx{background:radial-gradient(1200px 600px at 20% 110%,#5a0a0e 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#3a0709 0%,transparent 55%),#07080bee;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden}
+.lg-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lg-bg path{stroke-dasharray:1400 2600;animation:lgflow 9s linear infinite}.lg-bg .s2{animation-duration:12s;animation-delay:-4s}.lg-bg .s3{animation-duration:15s;animation-delay:-7s}
+@keyframes lgflow{from{stroke-dashoffset:4000}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.lg-bg path{animation:none;stroke-dasharray:none}}
+.lgcard{--cut:44px;position:relative;width:min(440px,100%);padding:34px 34px 26px;color:#eef0f3;isolation:isolate;animation:lgin .45s cubic-bezier(.2,.9,.3,1.15)}
+.lgcard::before,.lgcard::after{content:"";position:absolute;z-index:-1;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.lgcard::before{inset:0;background:linear-gradient(140deg,rgba(255,255,255,.38),rgba(255,255,255,.06) 40%,rgba(229,38,45,.55) 100%)}
+.lgcard::after{inset:1.2px;background:linear-gradient(160deg,rgba(32,34,40,.92),rgba(14,15,19,.94) 55%,rgba(40,10,12,.93));backdrop-filter:blur(14px)}
+.lg-tab{position:absolute;width:34px;height:34px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(229,38,45,.35));opacity:.85}
+.lg-tab.tl{left:-6px;top:-6px;clip-path:polygon(0 0,100% 0,0 100%)}.lg-tab.br{right:-6px;bottom:-6px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+@keyframes lgin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.lg-brand{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px}.lg-brand b{font-size:14px}
+.lg-logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;background:linear-gradient(135deg,#ff4d4f,#b3121a);box-shadow:0 4px 14px #e5262d66}
+.lg-demo{margin-left:auto}
+.lgcard h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.4px;color:#fff}.lgcard h3 em{font-style:normal;background:linear-gradient(90deg,#ff5a5f,#e5262d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg-sub{margin:4px 0 20px;color:#a7adb8;font-size:13.5px}
+.lg-f{display:block;margin-bottom:14px}.lg-f>span:first-child{display:block;font-size:13px;font-weight:600;color:#d5d9e0;margin-bottom:6px}
+.lg-in{position:relative;display:flex;align-items:center}.lg-in>svg{position:absolute;left:13px;width:18px;height:18px;color:#8b919c;pointer-events:none}
+.lg-in input{width:100%;height:46px;padding:0 44px 0 42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.lg-in input::placeholder{color:#6f7682}.lg-in input:focus{border-color:#e5262d;box-shadow:0 0 0 3px #e5262d33;background:rgba(255,255,255,.08)}
+.lg-eye{position:absolute;right:6px;width:34px;height:34px;border:0;background:none;color:#8b919c;cursor:pointer;border-radius:8px;display:grid;place-items:center;padding:0;min-height:0}.lg-eye svg{width:18px;height:18px}.lg-eye:hover,.lg-eye.on{color:#fff}
+.lg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 6px;font-size:13px}
+.lg-chk{display:flex;align-items:center;gap:8px;color:#c4c9d1;cursor:pointer}.lg-chk input{accent-color:#e5262d;width:16px;height:16px}
+.lg-link{border:0;background:none;color:#ff6b6f;font-weight:600;cursor:pointer;padding:0;min-height:0;font-size:13px}.lg-link:hover{text-decoration:underline}
+.lg-err{min-height:18px;margin:4px 0 8px;font-size:13px;color:#ff6b6f;font-weight:600}.lg-err.info{color:#fbbf24}
+.lgcard.shake{animation:lgshake .35s}
+@keyframes lgshake{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.lg-go{width:100%;height:48px;border:0;border-radius:12px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#ff4d4f,#e5262d 55%,#b3121a);box-shadow:0 10px 28px #e5262d55;transition:transform .15s,box-shadow .15s}
+.lg-go:hover{transform:translateY(-1px);box-shadow:0 14px 34px #e5262d77}.lg-go b{transition:transform .2s;display:inline-block}.lg-go:hover b{transform:translateX(4px)}
+.lg-or{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:#6f7682;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+.lg-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-roles>span{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+.lg-roles svg{width:20px;height:20px;color:#ff6b6f;grid-row:span 2}.lg-roles b{font-size:13px;color:#fff}.lg-roles small{font-size:11.5px;color:#8b919c;line-height:1.3}
+.lg-foot{margin:16px 0 0;text-align:center;font-size:13px;color:#8b919c}
+@media(max-width:520px){.lgcard{padding:28px 20px 20px;--cut:30px}.lgcard h3{font-size:25px}.lg-roles{grid-template-columns:1fr}}
 .mbox label.tgl,.tgl{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;margin:6px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);cursor:pointer}
 .tgl input{width:18px;height:18px;min-height:0;accent-color:var(--pri)}
 .accw{overflow-x:auto}
@@ -299,6 +336,81 @@ tr.grp .nm{color:var(--pri)}
 .hlist li{padding:8px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
 .hlist .dt{min-width:0}
 .menu,.pop,.mbox{border-radius:16px}
+/* ---- v8: bento dashboard (reference layout, Linergy colours) ---- */
+#grid thead th.day.flash{background:var(--pri)!important;color:#fff;transition:background .3s}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,340px);gap:16px;align-items:start}
+.bento>.card,.b-apr,.b-hero{border-radius:24px}
+.b-hero{grid-column:1/4;position:relative;overflow:hidden;color:#fff;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:132px;
+  background:radial-gradient(520px 220px at 88% 120%,rgba(229,38,45,.55),transparent 70%),radial-gradient(380px 200px at 0% -30%,rgba(255,255,255,.08),transparent 70%),linear-gradient(120deg,#1c1e24,#121317 60%,#22090b);box-shadow:0 18px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.06)}
+.b-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.07);box-shadow:0 0 0 30px rgba(255,255,255,.02),0 0 0 60px rgba(255,255,255,.015);pointer-events:none}
+.hero-txt{position:relative;z-index:1;min-width:0}
+.b-hero h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.b-hero h2 em{font-family:"Caveat",cursive;font-style:normal;font-weight:700;font-size:1.35em;color:#ff5a5f;letter-spacing:0;padding:0 2px}
+.b-hero p{margin:6px 0 0;color:#b9bec7;font-size:13.5px}.b-hero p b{color:#fff}
+.hero-act{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-btn{border:0;border-radius:999px;min-height:40px;padding:0 18px;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff4d4f,#e5262d);box-shadow:0 8px 22px rgba(229,38,45,.45);cursor:pointer}
+.hero-pill{font-size:12px;font-weight:700;color:#d5d9e0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}.hero-pill i{width:7px;height:7px;border-radius:50%;background:#4ade80}
+.avs{display:flex;align-items:center}.avs .av{margin-left:-7px;box-shadow:0 0 0 2px #17191d}.avs .av:first-child{margin-left:0}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#fff;flex:none;letter-spacing:-.3px}
+.av.more{background:rgba(255,255,255,.14);font-size:11.5px}
+.b-side{grid-column:4;grid-row:1/span 4;display:grid;gap:16px;align-content:start;min-width:0}.b-side>.card,.bento>*{min-width:0}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.cal-h h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.cal-nav{display:flex;gap:6px}.cal-nav button.ico{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-size:17px}.cal-nav button.ico:hover{border-color:var(--pri)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.sd{flex:none;width:44px;border:1px solid transparent;border-radius:14px;padding:6px 0 7px;text-align:center;background:transparent;color:var(--ink);cursor:pointer;scroll-snap-align:center;min-height:0;box-shadow:none}
+.sd small{display:block;font-size:10.5px;font-weight:700;color:var(--mute)}.sd b{display:block;font-size:16px;font-weight:800;line-height:1.3}
+.sd i{display:block;height:5px;margin:3px auto 0;width:22px;border-radius:3px;background:var(--line)}
+.sd.wk b,.sd.wk small{color:var(--mute)}.sd.hl small{color:var(--phInk)}
+.sd:hover{background:var(--soft)}.sd.on{background:var(--pri);color:#fff;box-shadow:0 8px 18px rgba(229,38,45,.35)}.sd.on small,.sd.on b{color:#fff}
+.tops{display:grid;gap:8px}
+.tp{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:9px 10px;background:var(--soft)}.tp>div{min-width:0}
+.tp .av{width:38px;height:38px;font-size:13px}
+.tp b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tp small{display:block;color:var(--mute);font-size:11.5px}
+.tp .tph{font-size:12px;font-weight:800;color:#fff;background:#16181c;border-radius:8px;padding:3px 8px}.tp:first-child .tph{background:var(--pri)}
+.tp .rk{font-size:12px;font-weight:800;color:var(--mute);width:18px;text-align:center}
+.tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:2px 0 8px}
+.tabs button{border:0;background:none;padding:6px 0;min-height:0;font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;border-radius:0;box-shadow:none;cursor:pointer}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--pri)}
+.ai{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:14px;background:var(--soft);margin-top:8px;cursor:pointer}
+.ai .av{width:32px;height:32px;font-size:11px}.ai p{margin:0;font-size:12.8px;line-height:1.35;min-width:0;overflow-wrap:anywhere}.ai p small{display:block;color:var(--mute);font-size:11.5px}
+.st2{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}.st2.p{background:#16181c;color:#fff}.st2.a{background:#16a34a22;color:var(--ok)}.st2.r{background:#e5262d22;color:var(--bad)}
+.cnt{font-size:12px;font-weight:800;color:var(--pri);background:var(--priSoft);border-radius:999px;padding:1px 8px;vertical-align:middle}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:6px}
+.tm{text-align:center;min-width:0}.tm .av{width:52px;height:52px;margin:0 auto 6px;font-size:16px;position:relative}
+.tm .av::after{content:"";position:absolute;right:2px;bottom:2px;width:10px;height:10px;border-radius:50%;background:var(--line2);box-shadow:0 0 0 2px var(--card)}.tm.on .av::after{background:var(--ok)}
+.tm.me .av{box-shadow:0 0 0 3px var(--pri)}
+.tm b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm small{display:block;font-size:11px;color:var(--mute)}
+.b-hrs small,.b-wk small{color:var(--mute);font-weight:600;font-size:12.5px}
+.big{display:block;font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.gbars{display:grid;gap:10px}.gb{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:12.5px}
+.gb span{font-weight:600}.gb em{font-style:normal;color:var(--mute);font-weight:700}
+.gb i{grid-column:1/3;height:8px;border-radius:5px;background:var(--soft);overflow:hidden;display:block}.gb i u{display:block;height:100%;border-radius:5px;background:var(--pri)}
+.gb:nth-child(2) i u{background:#8b919c}.gb:nth-child(3) i u{background:#5d616b}
+.wkbars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;margin-top:10px}
+.wb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.wb i{width:100%;max-width:30px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:block;min-height:6px}
+.wb.mx i{background:linear-gradient(180deg,#ff5a5f,#e5262d);border-color:transparent;box-shadow:0 8px 18px rgba(229,38,45,.35)}
+.wb small{font-size:11px;color:var(--mute);font-weight:700}.wb b{font-size:11px;font-weight:800}
+.b-chart{grid-column:1/4}
+.pill{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.covbig{display:flex;align-items:baseline;gap:10px;margin:8px 0 10px}.covbig b{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}.covbig i{font-style:normal;color:var(--line2);font-size:30px}.covbig small{color:var(--mute);font-size:12px}
+.dash{display:flex;gap:3px;height:20px;margin-bottom:14px}.dash i{flex:1;border-radius:2px;background:var(--line)}.dash i.on{background:var(--pri)}.dash i.ov{background:var(--warn)}
+.covt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.covt div{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:14px;text-align:center}
+.covt b{display:block;font-size:24px;font-weight:800}.covt small{color:var(--mute);font-size:11.5px}
+.b-cov.hot #kOv{color:var(--warn)}
+.b-apr{color:#fff;padding:18px;background:radial-gradient(300px 160px at 100% 120%,rgba(229,38,45,.5),transparent 70%),linear-gradient(150deg,#1c1e24,#121317);border:1px solid rgba(255,255,255,.06);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.apr-h{display:flex;align-items:center;gap:8px;color:#b9bec7;font-size:13px;font-weight:600;margin-bottom:12px}
+.nb2{min-width:22px;height:22px;border-radius:999px;display:inline-grid;place-items:center;background:#ff4d4f;color:#fff;font-size:12px;padding:0 6px}
+.b-apr:not(.hot) .nb2{background:#3b3f48}
+.apr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;color:#16181d;border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.apr .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fde8e9;color:#d71920}.apr .ic svg{width:18px;height:18px}
+.apr p{margin:0;font-size:13px;line-height:1.3;min-width:0}.apr p b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apr p small{display:block;color:#5d616b;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apr .bt{display:flex;gap:6px}.apr .bt button{width:34px;height:34px;min-height:34px;border-radius:50%;padding:0;border:1px solid #e1e3e8;background:#fff;color:#16181d;font-weight:800;cursor:pointer;box-shadow:none}
+.apr .bt button.ok{background:#16181d;color:#fff;border-color:#16181d}.apr .bt button.op{width:auto;padding:0 14px;border-radius:999px;font-size:12px}
+.apr-more{margin:10px 4px 0;font-size:12px;color:#9ba0aa}.apr-none{margin:4px 0;font-size:14px;color:#d5d9e0}.apr-none b{color:#4ade80}
+@media(max-width:1280px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-hero,.b-chart{grid-column:1/-1}.b-side{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.b-hol{grid-column:1/-1}}
+@media(max-width:900px){.b-side{grid-template-columns:1fr}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.b-team,.b-hrs,.b-wk{order:1}.b-side{order:2}.b-chart,.b-cov,.b-apr,.b-hol{order:3}.b-hero h2{font-size:22px}.big{font-size:32px}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1200px){.kpis-top{grid-template-columns:repeat(3,minmax(0,1fr))}.mid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.kpis-top{grid-template-columns:repeat(2,minmax(0,1fr))}.kc b{font-size:22px}.srch input{width:120px}.mpill h2{min-width:130px;font-size:14px}}
 </style>
@@ -307,38 +419,69 @@ tr.grp .nm{color:var(--pri)}
 <header id="hub"></header><script src="hub.js"></script>
 <main>
   <div class="topbar">
-    <div class="mpill"><button class="ico" id="prev" type="button" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button class="ico" id="next" type="button" aria-label="Next month">›</button></div>
     <div class="dept"><span data-t="dept"></span> <b>ME</b> · Manufacturing Engineering</div>
     <div class="tb-act"><button class="alt" id="ntfBtn" type="button" hidden></button><button class="alt" id="rqBtn" type="button"></button><button class="alt" id="sumBtn" type="button"></button><div class="adm" id="adm"></div></div>
   </div>
 
-  <section class="kpis-top">
-    <div class="kc"><div><small data-t="sHrs"></small><b id="sHrs">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i></div>
-    <div class="kc"><div><small data-t="sCnt"></small><b id="sCnt">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></i></div>
-    <div class="kc"><div><small data-t="sPpl"></small><b id="sPpl">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M16 5.2a3 3 0 0 1 0 5.6M18 14c1.6.6 2.7 2.4 3 5"/></svg></i></div>
-    <div class="kc" id="kcPend"><div><small data-t="kPend"></small><b id="kPend">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i></div>
-    <div class="kc" id="kcOv"><div><small data-t="kOv2"></small><b id="kOv">0</b></div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19h18.4zM12 10v4M12 17h.01"/></svg></i></div>
-  </section>
+  <section class="bento">
+    <div class="b-hero" id="hero">
+      <div class="hero-txt"><h2 id="heroT"></h2><p id="heroS"></p></div>
+      <div class="hero-act"><div class="avs" id="heroAv"></div><button type="button" class="hero-btn" id="heroBtn"></button><span class="hero-pill" id="heroPill"></span></div>
+    </div>
 
-  <section class="mid">
-    <div class="card chart">
+    <aside class="b-side">
+      <div class="card b-cal">
+        <div class="cal-h"><h2 id="mTitle"></h2><div class="cal-nav"><button class="ico" id="prev" type="button" aria-label="Previous month">‹</button><button class="ico" id="next" type="button" aria-label="Next month">›</button></div></div>
+        <div class="strip" id="strip"></div>
+      </div>
+      <div class="card b-top">
+        <div class="ch-h"><h2 data-t="topT"></h2><span class="hint" data-t="topS"></span></div>
+        <div class="tops" id="tops"></div>
+      </div>
+      <div class="card b-act">
+        <div class="ch-h"><h2 data-t="actT"></h2><button class="alt sm" id="rqOpen" type="button" data-t="rqSee"></button></div>
+        <div class="tabs" id="actTabs"></div>
+        <div id="rqMini"></div>
+      </div>
+    </aside>
+
+    <div class="card b-team">
+      <div class="ch-h"><h2><span data-t="teamT"></span> <span class="cnt" id="teamN"></span></h2><span class="hint" id="sPpl"></span></div>
+      <div class="team" id="team"></div>
+    </div>
+    <div class="card b-hrs">
+      <div class="ch-h"><small data-t="hrsT"></small><span class="hint" id="sCnt"></span></div>
+      <b class="big" id="sHrs">0</b>
+      <div class="gbars" id="gbars"></div>
+    </div>
+    <div class="card b-wk">
+      <div class="ch-h"><small data-t="wkT"></small><span class="hint" data-t="wkS"></span></div>
+      <div class="wkbars" id="wkbars"></div>
+    </div>
+
+    <div class="card chart b-chart">
       <div class="ch-h"><div><h2 data-t="chT"></h2><p class="hint" data-t="chS"></p></div><div class="ch-k" id="chK"></div></div>
       <div id="chart"></div>
     </div>
-    <div class="side-col">
-      <div class="card">
-        <div class="ch-h"><h2 data-t="rqMini"></h2><button class="alt sm" id="rqOpen" type="button" data-t="rqSee"></button></div>
-        <div id="rqMini"></div>
-      </div>
-      <div class="card">
-        <h2 data-t="hTitle"></h2>
-        <ul class="hlist" id="hlist"></ul>
-        <details style="margin-top:12px"><summary data-t="hEdit"></summary>
-          <textarea id="hol"></textarea>
-          <p class="hint" data-t="hHint"></p>
-          <button id="holSave" style="margin-top:8px" data-t="hSave"></button>
-        </details>
-      </div>
+
+    <div class="card b-cov" id="kcOv">
+      <div class="ch-h"><h2 data-t="covT"></h2><span class="pill" data-t="covS"></span></div>
+      <div class="covbig"><b id="covA">0</b><i>|</i><b id="covB">0</b><small data-t="covL"></small></div>
+      <div class="dash" id="covBar"></div>
+      <div class="covt"><div><b id="kOv">0</b><small data-t="kOv2"></small></div><div><b id="covNone">0</b><small data-t="covNone"></small></div></div>
+    </div>
+    <div class="b-apr" id="kcPend">
+      <div class="apr-h"><span data-t="aprT"></span><b class="nb2" id="kPend">0</b></div>
+      <div id="aprBody"></div>
+    </div>
+    <div class="card b-hol">
+      <h2 data-t="hTitle"></h2>
+      <ul class="hlist" id="hlist"></ul>
+      <details style="margin-top:12px"><summary data-t="hEdit"></summary>
+        <textarea id="hol"></textarea>
+        <p class="hint" data-t="hHint"></p>
+        <button id="holSave" style="margin-top:8px" data-t="hSave"></button>
+      </details>
     </div>
   </section>
 
@@ -438,12 +581,25 @@ tr.grp .nm{color:var(--pri)}
   <div class="mbox"><div class="warnico">!</div><h3 id="mLockT" data-t="lockT"></h3><p data-t="lockP"></p>
     <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="button" id="lockLogin" data-t="login"></button></div></div>
 </div>
-<div class="modal" id="mLogin" role="dialog" aria-modal="true" aria-labelledby="mLoginT">
-  <form class="mbox" id="loginForm"><h3 id="mLoginT" data-t="loginT"></h3><p data-t="loginP"></p>
-    <label><span data-t="uid"></span><input id="uid" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
-    <label><span data-t="pwd"></span><input id="pwd" type="password" autocomplete="current-password"></label>
-    <p class="err" id="lErr"></p>
-    <div class="act"><button class="alt" type="button" data-mclose data-t="cancel"></button><button type="submit" data-t="login"></button></div></form>
+<div class="modal lgx" id="mLogin" role="dialog" aria-modal="true" aria-labelledby="mLoginT">
+  <svg class="lg-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lgS1" x1="0" x2="1"><stop offset="0" stop-color="#e5262d" stop-opacity="0"/><stop offset=".55" stop-color="#ff4d4f" stop-opacity=".95"/><stop offset="1" stop-color="#e5262d" stop-opacity="0"/></linearGradient><linearGradient id="lgS2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path class="s1" d="M-100 760 C 300 620, 520 300, 900 260 S 1500 120, 1750 40" stroke="url(#lgS1)" stroke-width="5" fill="none"/>
+    <path class="s2" d="M-100 820 C 360 700, 600 420, 980 380 S 1500 260, 1750 180" stroke="url(#lgS2)" stroke-width="2" fill="none"/>
+    <path class="s3" d="M-100 120 C 300 220, 700 160, 1000 520 S 1450 860, 1750 760" stroke="url(#lgS1)" stroke-width="2.5" fill="none" opacity=".55"/></svg>
+  <form class="lgcard" id="loginForm" novalidate>
+    <i class="lg-tab tl" aria-hidden="true"></i><i class="lg-tab br" aria-hidden="true"></i>
+    <div class="lg-brand"><span class="lg-logo">OT</span><b>OT Hub</b><span class="hub-demo lg-demo" data-t="lgDemo"></span></div>
+    <h3 id="mLoginT"><span data-t="lgH1"></span> <em data-t="lgH2"></em></h3>
+    <p class="lg-sub" data-t="lgSub"></p>
+    <label class="lg-f"><span data-t="uid"></span><span class="lg-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg><input id="uid" autocomplete="username" autocapitalize="off" spellcheck="false" data-tp="lgIdPh"></span></label>
+    <label class="lg-f"><span data-t="pwd"></span><span class="lg-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg><input id="pwd" type="password" autocomplete="current-password" data-tp="lgPwPh"><button type="button" class="lg-eye" id="pwEye" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></span></label>
+    <div class="lg-row"><label class="lg-chk"><input type="checkbox" id="lgRem"> <span data-t="lgRem"></span></label><button type="button" class="lg-link" id="lgForgot" data-t="lgForgot"></button></div>
+    <p class="err lg-err" id="lErr" role="alert"></p>
+    <button type="submit" class="lg-go"><span data-t="login"></span> <b aria-hidden="true">→</b></button>
+    <div class="lg-or"><span data-t="lgRoles"></span></div>
+    <div class="lg-roles"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6"/></svg><b data-t="lgStaff"></b><small data-t="lgStaffS"></small></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><b data-t="lgAdm"></b><small data-t="lgAdmS"></small></span></div>
+    <p class="lg-foot"><span data-t="lgView"></span> <button type="button" class="lg-link" data-mclose data-t="lgBack"></button></p>
+  </form>
 </div>
 
 <script>
@@ -474,7 +630,7 @@ const TX = {
   myPw:"My password", accBtn:"👥 Staff accounts", accT:"Staff accounts", accP:"Each staff member logs in with a Staff ID and password and can change only their own OT. In the real system the Staff ID will be the staff number.", accApr:"Staff changes need admin approval (they become requests)", accName:"Name", accSid:"Staff ID", accPw:"Password", accLast:"Last login", accDef:"Default", accCus:"Changed", accNever:"Never", accReset:"Reset to default", accSet:"Set", accNewPh:"New password", tAccReset:n=>`Password for ${n} reset to the default.`, tAccSet:n=>`New password saved for ${n}.`, tSidSaved:"Staff ID saved.", edT:"Edit staff name & Staff ID", edP:"Only the admin can change these. The Staff ID is used to log in; the name must not be the same as another staff member\u2019s.", edName:"Name", edSid:"Staff ID", edSave:"Save", eNameEmpty:"Name cannot be empty.", tEdSaved:n=>`Saved: ${n}.`, tNameSaved:"Name saved.", eSidDup:"That Staff ID is already used.", eSidEmpty:"Staff ID cannot be empty.", ePwShort:"Use at least 4 characters.",
   pwT:"Change my password", pwCur:"Current password", pwNew:"New password", pwNew2:"Repeat new password", pwSave:"Save password", ePwCur:"Current password is wrong.", ePwMatch:"The new passwords do not match.", tPwOk:"Password changed.", accNote:"Demo only: passwords are kept (hashed) in this browser. The live system must store them on a secure server.",
   rqBtn:"Requests", sumBtn:"📋 Summary", lgRq:"Change request waiting for admin", lgMv:"Move waiting for approval (OT stays until approved)",
-  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", impBtn:"📥 Import Excel", impT:"Import OT plan from Excel", impP:"Copy the rows from your Excel OT plan (Fieldname / Shiftcode / WorkStatus / OT, same format as the Horse Calendar) and paste below. Paste one group at a time and choose that group first.", impGrp:"Put these staff in group", impEnd:"Normal shift ends", impOff:"OFF-day OT starts", impBrk:"OFF-day break (hrs)", impPh:"Paste the Excel rows here (Ctrl+V)", impRep:"Replace these staff\u2019s OT on the pasted dates", impWs:"Also take W / OFF / REST from Excel", impEx:"Load example", impUndo:"↶ Undo last import", impChk:"Check", impGo:"Import", impNone:"No staff found. Copy the Fieldname row (with dates) and the Shiftcode / WorkStatus / OT rows.", impName:"Staff", impId:"Staff ID", impGroup:"Group", impSt:"Status", impDays:"OT days", impHrs:"OT hours", impXls:"Excel total", stNew:"New", stUpd:"Update", stMv:g=>`Move from ${g}`, impSum:(n,d,h,m)=>`${n} staff · ${d} OT days · ${h} hours · month: ${m}`, tImp:(n,d)=>`Imported ${n} staff and ${d} OT days.`, tUndo:"Last import undone.", impNoUndo:"Nothing to undo.", impBadH:n=>`${n} OT time(s) could not be turned into hours and were skipped.`, tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
+  rqT:"Request OT change", rqCur:"Current:", rqNew:"Change to:", rqNone:"No OT", rqWhyL:"Reason (optional)", rqByL:"Your name", rqSend:"Send request", rqAdm:"I am the admin: log in instead", rqMvT:"Request to move OT", rqMvL:"Move", rqWhyReq:"Reason (required)", rqErrWhy:"Write the reason for the move so the admin knows why.", rqMvBusy:"That day already has OT. Drag to an empty day.", rqMvDup:"A request for one of these days is already waiting. Sending again replaces it.", tMv:(a,b)=>`Move request sent. Your OT stays on ${a} until the admin approves the move to ${b}.`, tTrashReq:"Removing OT needs approval: send the request below.", mvWait:(b)=>`Waiting for approval: move to ${b}`, mvHere:(a,h)=>`Waiting for approval: ${h} moving here from ${a}`, waitN:n=>`⏳ ${n} waiting for approval`, rqCan:"Cancel request", tCan:"Request cancelled.", lkMv:"Move", rqMvTxt:(a,b,h)=>`Move ${h}: ${a} → ${b}`, rqWhoL:"Staff:", heroT:(m,w)=>`${m} OT is ${w}`, moodBusy:"busy", moodSteady:"steady", moodQuiet:"quiet", moodNone:"empty so far", heroS:(h,p,o)=>`<b>${h}h</b> planned · <b>${p}</b> request${p === 1 ? "" : "s"} waiting for approval · <b>${o}</b> overlap day${o === 1 ? "" : "s"}. Everything else is on track.`, heroPill:n=>`${n} staff on OT`, heroAdm:n=>n ? `Review ${n} request${n === 1 ? "" : "s"}` : "Open requests", heroMe:"My requests", heroView:"Log in", teamT:"Team", teamS:n=>`${n} on OT`, noStaff:"No staff yet.", hrsT:"OT hours · this month", shiftsN:n=>`${n} shift${n === 1 ? "" : "s"}`, wkT:"Load by weekday", wkS:"avg h", covT:"Coverage", covS:"This month", covL:"days with OT / days", covNone:"Weekdays with no OT", aprT:"Needs approval", aprMv:"Move", aprChg:"Change", aprMore:n=>`+${n} more waiting`, aprNone:"Nothing waiting. All clear.", topT:"Top OT", topS:"most hours", topNone:"No OT planned yet.", actT:"Activity", actAll:"All", actWait:"Waiting", actDone:"Decided", actMv:(h,a,b)=>`asked to move ${h} · ${a} → ${b}`, actChg:(d,a,b)=>`asked to change ${d} · ${a} → ${b}`, stWait:"Waiting", stOk:"Approved", stNo:"Rejected", lgDemo:"Prototype · Demo", lgH1:"Welcome", lgH2:"back", lgSub:"Log in with your Staff ID to manage your OT.", lgIdPh:"e.g. 1001 or Person A", lgPwPh:"Your password", lgRem:"Remember my ID", lgForgot:"Forgot password?", lgForgotT:"Ask your admin: they can reset it in 👥 Staff accounts.", lgRoles:"Who logs in here", lgStaff:"Staff", lgStaffS:"Change your own OT only", lgAdm:"Admin", lgAdmS:"Plan, approve and manage", lgView:"Just looking?", lgBack:"Back to the board (view only)", impBtn:"📥 Import Excel", impT:"Import OT plan from Excel", impP:"Copy the rows from your Excel OT plan (Fieldname / Shiftcode / WorkStatus / OT, same format as the Horse Calendar) and paste below. Paste one group at a time and choose that group first.", impGrp:"Put these staff in group", impEnd:"Normal shift ends", impOff:"OFF-day OT starts", impBrk:"OFF-day break (hrs)", impPh:"Paste the Excel rows here (Ctrl+V)", impRep:"Replace these staff\u2019s OT on the pasted dates", impWs:"Also take W / OFF / REST from Excel", impEx:"Load example", impUndo:"↶ Undo last import", impChk:"Check", impGo:"Import", impNone:"No staff found. Copy the Fieldname row (with dates) and the Shiftcode / WorkStatus / OT rows.", impName:"Staff", impId:"Staff ID", impGroup:"Group", impSt:"Status", impDays:"OT days", impHrs:"OT hours", impXls:"Excel total", stNew:"New", stUpd:"Update", stMv:g=>`Move from ${g}`, impSum:(n,d,h,m)=>`${n} staff · ${d} OT days · ${h} hours · month: ${m}`, tImp:(n,d)=>`Imported ${n} staff and ${d} OT days.`, tUndo:"Last import undone.", impNoUndo:"Nothing to undo.", impBadH:n=>`${n} OT time(s) could not be turned into hours and were skipped.`, tNameDup:v=>`"${v}" is already used by another staff member (or a Staff ID). Use the full name or add the father\u2019s name, e.g. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Lark inbox (simulation)", nAll:"Mark all read", nEmpty:"No messages yet.", nOs:"Also show desktop notifications", nNote:"Demo only: no message is sent to the real Lark. In the real system, a Lark bot sends these to the manager and staff.", nSim:"SIMULATION", nBot:"OT Hub Bot", nNow:"now", nTo:"To", nAdm:"Admin / Manager",
   nReqT:"New OT change request", nMvT:"New request to move OT", nCanT:"Request cancelled by staff", nOkT:"Your OT request was approved", nNoT:"Your OT request was rejected",
   nOpen:"Open in OT Hub", nApprove:"Approve", nReject:"Reject", nOsDenied:"Desktop notifications are blocked in this browser.",
@@ -500,7 +656,7 @@ const TX = {
   myPw:"Kata laluan saya", accBtn:"👥 Akaun staf", accT:"Akaun staf", accP:"Setiap staf log masuk dengan Staff ID dan kata laluan, dan hanya boleh ubah OT sendiri. Dalam sistem sebenar, Staff ID ialah nombor staf.", accApr:"Perubahan staf perlu kelulusan admin (jadi permohonan)", accName:"Nama", accSid:"Staff ID", accPw:"Kata laluan", accLast:"Log masuk terakhir", accDef:"Asal", accCus:"Ditukar", accNever:"Belum", accReset:"Reset ke asal", accSet:"Simpan", accNewPh:"Kata laluan baru", tAccReset:n=>`Kata laluan ${n} direset ke asal.`, tAccSet:n=>`Kata laluan baru disimpan untuk ${n}.`, tSidSaved:"Staff ID disimpan.", edT:"Ubah nama & Staff ID staf", edP:"Hanya admin boleh ubah ini. Staff ID diguna untuk log masuk; nama tidak boleh sama dengan staf lain.", edName:"Nama", edSid:"Staff ID", edSave:"Simpan", eNameEmpty:"Nama tidak boleh kosong.", tEdSaved:n=>`Disimpan: ${n}.`, tNameSaved:"Nama disimpan.", eSidDup:"Staff ID itu sudah digunakan.", eSidEmpty:"Staff ID tidak boleh kosong.", ePwShort:"Guna sekurang-kurangnya 4 aksara.",
   pwT:"Tukar kata laluan saya", pwCur:"Kata laluan semasa", pwNew:"Kata laluan baru", pwNew2:"Ulang kata laluan baru", pwSave:"Simpan kata laluan", ePwCur:"Kata laluan semasa salah.", ePwMatch:"Kata laluan baru tidak sama.", tPwOk:"Kata laluan ditukar.", accNote:"Demo sahaja: kata laluan disimpan (dalam bentuk hash) dalam browser ini. Sistem sebenar mesti simpan di server yang selamat.",
   rqBtn:"Permohonan", sumBtn:"📋 Ringkasan", lgRq:"Permohonan ubah menunggu admin", lgMv:"Alih menunggu kelulusan (OT kekal sehingga lulus)",
-  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", impBtn:"📥 Import Excel", impT:"Import pelan OT dari Excel", impP:"Copy baris dari pelan OT Excel anda (Fieldname / Shiftcode / WorkStatus / OT, format sama seperti Kalendar Kuda) dan tampal di bawah. Tampal satu grup pada satu masa dan pilih grup itu dahulu.", impGrp:"Masukkan staf ke grup", impEnd:"Shift biasa tamat", impOff:"OT hari OFF mula", impBrk:"Rehat hari OFF (jam)", impPh:"Tampal baris Excel di sini (Ctrl+V)", impRep:"Ganti OT staf ini pada tarikh yang ditampal", impWs:"Ambil juga W / OFF / REST dari Excel", impEx:"Isi contoh", impUndo:"↶ Batal import terakhir", impChk:"Semak", impGo:"Import", impNone:"Tiada staf dijumpai. Copy baris Fieldname (dengan tarikh) serta baris Shiftcode / WorkStatus / OT.", impName:"Staf", impId:"Staff ID", impGroup:"Grup", impSt:"Status", impDays:"Hari OT", impHrs:"Jam OT", impXls:"Jumlah Excel", stNew:"Baru", stUpd:"Kemas kini", stMv:g=>`Pindah dari ${g}`, impSum:(n,d,h,m)=>`${n} staf · ${d} hari OT · ${h} jam · bulan: ${m}`, tImp:(n,d)=>`${n} staf dan ${d} hari OT diimport.`, tUndo:"Import terakhir dibatalkan.", impNoUndo:"Tiada import untuk dibatalkan.", impBadH:n=>`${n} masa OT tidak dapat ditukar ke jam dan dilangkau.`, tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
+  rqT:"Mohon ubah OT", rqCur:"Sekarang:", rqNew:"Tukar kepada:", rqNone:"Tiada OT", rqWhyL:"Sebab (pilihan)", rqByL:"Nama anda", rqSend:"Hantar permohonan", rqAdm:"Saya admin: log masuk", rqMvT:"Mohon alih OT", rqMvL:"Alih", rqWhyReq:"Sebab (wajib)", rqErrWhy:"Tulis sebab alih supaya admin tahu kenapa.", rqMvBusy:"Hari itu sudah ada OT. Heret ke hari yang kosong.", rqMvDup:"Sudah ada permohonan untuk salah satu hari ini. Hantar semula akan menggantikannya.", tMv:(a,b)=>`Permohonan alih dihantar. OT anda kekal pada ${a} sehingga admin lulus alih ke ${b}.`, tTrashReq:"Buang OT perlu kelulusan: hantar permohonan di bawah.", mvWait:(b)=>`Menunggu kelulusan: alih ke ${b}`, mvHere:(a,h)=>`Menunggu kelulusan: ${h} dialih ke sini dari ${a}`, waitN:n=>`⏳ ${n} menunggu kelulusan`, rqCan:"Batal permohonan", tCan:"Permohonan dibatalkan.", lkMv:"Alih", rqMvTxt:(a,b,h)=>`Alih ${h}: ${a} → ${b}`, rqWhoL:"Staf:", heroT:(m,w)=>`OT ${m} ${w}`, moodBusy:"sibuk", moodSteady:"stabil", moodQuiet:"lengang", moodNone:"masih kosong", heroS:(h,p,o)=>`<b>${h}j</b> dirancang · <b>${p}</b> permohonan menunggu kelulusan · <b>${o}</b> hari bertindih. Yang lain berjalan lancar.`, heroPill:n=>`${n} staf ada OT`, heroAdm:n=>n ? `Semak ${n} permohonan` : "Buka permohonan", heroMe:"Permohonan saya", heroView:"Log masuk", teamT:"Pasukan", teamS:n=>`${n} ada OT`, noStaff:"Belum ada staf.", hrsT:"Jam OT · bulan ini", shiftsN:n=>`${n} syif`, wkT:"Beban ikut hari", wkS:"purata j", covT:"Liputan", covS:"Bulan ini", covL:"hari ada OT / hari", covNone:"Hari kerja tanpa OT", aprT:"Perlu kelulusan", aprMv:"Alih", aprChg:"Ubah", aprMore:n=>`+${n} lagi menunggu`, aprNone:"Tiada yang menunggu. Semua beres.", topT:"OT tertinggi", topS:"jam terbanyak", topNone:"Belum ada OT dirancang.", actT:"Aktiviti", actAll:"Semua", actWait:"Menunggu", actDone:"Diputuskan", actMv:(h,a,b)=>`mohon alih ${h} · ${a} → ${b}`, actChg:(d,a,b)=>`mohon ubah ${d} · ${a} → ${b}`, stWait:"Menunggu", stOk:"Lulus", stNo:"Ditolak", lgDemo:"Prototaip · Demo", lgH1:"Selamat", lgH2:"kembali", lgSub:"Log masuk dengan Staff ID untuk urus OT anda.", lgIdPh:"cth. 1001 atau Person A", lgPwPh:"Kata laluan anda", lgRem:"Ingat ID saya", lgForgot:"Lupa kata laluan?", lgForgotT:"Minta admin: mereka boleh reset dalam 👥 Akaun staf.", lgRoles:"Siapa log masuk di sini", lgStaff:"Staf", lgStaffS:"Ubah OT sendiri sahaja", lgAdm:"Admin", lgAdmS:"Rancang, lulus dan urus", lgView:"Sekadar melihat?", lgBack:"Kembali ke papan (lihat sahaja)", impBtn:"📥 Import Excel", impT:"Import pelan OT dari Excel", impP:"Copy baris dari pelan OT Excel anda (Fieldname / Shiftcode / WorkStatus / OT, format sama seperti Kalendar Kuda) dan tampal di bawah. Tampal satu grup pada satu masa dan pilih grup itu dahulu.", impGrp:"Masukkan staf ke grup", impEnd:"Shift biasa tamat", impOff:"OT hari OFF mula", impBrk:"Rehat hari OFF (jam)", impPh:"Tampal baris Excel di sini (Ctrl+V)", impRep:"Ganti OT staf ini pada tarikh yang ditampal", impWs:"Ambil juga W / OFF / REST dari Excel", impEx:"Isi contoh", impUndo:"↶ Batal import terakhir", impChk:"Semak", impGo:"Import", impNone:"Tiada staf dijumpai. Copy baris Fieldname (dengan tarikh) serta baris Shiftcode / WorkStatus / OT.", impName:"Staf", impId:"Staff ID", impGroup:"Grup", impSt:"Status", impDays:"Hari OT", impHrs:"Jam OT", impXls:"Jumlah Excel", stNew:"Baru", stUpd:"Kemas kini", stMv:g=>`Pindah dari ${g}`, impSum:(n,d,h,m)=>`${n} staf · ${d} hari OT · ${h} jam · bulan: ${m}`, tImp:(n,d)=>`${n} staf dan ${d} hari OT diimport.`, tUndo:"Import terakhir dibatalkan.", impNoUndo:"Tiada import untuk dibatalkan.", impBadH:n=>`${n} masa OT tidak dapat ditukar ke jam dan dilangkau.`, tNameDup:v=>`"${v}" sudah digunakan oleh staf lain (atau Staff ID). Guna nama penuh atau tambah nama bapa, cth. Ahmad bin Ali.`,
   nBtn:"Lark", nT:"Peti Lark (simulasi)", nAll:"Tanda semua dibaca", nEmpty:"Belum ada mesej.", nOs:"Papar juga notifikasi desktop", nNote:"Demo sahaja: tiada mesej dihantar ke Lark sebenar. Dalam sistem sebenar, bot Lark hantar mesej ini kepada manager dan staf.", nSim:"SIMULASI", nBot:"Bot OT Hub", nNow:"baru", nTo:"Kepada", nAdm:"Admin / Manager",
   nReqT:"Permohonan ubah OT baru", nMvT:"Permohonan alih OT baru", nCanT:"Permohonan dibatalkan oleh staf", nOkT:"Permohonan OT anda diluluskan", nNoT:"Permohonan OT anda ditolak",
   nOpen:"Buka di OT Hub", nApprove:"Lulus", nReject:"Tolak", nOsDenied:"Notifikasi desktop disekat dalam browser ini.",
@@ -616,7 +772,7 @@ if (me) { clearInterval(sT); sT = setInterval(sTick, 1000); }
 // can(): admin-only actions. canOT(pid): change OT of this person (admin, or the logged-in staff member for their own row).
 function can() { if (admin) return true; if (me) { toast(X.tAdmOnly); return false; } openModal("mLock"); return false; }
 function canOT(pid) { if (admin || (me && me === pid)) return true; if (me) { const P = meP(); toast(X.tNotYours(P ? P.name : "")); return false; } openModal("mLock"); return false; }
-function openModal(id) { $(id).classList.add("on"); if (id === "mLogin") { $("lErr").textContent = ""; $("uid").value = ""; $("pwd").value = ""; setTimeout(() => $("uid").focus(), 50); } else if (id === "mLock") setTimeout(() => $("lockLogin").focus(), 50); }
+function openModal(id) { $(id).classList.add("on"); if (id === "mLogin") { $("lErr").textContent = ""; $("lErr").classList.remove("info"); let rem = ""; try { rem = localStorage.getItem("otb:lgId") || ""; } catch (e) {} $("uid").value = rem; $("lgRem").checked = !!rem; $("pwd").value = ""; $("pwd").type = "password"; $("pwEye").classList.remove("on"); setTimeout(() => $(rem ? "pwd" : "uid").focus(), 60); } else if (id === "mLock") setTimeout(() => $("lockLogin").focus(), 50); }
 let loginBack = false;
 function closeModal() { document.querySelectorAll(".modal").forEach(m => m.classList.remove("on")); }
 document.addEventListener("click", e => {
@@ -631,11 +787,15 @@ document.addEventListener("click", e => {
 $("loginForm").onsubmit = e => {
   e.preventDefault();
   const id = $("uid").value.trim(), pw = $("pwd").value, back = loginBack;
+  try { if ($("lgRem").checked && id && id !== "1") localStorage.setItem("otb:lgId", id); else if (!$("lgRem").checked) localStorage.removeItem("otb:lgId"); } catch (er) {}
   if (id === "1" && pw === "1") { loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); popUnread(); return; }
   const P = S.people.find(p => nid(sidOf(p)) === nid(id)) || S.people.find(p => nid(p.name) === nid(id));   // demo: the name also works
   if (P && pwOk(P, pw)) { loginBack = false; closeModal(); startStaff(P); if (back) openReqs(); popUnread(); return; }
-  $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus();
+  $("lErr").classList.remove("info"); $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus();
+  const c = $("loginForm"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
 };
+$("pwEye").onclick = () => { const on = $("pwd").type === "password"; $("pwd").type = on ? "text" : "password"; $("pwEye").classList.toggle("on", on); $("pwd").focus(); };
+$("lgForgot").onclick = () => { $("lErr").classList.add("info"); $("lErr").textContent = X.lgForgotT; };
 
 // ---------- render ----------
 function render() {
@@ -649,7 +809,7 @@ function render() {
   for (const D of days) h += `<th class="day ${cls(D)}"><span class="d">${D.d}</span><span class="w">${X.WD[D.w]}</span>${D.hol ? `<button type="button" class="hico" data-hol="${D.k}" aria-label="${esc(D.hol)}">!</button>` : ""}</th>`;
   h += `<th class="tot">${X.total}</th></tr></thead><tbody>`;
   const dayTot = days.map(() => ({h: 0, n: 0}));
-  let gH = 0, gN = 0, ppl = 0, shown = 0, ovAll = 0;
+  let gH = 0, gN = 0, ppl = 0, shown = 0, ovAll = 0; const ST = [], GT = [];
   const PM = pendMap(), q = Q.trim().toLowerCase();
   for (const G of S.groups.filter(G => S.view === "all" || S.view === G.id)) {
     const mem = S.people.filter(P => P.g === G.id), gt = days.map(() => ({h: 0, n: 0}));
@@ -668,12 +828,12 @@ function render() {
         const tip = !rq ? "" : mvF ? X.mvWait(fmtD(rq.mv)) : mvT ? X.mvHere(fmtD(rq.k), hTxt(rq.want)) : `${X.lgRq}: ${hTxt(rq.cur)} → ${hTxt(rq.want)}`;
         rowOt += `<td class="cell ${cls(D)}${rq ? " req" : ""}${mvF ? " mvfrom" : ""}${mvT ? " mvto" : ""}" data-p="${P.id}" data-k="${D.k}"${rq ? ` title="${esc(tip)}"` : ""}>${v ? `<span class="chip" data-p="${P.id}" data-k="${D.k}">${v}</span>` : mvT ? `<span class="pchip">⏳${rq.want}</span>` : ""}</td>`;
       });
-      if (pN) ppl++; gH += pH; gN += pN;
+      if (pN) ppl++; gH += pH; gN += pN; ST.push({P, G, h: pH, n: pN});
       rh += `<td class="tot" rowspan="2">${pH}h<small>${pN} ${pN === 1 ? X.day : X.days}</small></td></tr><tr class="otr${mine ? " mine" : ""}">${rowOt}</tr>`;
       if (show) gh += rh;
     }
     const lim = Math.max(2, mem.length), gSum = gt.reduce((a, b) => a + b.h, 0), ov = mem.length ? gt.filter(t => t.n >= lim).length : 0;
-    ovAll += ov;
+    ovAll += ov; GT.push({G, h: gSum});
     gh += `<tr class="gsum"><th class="nm">${X.gtot}</th>`;
     days.forEach((D, i) => gh += `<td class="${cls(D)}${gt[i].n >= lim ? " ov" : ""}"${gt[i].n ? ` title="${X.ovTip(gt[i].n)}"` : ""}>${gt[i].n ? gt[i].n + "p" : ""}</td>`);
     gh += `<td class="tot">${gSum}h${ov ? `<small class="ovc">${X.ovN(ov)}</small>` : ""}</td></tr>`;
@@ -683,8 +843,6 @@ function render() {
   days.forEach((D, i) => h += `<td class="${cls(D)}">${dayTot[i].h || ""}<small>${dayTot[i].n ? dayTot[i].n + "p" : ""}</small></td>`);
   h += `<td class="tot">${gH}h</td></tr></tfoot>`;
   $("grid").innerHTML = h;
-  $("sHrs").textContent = gH + "h"; $("sCnt").textContent = gN; $("sPpl").textContent = `${ppl} / ${shown}`;
-  $("kOv").textContent = ovAll; $("kcOv").classList.toggle("hot", ovAll > 0);
   drawChart(days, dayTot);
   $("gview").innerHTML = [["all", X.all], ...S.groups.map(G => [G.id, G.name])].map(([v, t]) => `<option value="${v}"${v === S.view ? " selected" : ""}>${esc(t)}</option>`).join("");
   const list = days.filter(D => D.hol);
@@ -695,11 +853,75 @@ function render() {
   paintNtfBtn();
   $("rqBtn").innerHTML = `🔔 ${X.rqBtn}${np ? `<span class="nb">${np}</span>` : ""}`; $("rqBtn").classList.toggle("hot", !!(np && admin));
   $("sumBtn").textContent = X.sumBtn;
-  $("kPend").textContent = np; $("kcPend").classList.toggle("hot", np > 0);
-  const pl = pend().filter(r => !me || r.p === me).sort((a, b) => b.at - a.at);
-  $("rqMini").innerHTML = pl.length ? pl.slice(0, 4).map(r => { const P = S.people.find(p => p.id === r.p); return `<div class="rqm2" role="button" tabindex="0" data-rqo="1"><b>${esc(P ? P.name : X.rqGone)}</b><span>${fmtD(r.k)} · ${hTxt(r.cur)} → ${hTxt(r.want)}</span></div>`; }).join("") + (pl.length > 4 ? `<p class="hint">+${pl.length - 4}</p>` : "") : `<p class="hint">${X.rqEmpty}</p>`;
+  paintDash({days, dayTot, ST, GT, gH, gN, ppl, shown, ovAll, np});
   paintAdmin();
 }
+// ---------- v8 bento dashboard ----------
+const AVC = ["#e5262d", "#3b3f48", "#8b919c", "#b3121a", "#5d616b", "#ff6b6f", "#26282e"];
+const ini = n => String(n).trim().split(/\s+/).filter(w => !/^(bin|binti|bte|bt|a\/l|a\/p)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
+const avc = id => AVC[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVC.length];
+const avt = (P, cls = "") => `<span class="av ${cls}" style="background:${avc(P.id)}" title="${esc(P.name)}">${esc(ini(P.name))}</span>`;
+let actTab = "all", stripSel = null;
+const fmtS = k => `${+k.slice(8)} ${X.MN[+k.slice(5, 7) - 1].slice(0, 3)}`;
+function paintDash(D) {
+  const {days, dayTot, ST, GT, gH, gN, ppl, shown, ovAll, np} = D, mon = X.MN[S.m];
+  // hero
+  const wdays = days.filter(x => !x.wk && !x.hol), avg = wdays.length ? gH / wdays.length : 0;
+  const mood = !gH ? X.moodNone : avg >= 12 ? X.moodBusy : avg >= 5 ? X.moodSteady : X.moodQuiet;
+  $("heroT").innerHTML = X.heroT(mon, `<em>${esc(mood)}</em>`);
+  $("heroS").innerHTML = X.heroS(gH, np, ovAll);
+  const onOt = ST.filter(x => x.n).sort((a, b) => b.h - a.h);
+  $("heroAv").innerHTML = onOt.slice(0, 4).map(x => avt(x.P)).join("") + (onOt.length > 4 ? `<span class="av more">+${onOt.length - 4}</span>` : "");
+  $("heroPill").innerHTML = `<i></i>${X.heroPill(ppl)}`;
+  $("heroBtn").textContent = admin ? X.heroAdm(np) : me ? X.heroMe : X.heroView;
+  // team
+  $("teamN").textContent = shown; $("sPpl").textContent = X.teamS(ppl);
+  const tm = ST.slice().sort((a, b) => (b.P.id === me) - (a.P.id === me) || b.h - a.h);
+  $("team").innerHTML = tm.slice(0, 6).map(x => `<div class="tm${x.n ? " on" : ""}${x.P.id === me ? " me" : ""}">${avt(x.P)}<b>${esc(x.P.name)}</b><small>ID ${esc(sidOf(x.P))}</small></div>`).join("") || `<p class="hint">${X.noStaff}</p>`;
+  // hours by group
+  $("sHrs").textContent = gH + "h"; $("sCnt").textContent = X.shiftsN(gN);
+  $("gbars").innerHTML = GT.map(g => { const pc = gH ? Math.round(g.h / gH * 100) : 0; return `<div class="gb"><span>${esc(g.G.name)}</span><em>${g.h}h · ${pc}%</em><i><u style="width:${pc}%"></u></i></div>`; }).join("");
+  // weekday load (Mon..Sun average)
+  const wk = [1, 2, 3, 4, 5, 6, 0].map(w => { const ds = days.map((x, i) => [x, i]).filter(([x]) => x.w === w); const t = ds.reduce((a, [, i]) => a + dayTot[i].h, 0); return {w, v: ds.length ? t / ds.length : 0}; });
+  const wmx = Math.max(1, ...wk.map(x => x.v));
+  $("wkbars").innerHTML = wk.map(x => `<div class="wb${x.v === wmx && x.v > 0 ? " mx" : ""}" title="${esc(X.WD[x.w])}: ${Math.round(x.v * 10) / 10}h"><b>${x.v ? Math.round(x.v) : ""}</b><i style="height:${Math.max(4, x.v / wmx * 100)}%"></i><small>${esc(X.WD[x.w])}</small></div>`).join("");
+  // coverage
+  const withOt = dayTot.filter(t => t.h).length, none = days.filter((x, i) => !x.wk && !x.hol && !dayTot[i].h).length;
+  $("covA").textContent = withOt; $("covB").textContent = days.length; $("kOv").textContent = ovAll; $("covNone").textContent = none;
+  $("kcOv").classList.toggle("hot", ovAll > 0);
+  $("covBar").innerHTML = days.map((x, i) => `<i class="${dayTot[i].h ? "on" : ""}" title="${x.d} ${mon.slice(0, 3)}: ${dayTot[i].h}h"></i>`).join("");
+  // needs approval
+  const pl = pend().filter(r => !me || r.p === me).sort((a, b) => b.at - a.at);
+  $("kPend").textContent = np; $("kcPend").classList.toggle("hot", np > 0);
+  const r0 = pl[0], P0 = r0 && S.people.find(p => p.id === r0.p);
+  $("aprBody").innerHTML = r0 ? `<div class="apr"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg></span><p><b>${r0.mv ? X.aprMv : X.aprChg} · ${esc(P0 ? P0.name : X.rqGone)}</b><small>${r0.mv ? `${fmtS(r0.k)} → ${fmtS(r0.mv)} · ${hTxt(r0.want)}` : `${fmtS(r0.k)} · ${hTxt(r0.cur)} → ${hTxt(r0.want)}`}${r0.why ? " · " + esc(r0.why) : ""}</small></p><span class="bt">${admin ? `<button type="button" data-dno="${r0.id}" title="${X.rqNo}">✕</button><button type="button" class="ok" data-dok="${r0.id}" title="${X.rqOk}">✓</button>` : `<button type="button" class="op" data-rqo="1">${X.rqSee}</button>`}</span></div>${pl.length > 1 ? `<p class="apr-more">${X.aprMore(pl.length - 1)}</p>` : ""}`
+    : `<p class="apr-none"><b>✓</b> ${X.aprNone}</p>`;
+  // calendar strip
+  const today = new Date(), tk = iso(today.getFullYear(), today.getMonth(), today.getDate());
+  if (!stripSel || stripSel.slice(0, 7) !== days[0].k.slice(0, 7)) { let pk = 0; dayTot.forEach((t, i) => { if (t.h > dayTot[pk].h) pk = i; }); stripSel = days.some(x => x.k === tk) ? tk : days[pk].k; }
+  const smx = Math.max(1, ...dayTot.map(t => t.h));
+  $("strip").innerHTML = days.map((x, i) => `<button type="button" class="sd${x.wk ? " wk" : ""}${x.hol ? " hl" : ""}${x.k === stripSel ? " on" : ""}" data-sd="${x.k}" title="${x.d} ${mon.slice(0, 3)} · ${dayTot[i].h}h${x.hol ? " · " + esc(x.hol) : ""}"><small>${esc(X.WD[x.w])}</small><b>${x.d}</b><i style="background:${dayTot[i].h ? `color-mix(in srgb, var(--pri) ${Math.round(25 + 75 * dayTot[i].h / smx)}%, transparent)` : "var(--line)"}"></i></button>`).join("");
+  requestAnimationFrame(() => { const e = $("strip").querySelector(".sd.on"); if (e) $("strip").scrollLeft = e.offsetLeft - $("strip").clientWidth / 2 + e.offsetWidth / 2; });
+  // top OT
+  $("tops").innerHTML = onOt.slice(0, 4).map((x, i) => `<div class="tp"><span class="rk">${i + 1}</span>${avt(x.P)}<div><b>${esc(x.P.name)}</b><small>${esc(x.G.name)} · ${X.shiftsN(x.n)}</small></div><span class="tph">${x.h}h</span></div>`).join("") || `<p class="hint">${X.topNone}</p>`;
+  // activity (requests history)
+  $("actTabs").innerHTML = [["all", X.actAll], ["p", X.actWait], ["d", X.actDone]].map(([k, t]) => `<button type="button" data-at="${k}" class="${actTab === k ? "on" : ""}">${t}</button>`).join("");
+  const AL = R.filter(r => (!me || r.p === me) && (actTab === "all" || (actTab === "p" ? r.st === "p" : r.st !== "p"))).sort((a, b) => (b.done || b.at) - (a.done || a.at));
+  $("rqMini").innerHTML = AL.length ? AL.slice(0, 4).map(r => { const P = S.people.find(p => p.id === r.p); return `<div class="ai" role="button" tabindex="0" data-rqo="1">${P ? avt(P) : `<span class="av" style="background:#5d616b">?</span>`}<p><b>${esc(P ? P.name : X.rqGone)}</b> ${r.mv ? X.actMv(hTxt(r.want), fmtS(r.k), fmtS(r.mv)) : X.actChg(fmtS(r.k), hTxt(r.cur), hTxt(r.want))}<small>${fmtT(r.done || r.at)}</small></p><span class="st2 ${r.st}">${r.st === "p" ? X.stWait : r.st === "a" ? X.stOk : X.stNo}</span></div>`; }).join("") + (AL.length > 4 ? `<p class="hint">+${AL.length - 4}</p>` : "") : `<p class="hint">${X.rqEmpty}</p>`;
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-at]"); if (t) { actTab = t.dataset.at; render(); return; }
+  const sd = e.target.closest("[data-sd]");
+  if (sd) {
+    stripSel = sd.dataset.sd; document.querySelectorAll(".sd.on").forEach(x => x.classList.remove("on")); sd.classList.add("on");
+    const th = [...document.querySelectorAll("#grid thead th.day")][+stripSel.slice(8) - 1];
+    if (th) { th.scrollIntoView({behavior: "smooth", block: "nearest", inline: "center"}); th.classList.add("flash"); setTimeout(() => th.classList.remove("flash"), 1400); }
+    return;
+  }
+  const ok = e.target.closest("[data-dok]"), no = e.target.closest("[data-dno]");
+  if (ok || no) { const r = R.find(z => z.id === (ok || no).dataset[ok ? "dok" : "dno"]); if (!r || r.st !== "p") return; if (!admin) return void can(); decide(r, !!ok); return; }
+  if (e.target.closest("#heroBtn")) { if (admin || me) openReqs(); else openModal("mLogin"); }
+});
 // ---------- daily OT chart (inline SVG) ----------
 let Q = "";
 function drawChart(days, dayTot) {

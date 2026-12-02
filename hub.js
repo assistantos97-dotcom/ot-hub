@@ -31,7 +31,7 @@
   ls("kk-lang", lang);
   let theme = ls("hub-theme") || "dark";
   document.documentElement.dataset.theme = theme;
-  if (ls("hub-side") === "mini") document.body.classList.add("side-mini");
+  if (ls("hub-side") !== "full" && innerWidth > 900) document.body.classList.add("side-mini");   // icon pill by default (reference look); the toggle remembers "full"
 
   const page = document.body.dataset.page || "board";
   const help = document.body.dataset.help || "";
