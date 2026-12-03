@@ -998,7 +998,7 @@ function applyT() { X = TX[(window.HUB && HUB.lang) || "en"] || TX.en; document.
 // ---------- state ----------
 const KEY = "otb:v4";
 // Shared data server (Google Apps Script web app URL). Empty = each browser keeps its own board (old behaviour).
-const SYNC_URL = "";
+const SYNC_URL = "https://script.google.com/macros/s/AKfycbzVE5lxd6FEgTKf3yCY9QDJqfbM7bQVLpHDANz7HZU6P4ZSwQxfwTOcEb0MTsm9ylqeYA/exec";
 let S = null;
 function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function sample() {
@@ -2323,6 +2323,7 @@ async function syFlush() {
         else if (r.auth) { toast(X.syAuth); stopAdmin(); }
         else if (r.conflict) { toast(X.syConf); await syPull(true); }
       } else {
+        if (k === "acc" && !SY.hasBoard && !(admin && SY.tok)) continue;   // nobody seeds staff accounts before the admin has shared the board
         const isList = k !== "acc", cur = k === "req" ? R : k === "ntf" ? N.slice(-60) : (S.acc || {});
         const d = syDiff(cur, SY.base[k], isList); if (!d.n) continue;
         const r = await syCall({a: "merge", k, up: d.up, del: d.del});
@@ -2344,13 +2345,13 @@ async function syPull(force) {
   if (!changed && !force) { syDot(); return; }
   if (!force && syBusyUI()) { syDot(); return; }                  // try again at the next poll, do not disturb an open form or a drag
   SY.quiet = true;
-  if (d.board && d.board.people) { const acc = S.acc; S = d.board; if (!S.ws) S.ws = {}; S.acc = acc; }
-  else if (admin && SY.tok) SY.pend.add("board");                // empty server: the admin's board becomes the shared one
-  S.acc = Object.assign({}, d.acc || {});
+  SY.hasBoard = !!(d.board && d.board.people);
+  if (SY.hasBoard) { S = d.board; if (!S.ws) S.ws = {}; S.acc = Object.assign({}, d.acc || {}); }
+  else if (admin && SY.tok) { SY.pend.add("board"); SY.pend.add("acc"); SY.pend.add("hol"); }   // empty server: the admin's board (with its staff IDs and passwords) becomes the shared one
   if (typeof d.hol === "string" && d.hol) { try { localStorage.setItem("kk-hol", d.hol); } catch (e) {} }
   R = Array.isArray(d.req) ? d.req : []; N = Array.isArray(d.ntf) ? d.ntf : [];
   KEYS_SY.forEach(k => SY.ver[k] = d.ver[k] || 0);
-  SY.base = {acc: syObj(S.acc), req: syIdx(R), ntf: syIdx(N.slice(-60))};
+  SY.base = {acc: SY.hasBoard ? syObj(S.acc) : {}, req: syIdx(R), ntf: syIdx(N.slice(-60))};
   save(); saveR(); saveN(); SY.quiet = false;
   if (SY.pend.size) syFlush();
   if ($("hol")) $("hol").value = holText();
