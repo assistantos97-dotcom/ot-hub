@@ -140,13 +140,13 @@ const G = {
   plan:[["Paste the roster","Paste the same Excel rows as the Horse Calendar, or use Send to Plan vs Actual from the calendar."],
         ["Set the cut-off dates","Enter the cut-off start and end dates. They change month to month, so they are entered by hand."],
         ["Press Calculate","Plan hours are worked out from the OT end time. Each day gets a type: Normal, OFF or Public holiday. You can change the type per day."],
-        ["Key in actual hours","Type the actual OT hours for each day. They are saved in this browser automatically."],
+        ["Key in actual hours","Type the actual OT hours for each day. For privacy they are not saved: refreshing the page clears them, so finish (or print) before you leave."],
         ["Read the result","The summary cards show Plan vs Actual in hours and RM, with the difference. Each staff member has a tab."],
         ["Reset when finished","Reset (tap twice) clears the paste, cut-off and all actual hours."]],
   planNote:"Rates: Revised MJG9–MJG14. Hours are rounded down; minimum 1 hour. Shift end, OFF-day start and break can be adjusted under Settings.",
   planOpen:"Open Plan vs Actual",
   dataLead:"Both tools read the same rows from the Excel roster. The first column holds the row label; dates are in the Fieldname row.",
-  dataNote:"Data is kept only in the browser you use. Nothing is uploaded. Use dummy names when demonstrating."},
+  dataNote:"Nothing is uploaded. Excel data pasted into the Horse Calendar, Plan vs Actual or Import Excel box is never saved: refreshing the page clears it. Only the Planning Board itself is kept in the browser you use. Use dummy names when demonstrating."},
  zh: {boardName:"OT 计划表", tag0:"规划整个月", rU:"员工", rA:"经理 / 管理员", rUT:"员工：登录并更改自己的 OT", rAT:"经理：计划 OT、管理账户、批准、报告",
   boardLead:"一张表显示每个组别整个月的 OT。人人都可以查看，只有管理员可以更改；员工可发送更改申请。",
   user:[["打开计划表","打开 OT Hub 链接（例如从 Lark）。任何人不用登录都可以查看。"],
@@ -189,13 +189,13 @@ const G = {
   plan:[["贴上排班表","贴上与马历相同的 Excel 行，或在马历中使用发送到计划对比实际。"],
         ["设定截止日期","输入截止开始和结束日期。每个月都不同，所以要手动输入。"],
         ["按计算","根据 OT 结束时间计算计划时数。每天会有类型：平日、休息日或公共假期，可逐日更改。"],
-        ["输入实际时数","输入每天的实际 OT 时数，会自动保存在此浏览器。"],
+        ["输入实际时数","输入每天的实际 OT 时数。为保护隐私不会保存：刷新页面就会清空，请在离开前完成（或打印）。"],
         ["查看结果","总结卡片以小时和 RM 显示计划对比实际及差额。每位员工各有一个分页。"],
         ["完成后重设","重设（按两次）会清空贴上的数据、截止日期和所有实际时数。"]],
   planNote:"费率：Revised MJG9–MJG14。小时向下取整；最少 1 小时。下班时间、休息日开始和休息时间可在设置中调整。",
   planOpen:"打开计划对比实际",
   dataLead:"两个工具读取 Excel 排班表中相同的行。第一列是行标签；日期在 Fieldname 行。",
-  dataNote:"数据只保存在你使用的浏览器，不会上传。示范时请使用虚构名字。"}
+  dataNote:"不会上传任何数据。贴到马历、计划对比实际或导入 Excel 的数据永远不会保存：刷新页面就会清空。只有计划表本身保存在你使用的浏览器。示范时请使用虚构名字。"}
 };
 const steps = a => a.map(([t, d]) => `<li><div><b>${t}</b><span>${d}</span></div></li>`).join("");
 function paint() {

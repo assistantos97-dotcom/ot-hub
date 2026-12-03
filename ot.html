@@ -87,7 +87,7 @@ const $ = id => document.getElementById(id);
 const T = {
  zh:{title:'OT <b>计划对比实际</b>',sub:'从 Excel 贴上排班表 → 自动计算计划时数和 RM → 输入实际时数 → 对比。',cal:'马历',
   h1:'1. 贴上 Excel 排班表并设定截止日',ph:'从 Excel 复制 Fieldname / Shiftcode / WorkStatus / OT 行，贴在这里',
-  hint1:'直接从 Excel 复制（整行也可以，包括编号 / 隐藏列）。自行填写截止日期。实际时数保存在此浏览器；按重设可清空全部。',
+  hint1:'直接从 Excel 复制（整行也可以，包括编号 / 隐藏列）。自行填写截止日期。为保护隐私，这里贴上或输入的内容都不会保存：刷新页面即全部清空。',
   from:'截止开始',to:'截止结束',go:'计算',reset:'重设',resetQ:'再按一次以清空全部',resetDone:'所有数据已清空。',h2:'2. 计算设置（班次时间、公共假期、费率）',
   sEnd:'正常下班时间',oStart:'休息日 OT 开始',brk:'休息日休息（小时）',hint2:'计划时数 = OT 结束时间 − 下班时间（工作日），或 − 休息日开始 − 休息（休息日 / 例假）。计算薪酬时小时向下取整；最少 1 小时。',
   hol:'公共假期（YYYY-MM-DD 名称，每行一个）',rt:'OT 费率（Revised，MJG9–MJG14）',
@@ -100,7 +100,7 @@ const T = {
   r:[['平日','第 1–2 小时：RM10/小时','第 3 小时起：RM30/小时'],['休息日','1–7 小时：RM10/小时','8–10 小时：从第 1 小时起 RM12.50/小时；11 小时：RM200；第 12 小时起：+RM30/小时'],['公共假期','1–7 小时：RM20/小时','8 小时以上：从第 1 小时起 RM25/小时']]},
  en:{title:'OT <b>Plan vs Actual</b>',sub:'Paste the roster from Excel → plan hours & RM are calculated → key in actual hours → compare.',cal:'Horse Calendar',
   h1:'1. Paste Excel roster & set the cut-off',ph:'Copy the Fieldname / Shiftcode / WorkStatus / OT rows from Excel, paste here',
-  hint1:'Copy straight from Excel (full rows are fine, ID / hidden columns included). Enter your own cut-off dates. Actual hours are saved in this browser; press Reset to clear everything.',
+  hint1:'Copy straight from Excel (full rows are fine, ID / hidden columns included). Enter your own cut-off dates. For privacy nothing you paste or type here is saved: refreshing the page clears it all.',
   from:'Cut-off start',to:'Cut-off end',go:'Calculate',reset:'Reset',resetQ:'Tap again to clear everything',resetDone:'All data cleared.',h2:'2. Calculation settings (shift times, public holidays, rates)',
   sEnd:'Normal shift ends',oStart:'OFF-day OT starts',brk:'OFF-day break (hrs)',hint2:'Plan hours = OT end time − shift end (work day), or − OFF start − break (OFF/REST day). Hours are rounded down for pay; minimum 1 hour.',
   hol:'Public holidays (YYYY-MM-DD Name, one per line)',rt:'OT rates (Revised, MJG9–MJG14)',
@@ -175,8 +175,16 @@ function planHours(D, k) {
 function holidays() { const h = {}; for (const l of $('hol').value.split(/\r?\n/)) { const m = l.match(/(\d{4})-(\d{1,2})-(\d{1,2})\s*(.*)/); if (m) h[iso(+m[1], +m[2] - 1, +m[3])] = m[4].trim(); } return h; }
 
 // ---------- storage (per viewer browser) ----------
-const S = { get(k, d) { try { const v = localStorage.getItem('ot:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-            set(k, v) { try { localStorage.setItem('ot:' + k, JSON.stringify(v)); } catch (e) {} } };
+// Privacy: the pasted roster, cut-off dates and actual hours live in memory only (gone after refresh).
+// Only calculation settings (shift end, OFF start, break, holidays) are kept in this browser.
+const MEM = {}, VOL = k => /^(act|type):/.test(k) || ['f:src', 'f:from', 'f:to'].includes(k);
+const S = { get(k, d) { if (VOL(k)) return k in MEM ? MEM[k] : d; try { const v = localStorage.getItem('ot:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+            set(k, v) { if (VOL(k)) { MEM[k] = v; return; } try { localStorage.setItem('ot:' + k, JSON.stringify(v)); } catch (e) {} } };
+try {
+  Object.keys(localStorage).filter(k => /^ot:(act:|type:|f:src$|f:from$|f:to$)/.test(k)).forEach(k => localStorage.removeItem(k));   // clean up older versions
+  const hand = JSON.parse(sessionStorage.getItem('kk-hand') || 'null');
+  if (hand && hand.to === 'plan') { sessionStorage.removeItem('kk-hand'); MEM['f:src'] = hand.src || ''; if (hand.from) MEM['f:from'] = hand.from; if (hand.to2) MEM['f:to'] = hand.to2; }
+} catch (e) {}
 
 const fmtRM = v => 'RM' + (Math.round(v * 100) / 100).toLocaleString('en-MY', {minimumFractionDigits: 0, maximumFractionDigits: 2});
 const fmtH = v => (Math.round(v * 100) / 100).toString();
@@ -261,6 +269,7 @@ function applyLang() {
   if (PEOPLE.length) run();
 }
 document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { LANG = b.dataset.l; try { localStorage.setItem('kk-lang', LANG); } catch (e) {} applyLang(); });
+['src', 'from', 'to'].forEach(id => { $(id).setAttribute('autocomplete', 'off'); $(id).value = ''; });
 ['src', 'from', 'to', 'sEnd', 'oStart', 'brk', 'hol'].forEach(id => { const v = S.get('f:' + id, null); if (v !== null) $(id).value = v; });
 $('go').onclick = run;
 let armT = null;
@@ -268,7 +277,7 @@ $('reset').onclick = () => {
   const b = $('reset');
   if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = L.resetQ; clearTimeout(armT); armT = setTimeout(() => { b.classList.remove('arm'); b.textContent = L.reset; }, 4000); return; }
   clearTimeout(armT); b.classList.remove('arm'); b.textContent = L.reset;
-  try { Object.keys(localStorage).filter(k => k.startsWith('ot:')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  Object.keys(MEM).forEach(k => delete MEM[k]);
   $('src').value = ''; $('from').value = ''; $('to').value = '';
   PEOPLE = []; CUR = 0; $('out').textContent = ''; $('tabs').textContent = '';
   const m = $('msg'); m.className = ''; m.textContent = L.resetDone;

@@ -282,7 +282,7 @@ if (window.claude && window.claude.use) claude.use("downloads").then(d => { down
 async function run() {
   const msg = $("msg"); msg.className = ""; msg.textContent = "";
   const out = $("out"); out.textContent = "";
-  try { localStorage.setItem("kk-src", $("src").value); localStorage.setItem("kk-hol", $("hol").value); } catch (e) {}
+  try { localStorage.setItem("kk-hol", $("hol").value); } catch (e) {}   // holidays are a shared setting; the pasted roster is never saved
   const people = parse($("src").value).filter(p => Object.keys(p.days).length);
   if (!people.length) {
     msg.className = "err";
@@ -327,14 +327,19 @@ $("sample").onclick = () => { $("src").value = SAMPLE; run(); };
 $("send").onclick = () => {
   const v = $("src").value;
   if (!v.trim()) { $("msg").className = "err"; $("msg").textContent = L.noSend; return; }
-  try { localStorage.setItem("ot:f:src", JSON.stringify(v)); localStorage.removeItem("ot:f:from"); localStorage.removeItem("ot:f:to"); } catch (e) {}
+  try { sessionStorage.setItem("kk-hand", JSON.stringify({to: "plan", src: v})); } catch (e) {}   // one-time hand-off, removed when Plan vs Actual opens
   location.href = "ot.html?lang=" + LANG;
 };
 $("clear").onclick = () => { $("src").value = ""; $("out").textContent = ""; $("msg").textContent = ""; };
+// Privacy: pasted roster data is never kept. Every visit / refresh starts with an empty box.
+// A roster sent from the Planning Board arrives once through sessionStorage and is deleted at once.
+$("src").setAttribute("autocomplete", "off"); $("src").value = "";
+let hand = null;
 try {
-  const s = localStorage.getItem("kk-src"), h = localStorage.getItem("kk-hol");
-  if (h) $("hol").value = h;
-  $("src").value = s || SAMPLE;
-} catch (e) { $("src").value = SAMPLE; }
-run();
+  localStorage.removeItem("kk-src");   // clean up data saved by older versions
+  const h = localStorage.getItem("kk-hol"); if (h) $("hol").value = h;
+  hand = JSON.parse(sessionStorage.getItem("kk-hand") || "null");
+  if (hand && hand.to === "cal") sessionStorage.removeItem("kk-hand"); else hand = null;
+} catch (e) {}
+if (hand) { $("src").value = hand.src || ""; run(); }
 }

@@ -854,7 +854,7 @@ td.cell .chip:hover::after{transform:translateX(120%);transition:transform .6s e
   <div class="mbox wide"><div class="mhd"><h3 id="mImpT" data-t="impT"></h3><span class="grow"></span><button class="alt" type="button" data-mclose aria-label="Close">✕</button></div><p class="hint" data-t="impP"></p>
     <div class="improw"><label><span data-t="impGrp"></span><select id="impG"></select></label>
       <label><span data-t="impEnd"></span><input id="impEnd" type="time" value="17:00"></label><label><span data-t="impOff"></span><input id="impOff" type="time" value="08:00"></label><label><span data-t="impBrk"></span><input id="impBrk" type="number" min="0" step="0.5" value="1"></label></div>
-    <textarea id="impTxt" rows="6" spellcheck="false" data-tp="impPh"></textarea>
+    <textarea id="impTxt" rows="6" spellcheck="false" autocomplete="off" data-tp="impPh"></textarea>
     <div class="improw"><label class="tgl"><input type="checkbox" id="impRep" checked> <span data-t="impRep"></span></label><label class="tgl"><input type="checkbox" id="impWs" checked> <span data-t="impWs"></span></label></div>
     <div class="act" style="justify-content:flex-start"><button class="alt" type="button" id="impEx" data-t="impEx"></button><button class="alt" type="button" id="impUndo" data-t="impUndo"></button><span class="grow"></span><button class="alt" type="button" id="impChk" data-t="impChk"></button><button type="button" id="impGo" data-t="impGo" disabled></button></div>
     <p class="err" id="impErr"></p><div id="impPrev"></div>
@@ -1716,10 +1716,10 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-go]");
   if (!b) { if (!e.target.closest("#menu")) closeMenu(); return; }
   const P = S.people.find(p => p.id === b.dataset.p), go = b.dataset.go, lang = (window.HUB && HUB.lang) || "en";
-  if (go === "cal") { try { localStorage.setItem("kk-src", roster(P)); } catch (e) {} location.href = "calendar.html?lang=" + lang; }
+  if (go === "cal") { try { sessionStorage.setItem("kk-hand", JSON.stringify({to: "cal", src: roster(P)})); } catch (e) {} location.href = "calendar.html?lang=" + lang; }
   else if (go === "plan") {
     const {y, m} = S, nd = new Date(y, m + 1, 0).getDate();
-    try { localStorage.setItem("ot:f:src", JSON.stringify(roster(P))); localStorage.setItem("ot:f:from", JSON.stringify(iso(y, m, 1))); localStorage.setItem("ot:f:to", JSON.stringify(iso(y, m, nd))); } catch (e) {}
+    try { sessionStorage.setItem("kk-hand", JSON.stringify({to: "plan", src: roster(P), from: iso(y, m, 1), to2: iso(y, m, nd)})); } catch (e) {}   // one-time hand-off, never kept
     location.href = "ot.html?lang=" + lang;
   }
   else if (go === "ren") {
@@ -2229,6 +2229,8 @@ function openImp() {
 $("impBtn").onclick = openImp;
 $("impChk").onclick = impPreview;
 $("impTxt").addEventListener("paste", () => setTimeout(impPreview, 30));
+$("impTxt").value = "";   // pasted Excel text is never kept: empty after every refresh
+try { localStorage.removeItem("kk-src"); Object.keys(localStorage).filter(k => /^ot:(act:|type:|f:src$|f:from$|f:to$)/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}   // clean up data saved by older versions
 ["impG", "impEnd", "impOff", "impBrk"].forEach(id => $(id).addEventListener("change", () => { if ($("impTxt").value.trim()) impPreview(); }));
 $("impEx").onclick = () => {
   const G = S.groups.find(x => x.id === $("impG").value), base = new Date(S.y, S.m, 1), nd = new Date(S.y, S.m + 1, 0).getDate(), ks = [];
