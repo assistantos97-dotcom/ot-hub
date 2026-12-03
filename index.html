@@ -985,10 +985,12 @@ const TX = {
   ovL:"全员 OT（重叠）", gapL:"无人 OT（周一至周五）", none:"无", rmNote:"预计薪酬按 Revised MJG9–14 OT 费率计算（小时向下取整，最少 1 小时）。仅为估算，不是正式薪资。", rqStat:(p,a,r)=>`本月申请：${p} 个待处理 · ${a} 个已批准 · ${r} 个已拒绝`, lkBoard:"表格",
   WD:["周日","周一","周二","周三","周四","周五","周六"], MN:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]}
 };
+Object.assign(TX.en, {rqGoneB:n=>`Remove ${n} request(s) of removed staff`, rqGoneT:"Old requests whose staff is no longer on the board (for example demo data)", rqGoneDone:n=>`${n} old request(s) removed.`});
 Object.assign(TX.en, {syAuth:"Admin session expired on the server. Please log in again.", syConf:"Someone else saved the board first. Showing the latest version.", syOff:"Cannot reach the shared server. Check the connection.", sy_on:"Connected: everyone sees the same board", sy_onS:"Live", sy_busy:"Syncing with the shared server", sy_busyS:"Syncing", sy_off:"Offline: showing the last copy in this browser", sy_offS:"Offline"});
 Object.assign(TX.en, {hkHrs:"Planned hours", hkPpl:"Staff on OT", hkPeak:"Busiest day", hkTop:"Top OT", hkReq:"Waiting approval", wkAvg:"avg", wkPeak:"Peak", hmT:"OT heatmap", hmS:"tap a day", hmLess:"Less", hmMore:"More", hmDays:"days with OT", tSortL:"Sort staff", tSorts:{def:"Board order", hi:"Most OT first", lo:"Least OT first", az:"Name A–Z", id:"Staff ID"}});
 TX.en.wNames.heat = "OT heatmap";
 Object.assign(TX.en, {dqPh3:"Search…", todT:"Who's on OT", dqPh:"Search name or Staff ID", dqPh2:"Search anyone…", dLgOn:"On OT", dLgOff:"No OT", dNoOt:"No OT", dToday:"today", dHintQ:"Showing everyone who matches", dHintN:"Search to see staff without OT", dNobody:d=>`Nobody on OT on ${d}.`, dNoMatch:q=>`No one matches "${q}".`, dFound:(a,b)=>`${a} of ${b}`, topS2:n=>`${n} staff · ranked by hours`, dSortL:"Sort", sorts:{h:"Most hours", hA:"Fewest hours", n:"Most OT days", az:"Name A–Z", za:"Name Z–A", id:"Staff ID", grp:"By group"}, dDays:n=>`${n} day${n === 1 ? "" : "s"}`});
+Object.assign(TX.zh, {rqGoneB:n=>`删除 ${n} 个已移除员工的申请`, rqGoneT:"员工已不在表格上的旧申请（例如示例数据）", rqGoneDone:n=>`已删除 ${n} 个旧申请。`});
 Object.assign(TX.zh, {syAuth:"服务器上的管理员登录已过期，请重新登录。", syConf:"有人先保存了计划表，现在显示最新版本。", syOff:"无法连接共享服务器，请检查网络。", sy_on:"已连接：所有人看到同一个计划表", sy_onS:"在线", sy_busy:"正在与共享服务器同步", sy_busyS:"同步中", sy_off:"离线：显示此浏览器中的最后副本", sy_offS:"离线"});
 Object.assign(TX.zh, {hkHrs:"计划时数", hkPpl:"有 OT 的员工", hkPeak:"最忙的一天", hkTop:"OT 最多", hkReq:"等待批准", wkAvg:"平均", wkPeak:"最高", hmT:"OT 热力图", hmS:"点一天查看", hmLess:"少", hmMore:"多", hmDays:"天有 OT", tSortL:"员工排序", tSorts:{def:"表格顺序", hi:"OT 最多优先", lo:"OT 最少优先", az:"名字 A–Z", id:"员工编号"}});
 Object.assign(TX.zh, {dqPh3:"搜索…", todT:"谁在 OT", dqPh:"搜索名字或员工编号", dqPh2:"搜索任何人…", dLgOn:"有 OT", dLgOff:"无 OT", dNoOt:"无 OT", dToday:"今天", dHintQ:"显示所有符合的人", dHintN:"搜索可看到没有 OT 的员工", dNobody:d=>`${d} 没有人 OT。`, dNoMatch:q=>`没有符合「${q}」的人。`, dFound:(a,b)=>`${b} 中的 ${a}`, topS2:n=>`${n} 名员工 · 按时数排名`, dSortL:"排序", sorts:{h:"时数最多", hA:"时数最少", n:"OT 天数最多", az:"名字 A–Z", za:"名字 Z–A", id:"员工编号", grp:"按组别"}, dDays:n=>`${n} 天`});
@@ -1901,7 +1903,9 @@ function paintReqs() {
   const mine = r => !me || r.p === me;                  // staff see only their own requests
   const P0 = pend().filter(mine), H0 = R.filter(r => r.st !== "p" && mine(r));
   const list = (rqTab === "p" ? P0.sort((a, b) => a.at - b.at) : H0.sort((a, b) => (b.done || b.at) - (a.done || a.at)));
-  $("rqTabs").innerHTML = `<button type="button" data-tab="p" class="${rqTab === "p" ? "on" : ""}">${X.rqP} (${P0.length})</button><button type="button" data-tab="h" class="${rqTab === "h" ? "on" : ""}">${X.rqH} (${H0.length})</button>`;
+  const gone = R.filter(r => !S.people.some(p => p.id === r.p)).length;   // requests of staff no longer on the board (e.g. old demo data)
+  $("rqTabs").innerHTML = `<button type="button" data-tab="p" class="${rqTab === "p" ? "on" : ""}">${X.rqP} (${P0.length})</button><button type="button" data-tab="h" class="${rqTab === "h" ? "on" : ""}">${X.rqH} (${H0.length})</button>`
+    + (admin && gone ? `<button type="button" class="alt" id="rqGoneBtn" title="${esc(X.rqGoneT)}">🧹 ${X.rqGoneB(gone)}</button>` : "");
   $("rqCopyAll").hidden = rqTab !== "p" || !P0.length;
   $("rqList").innerHTML = list.length ? list.map(r => {
     const P = S.people.find(p => p.id === r.p), G = P && S.groups.find(g => g.id === P.g), now = S.ot[`${r.p}|${r.k}`] || 0;
@@ -2278,7 +2282,13 @@ $("impGo").onclick = () => {
 };
 $("impUndo").onclick = () => { if (!admin) return void can(); if (!impUndo) return toast(X.impNoUndo); S = JSON.parse(impUndo); impUndo = null; save(); closeModal(); render(); toast(X.tUndo); };
 
-$("sample").onclick = () => { if (!can()) return; S = sample(); save(); R = demoReq(); saveR(); render(); toast(X.tSample); };
+document.addEventListener("click", e => {
+  if (!e.target.closest("#rqGoneBtn") || !admin) return;
+  const ids = new Set(S.people.map(p => p.id)), n = R.length;
+  R = R.filter(r => ids.has(r.p)); N = N.filter(x => !x.rid || R.some(r => r.id === x.rid));
+  saveR(); saveN(); paintReqs(); render(); toast(X.rqGoneDone(n - R.length));
+});
+$("sample").onclick = () => { if (!can()) return; S = sample(); save(); if (!SYNC_URL) { R = demoReq(); saveR(); } render(); toast(X.tSample); };
 let clrArm = 0;
 $("clear").onclick = () => {
   if (!can()) return;
@@ -2375,7 +2385,7 @@ if (SY.on) {
   setInterval(() => { if (document.visibilityState === "visible") syPull(false); }, 20000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syPull(false); });
 }
-load(); loadR(); if (firstRun && !localStorage.getItem(RKEY)) { R = demoReq(); saveR(); } applyT(); render();
+load(); loadR(); if (firstRun && !SYNC_URL && !localStorage.getItem(RKEY)) { R = demoReq(); saveR(); } applyT(); render();   // demo requests only in offline demo mode, never sent to the shared server
 if (location.hash === "#req") openReqs(); else if (location.hash === "#sum") openSum();
 }
 </script>
