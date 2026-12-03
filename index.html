@@ -697,6 +697,13 @@ td.cell .chip:hover::after{transform:translateX(120%);transition:transform .6s e
 .dlist>*{flex-shrink:0}
 .tops.dlist,.team.dlist{grid-auto-rows:max-content;align-content:start}
 .tp{min-height:58px}
+/* v8.6 shared-data status */
+.sy-dot{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-size:11.5px;font-weight:700;color:var(--mute);white-space:nowrap}
+.sy-dot i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.sy-dot.sy-on i{background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:livePing 2s ease-out infinite}.sy-dot.sy-on b{color:var(--ok)}
+.sy-dot.sy-busy i{background:#fbbf24;animation:spinDot 1s linear infinite}
+.sy-dot.sy-off i{background:var(--warn)}.sy-dot.sy-off b{color:var(--warn)}
+@keyframes spinDot{50%{opacity:.3}}
 </style>
 </head>
 <body data-page="board" data-help="guide.html#board">
@@ -704,7 +711,7 @@ td.cell .chip:hover::after{transform:translateX(120%);transition:transform .6s e
 <main>
   <div class="topbar">
     <div class="dept"><span data-t="dept"></span> <b>ME</b> · Manufacturing Engineering</div>
-    <div class="tb-act"><button class="alt" id="ntfBtn" type="button" hidden></button><button class="alt" id="rqBtn" type="button"></button><button class="alt" id="sumBtn" type="button"></button><div class="adm" id="adm"></div></div>
+    <div class="tb-act"><span id="syDot" class="sy-dot" hidden><i></i><b></b></span><button class="alt" id="ntfBtn" type="button" hidden></button><button class="alt" id="rqBtn" type="button"></button><button class="alt" id="sumBtn" type="button"></button><div class="adm" id="adm"></div></div>
   </div>
 
   <div class="devbar" id="devBar" hidden>
@@ -978,9 +985,11 @@ const TX = {
   ovL:"全员 OT（重叠）", gapL:"无人 OT（周一至周五）", none:"无", rmNote:"预计薪酬按 Revised MJG9–14 OT 费率计算（小时向下取整，最少 1 小时）。仅为估算，不是正式薪资。", rqStat:(p,a,r)=>`本月申请：${p} 个待处理 · ${a} 个已批准 · ${r} 个已拒绝`, lkBoard:"表格",
   WD:["周日","周一","周二","周三","周四","周五","周六"], MN:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]}
 };
+Object.assign(TX.en, {syAuth:"Admin session expired on the server. Please log in again.", syConf:"Someone else saved the board first. Showing the latest version.", syOff:"Cannot reach the shared server. Check the connection.", sy_on:"Connected: everyone sees the same board", sy_onS:"Live", sy_busy:"Syncing with the shared server", sy_busyS:"Syncing", sy_off:"Offline: showing the last copy in this browser", sy_offS:"Offline"});
 Object.assign(TX.en, {hkHrs:"Planned hours", hkPpl:"Staff on OT", hkPeak:"Busiest day", hkTop:"Top OT", hkReq:"Waiting approval", wkAvg:"avg", wkPeak:"Peak", hmT:"OT heatmap", hmS:"tap a day", hmLess:"Less", hmMore:"More", hmDays:"days with OT", tSortL:"Sort staff", tSorts:{def:"Board order", hi:"Most OT first", lo:"Least OT first", az:"Name A–Z", id:"Staff ID"}});
 TX.en.wNames.heat = "OT heatmap";
 Object.assign(TX.en, {dqPh3:"Search…", todT:"Who's on OT", dqPh:"Search name or Staff ID", dqPh2:"Search anyone…", dLgOn:"On OT", dLgOff:"No OT", dNoOt:"No OT", dToday:"today", dHintQ:"Showing everyone who matches", dHintN:"Search to see staff without OT", dNobody:d=>`Nobody on OT on ${d}.`, dNoMatch:q=>`No one matches "${q}".`, dFound:(a,b)=>`${a} of ${b}`, topS2:n=>`${n} staff · ranked by hours`, dSortL:"Sort", sorts:{h:"Most hours", hA:"Fewest hours", n:"Most OT days", az:"Name A–Z", za:"Name Z–A", id:"Staff ID", grp:"By group"}, dDays:n=>`${n} day${n === 1 ? "" : "s"}`});
+Object.assign(TX.zh, {syAuth:"服务器上的管理员登录已过期，请重新登录。", syConf:"有人先保存了计划表，现在显示最新版本。", syOff:"无法连接共享服务器，请检查网络。", sy_on:"已连接：所有人看到同一个计划表", sy_onS:"在线", sy_busy:"正在与共享服务器同步", sy_busyS:"同步中", sy_off:"离线：显示此浏览器中的最后副本", sy_offS:"离线"});
 Object.assign(TX.zh, {hkHrs:"计划时数", hkPpl:"有 OT 的员工", hkPeak:"最忙的一天", hkTop:"OT 最多", hkReq:"等待批准", wkAvg:"平均", wkPeak:"最高", hmT:"OT 热力图", hmS:"点一天查看", hmLess:"少", hmMore:"多", hmDays:"天有 OT", tSortL:"员工排序", tSorts:{def:"表格顺序", hi:"OT 最多优先", lo:"OT 最少优先", az:"名字 A–Z", id:"员工编号"}});
 Object.assign(TX.zh, {dqPh3:"搜索…", todT:"谁在 OT", dqPh:"搜索名字或员工编号", dqPh2:"搜索任何人…", dLgOn:"有 OT", dLgOff:"无 OT", dNoOt:"无 OT", dToday:"今天", dHintQ:"显示所有符合的人", dHintN:"搜索可看到没有 OT 的员工", dNobody:d=>`${d} 没有人 OT。`, dNoMatch:q=>`没有符合「${q}」的人。`, dFound:(a,b)=>`${b} 中的 ${a}`, topS2:n=>`${n} 名员工 · 按时数排名`, dSortL:"排序", sorts:{h:"时数最多", hA:"时数最少", n:"OT 天数最多", az:"名字 A–Z", za:"名字 Z–A", id:"员工编号", grp:"按组别"}, dDays:n=>`${n} 天`});
 let X = TX.en;
@@ -988,6 +997,8 @@ function applyT() { X = TX[(window.HUB && HUB.lang) || "en"] || TX.en; document.
 
 // ---------- state ----------
 const KEY = "otb:v4";
+// Shared data server (Google Apps Script web app URL). Empty = each browser keeps its own board (old behaviour).
+const SYNC_URL = "";
 let S = null;
 function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function sample() {
@@ -1016,7 +1027,7 @@ function sample() {
 }
 let firstRun = false;
 function load() { try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {} if (!S || !S.people || !S.groups) { S = sample(); save(); firstRun = true; } if (!S.ws) S.ws = {}; }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} syMark("board"); }
 function holText() { try { return localStorage.getItem("kk-hol") || DEF_HOL; } catch (e) { return DEF_HOL; } }
 function holidays(txt) {
   const h = {};
@@ -1042,7 +1053,7 @@ function paintAdmin() {
     : `<span class="lockbar">🔒 ${X.viewOnly}</span><button type="button" id="aIn">${X.adminIn}</button>`;
 }
 function startAdmin() { if (me) { me = null; clearInterval(sT); try { sessionStorage.removeItem("otb-staff"); } catch (e) {} } admin = true; idleLeft = IDLE; tick(); clearInterval(idleT); idleT = setInterval(tick, 1000); const n = pend().length; render(); toast(X.tIn + (n ? " " + X.tPend(n) : "")); }
-function stopAdmin(msg) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); } catch (e) {} closePop(); render(); toast(msg || X.tOut); }
+function stopAdmin(msg) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); sessionStorage.removeItem("otb-sync-tok"); } catch (e) {} if (typeof SY !== "undefined") SY.tok = ""; closePop(); render(); toast(msg || X.tOut); }
 function tick() { if (!admin) return; idleLeft--; if (idleLeft <= 0) return stopAdmin(X.tIdle); try { sessionStorage.setItem("otb-admin-until", Date.now() + idleLeft * 1000); } catch (e) {} paintAdmin(); }
 function poke() { if (admin) { idleLeft = IDLE; } }
 ["pointerdown", "keydown", "wheel"].forEach(ev => document.addEventListener(ev, poke, {passive: true}));
@@ -1072,7 +1083,7 @@ const nameTaken = (v, pid) => S.people.some(o => o.id !== pid && (nid(o.name) ==
 function pwOk(P, pw) { const a = S.acc && S.acc[P.id]; return a && a.h ? a.h === hsh(P.id + ":" + pw) : pw === DEF_PW; }
 function setPw(P, pw) { const a = acc(P.id); if (pw === null) delete a.h; else a.h = hsh(P.id + ":" + pw); save(); }
 function meP() { return me && S.people.find(p => p.id === me); }
-function apr() { return S.apr !== false; }                 // default: staff changes need approval
+function apr() { return !!SYNC_URL || S.apr !== false; }   // shared mode: staff changes always go through the admin                 // default: staff changes need approval
 function startStaff(P) {
   if (admin) { admin = false; clearInterval(idleT); try { sessionStorage.removeItem("otb-admin-until"); } catch (e) {} }
   me = P.id; sIdle = SIDLE; acc(P.id).at = Date.now(); save(); sTick(); clearInterval(sT); sT = setInterval(sTick, 1000);
@@ -1106,14 +1117,15 @@ document.addEventListener("click", e => {
   if (e.target.closest("#accOpen")) openAcc();
   if (e.target.closest("#pwOpen")) openPw();
 });
-$("loginForm").onsubmit = e => {
+$("loginForm").onsubmit = async e => {
   e.preventDefault();
   const id = $("uid").value.trim(), pw = $("pwd").value, back = loginBack;
   try { if ($("lgRem").checked && id && id !== "1") localStorage.setItem("otb:lgId", id); else if (!$("lgRem").checked) localStorage.removeItem("otb:lgId"); } catch (er) {}
-  if (id === "1" && pw === "1") { loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); popUnread(); return; }
+  if (!SY.on && id === "1" && pw === "1") { loginBack = false; closeModal(); startAdmin(); if (back) openReqs(); popUnread(); return; }
   if (id === "0000" && pw === "0000") { loginBack = false; closeModal(); startDev(); return; }
   const P = S.people.find(p => nid(sidOf(p)) === nid(id)) || S.people.find(p => nid(p.name) === nid(id));   // demo: the name also works
   if (P && pwOk(P, pw)) { loginBack = false; closeModal(); startStaff(P); if (back) openReqs(); popUnread(); return; }
+  if (SY.on && id && pw && await syLogin(id, pw)) { loginBack = false; closeModal(); startAdmin(); await syPull(true); if (back) openReqs(); popUnread(); return; }   // admin password is checked on the server
   $("lErr").classList.remove("info"); $("lErr").textContent = X.bad; $("pwd").value = ""; $("pwd").focus();
   const c = $("loginForm"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
 };
@@ -1791,7 +1803,7 @@ $("copyPrev").onclick = () => {
 const RKEY = "otb:req";
 let R = [];
 function loadR() { try { R = JSON.parse(localStorage.getItem(RKEY)) || []; } catch (e) { R = []; } if (!Array.isArray(R)) R = []; }
-function saveR() { try { localStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {} }
+function saveR() { try { localStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {} syMark("req"); }
 function pend() { return R.filter(r => r.st === "p"); }
 function pendMap() { const m = {}; for (const r of pend()) { m[`${r.p}|${r.k}`] = r; if (r.mv) m[`${r.p}|${r.mv}`] = r; } return m; }
 function hTxt(v) { return v ? v + "h" : X.rqNone; }
@@ -1927,7 +1939,7 @@ $("rqBtn").onclick = openReqs;
 // ---------- simulated Lark notifications (demo: nothing leaves this browser) ----------
 const NKEY = "otb:ntf";
 let N = []; try { N = JSON.parse(localStorage.getItem(NKEY)) || []; } catch (e) { N = []; }
-const saveN = () => { try { localStorage.setItem(NKEY, JSON.stringify(N.slice(-60))); } catch (e) {} };
+const saveN = () => { try { localStorage.setItem(NKEY, JSON.stringify(N.slice(-60))); } catch (e) {} syMark("ntf"); };
 const whoAmI = () => admin ? "admin" : me;
 function paintNtfBtn() {
   const w = whoAmI(), b = $("ntfBtn"); b.hidden = !w; if (!w) return closeNtf();
@@ -2193,15 +2205,18 @@ let IMP = null, impUndo = null;
 const tmin = t => { const [a, b] = String(t || "0:0").split(":").map(Number); return a * 60 + (b || 0); };
 function impPlan() {
   const L = xlsParse($("impTxt").value), gid = $("impG").value, sEnd = tmin($("impEnd").value), oSt = tmin($("impOff").value), brk = (+$("impBrk").value || 0) * 60;
-  let bad = 0; const months = new Set();
+  let bad = 0; const months = new Set(), HOLS = holidays();
   const rows = L.map(x => {
     const P = (x.sid && S.people.find(p => nid(sidOf(p)) === nid(x.sid))) || S.people.find(p => nid(p.name) === nid(x.name)) || null;
     const ot = {}, ws = {};
     for (const [k, D] of Object.entries(x.days)) {
       months.add(k.slice(0, 7));
-      const st = D.ws === "O" || D.shift === "OFF" ? "O" : D.ws === "R" || D.shift === "REST" ? "R" : D.ws === "W" || D.shift ? "W" : defWs(wkOf(k));
+      // public holiday: from the holiday list, or marked PH / H in the WorkStatus or Shiftcode row
+      const ph = !!HOLS[k] || D.ws === "P" || D.ws === "H" || /^(PH|HOL|PUBLIC)/.test(D.shift);
+      const st = D.ws === "O" || D.shift === "OFF" ? "O" : D.ws === "R" || D.shift === "REST" ? "R" : ph && (D.ws === "P" || D.ws === "H") ? "O" : D.ws === "W" || D.shift ? "W" : defWs(wkOf(k));
       ws[k] = st;
-      if (D.ot) { const h = Math.round(((st === "W" ? tmin(D.ot) - sEnd : tmin(D.ot) - oSt - brk) / 60) * 2) / 2; if (h > 0) ot[k] = h; else bad++; }
+      // on a public holiday the whole day counts as OT, so hours run from the OFF-day start (like an OFF day)
+      if (D.ot) { const h = Math.round(((st === "W" && !ph ? tmin(D.ot) - sEnd : tmin(D.ot) - oSt - brk) / 60) * 2) / 2; if (h > 0) ot[k] = h; else bad++; }
     }
     const hrs = Object.values(ot).reduce((a, b) => a + b, 0);
     return {x, P, ot, ws, hrs, st: !P ? "new" : P.g !== gid ? "mv" : "upd"};
@@ -2272,9 +2287,93 @@ $("clear").onclick = () => {
   for (const k of Object.keys(S.ot)) if (k.split("|")[1].startsWith(pre)) delete S.ot[k];
   clrArm = 0; $("clear").textContent = X.clear; $("clear").classList.remove("arm"); save(); render(); toast(X.tClr);
 };
-$("holSave").onclick = () => { if (!can()) return; try { localStorage.setItem("kk-hol", $("hol").value); } catch (e) {} render(); toast(X.tHol); };
+$("holSave").onclick = () => { if (!can()) return; try { localStorage.setItem("kk-hol", $("hol").value); } catch (e) {} syMark("hol"); render(); toast(X.tHol); };
 document.addEventListener("hub:lang", () => { applyT(); render(); if ($("mReqs").classList.contains("on")) paintReqs(); if ($("mSum").classList.contains("on")) openSum(); });
 
+// ---------- v8.6 shared data: one board for every device (Google Apps Script + Sheet) ----------
+// When SYNC_URL is set, the board, holidays, staff accounts, requests and notifications are read from
+// and written to the shared server. Everything still works offline from the last copy in this browser.
+const SY = {on: !!SYNC_URL, ver: {}, base: {acc: {}, req: {}, ntf: {}}, pend: new Set(), t: null, busy: false, quiet: false, ok: null, last: 0};
+try { SY.tok = sessionStorage.getItem("otb-sync-tok") || ""; } catch (e) { SY.tok = ""; }
+const syIdx = (list) => { const m = {}; (list || []).forEach(x => { if (x && x.id) m[x.id] = JSON.stringify(x); }); return m; };
+const syObj = (o) => { const m = {}; Object.keys(o || {}).forEach(k => m[k] = JSON.stringify(o[k])); return m; };
+function syMark(k) { if (!SY.on || SY.quiet) return; SY.pend.add(k); if (k === "board") SY.pend.add("acc"); clearTimeout(SY.t); SY.t = setTimeout(syFlush, 700); }
+async function syCall(body) {
+  const r = await fetch(SYNC_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body)});
+  return r.json();
+}
+function syBoard() { const b = Object.assign({}, S); delete b.acc; return b; }
+function syDiff(cur, base, isList) {
+  const now = isList ? syIdx(cur) : syObj(cur), up = isList ? [] : {}, del = [];
+  Object.keys(now).forEach(id => { if (now[id] !== base[id]) { if (isList) up.push(JSON.parse(now[id])); else up[id] = JSON.parse(now[id]); } });
+  Object.keys(base).forEach(id => { if (!(id in now)) del.push(id); });
+  return {up, del, n: (isList ? up.length : Object.keys(up).length) + del.length};
+}
+async function syFlush() {
+  if (!SY.on || SY.busy) { if (SY.on) { clearTimeout(SY.t); SY.t = setTimeout(syFlush, 900); } return; }
+  SY.busy = true; syDot("busy");
+  try {
+    for (const k of [...SY.pend]) {
+      SY.pend.delete(k);
+      if (k === "board" || k === "hol") {
+        if (!admin || !SY.tok) continue;                       // only the admin changes the shared board
+        const data = k === "board" ? syBoard() : holText();
+        const r = await syCall({a: "put", k, ver: SY.ver[k] || 0, tok: SY.tok, data});
+        if (r.ok) SY.ver[k] = r.ver;
+        else if (r.auth) { toast(X.syAuth); stopAdmin(); }
+        else if (r.conflict) { toast(X.syConf); await syPull(true); }
+      } else {
+        const isList = k !== "acc", cur = k === "req" ? R : k === "ntf" ? N.slice(-60) : (S.acc || {});
+        const d = syDiff(cur, SY.base[k], isList); if (!d.n) continue;
+        const r = await syCall({a: "merge", k, up: d.up, del: d.del});
+        if (r.ok) { SY.ver[k] = r.ver; SY.base[k] = isList ? syIdx(cur) : syObj(cur); }
+      }
+    }
+    SY.ok = true; SY.last = Date.now();
+  } catch (e) { SY.ok = false; SY.pend.add("req"); SY.pend.add("ntf"); SY.pend.add("acc"); if (admin) SY.pend.add("board"); clearTimeout(SY.t); SY.t = setTimeout(syFlush, 8000); }
+  SY.busy = false; syDot();
+}
+const syBusyUI = () => document.querySelector(".modal.on") || document.body.classList.contains("dragging") || dev;
+async function syPull(force) {
+  if (!SY.on || (SY.busy && !force)) return;
+  let d;
+  try { d = await (await fetch(SYNC_URL + "?t=" + Date.now(), {cache: "no-store"})).json(); SY.ok = true; SY.last = Date.now(); }
+  catch (e) { SY.ok = false; syDot(); return; }
+  if (!d || !d.ok) return;
+  const changed = KEYS_SY.some(k => (d.ver[k] || 0) !== (SY.ver[k] ?? -1));
+  if (!changed && !force) { syDot(); return; }
+  if (!force && syBusyUI()) { syDot(); return; }                  // try again at the next poll, do not disturb an open form or a drag
+  SY.quiet = true;
+  if (d.board && d.board.people) { const acc = S.acc; S = d.board; if (!S.ws) S.ws = {}; S.acc = acc; }
+  else if (admin && SY.tok) SY.pend.add("board");                // empty server: the admin's board becomes the shared one
+  S.acc = Object.assign({}, d.acc || {});
+  if (typeof d.hol === "string" && d.hol) { try { localStorage.setItem("kk-hol", d.hol); } catch (e) {} }
+  R = Array.isArray(d.req) ? d.req : []; N = Array.isArray(d.ntf) ? d.ntf : [];
+  KEYS_SY.forEach(k => SY.ver[k] = d.ver[k] || 0);
+  SY.base = {acc: syObj(S.acc), req: syIdx(R), ntf: syIdx(N.slice(-60))};
+  save(); saveR(); saveN(); SY.quiet = false;
+  if (SY.pend.size) syFlush();
+  if ($("hol")) $("hol").value = holText();
+  render(); paintNtfBtn(); syDot();
+}
+const KEYS_SY = ["board", "hol", "acc", "req", "ntf"];
+function syDot(st) {
+  const el = $("syDot"); if (!el) return;
+  el.hidden = !SY.on;
+  const s = st || (SY.ok === false ? "off" : SY.ok ? "on" : "busy");
+  el.className = "sy-dot sy-" + s; el.title = X["sy_" + s] || "";
+  el.querySelector("b").textContent = X["sy_" + s + "S"] || "";
+}
+async function syLogin(id, pw) {
+  try { const r = await syCall({a: "login", id, pw}); if (r.ok) { SY.tok = r.tok; try { sessionStorage.setItem("otb-sync-tok", r.tok); } catch (e) {} return true; } return false; }
+  catch (e) { toast(X.syOff); return false; }
+}
+if (SY.on) {
+  syDot("busy");
+  syPull(true);
+  setInterval(() => { if (document.visibilityState === "visible") syPull(false); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syPull(false); });
+}
 load(); loadR(); if (firstRun && !localStorage.getItem(RKEY)) { R = demoReq(); saveR(); } applyT(); render();
 if (location.hash === "#req") openReqs(); else if (location.hash === "#sum") openSum();
 }
