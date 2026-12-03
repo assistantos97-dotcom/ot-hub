@@ -88,7 +88,7 @@ const $ = id => document.getElementById(id);
 const T = {
  zh:{title:'OT <b>计划对比实际</b>',sub:'从 Excel 贴上排班表 → 自动计算计划时数和 RM → 输入实际时数 → 对比。',cal:'马历',
   h1:'1. 贴上 Excel 排班表并设定截止日',ph:'从 Excel 复制 Fieldname / Shiftcode / WorkStatus / OT 行，贴在这里',
-  admOn:'🔒 管理员：你的输入会自动保存在这台电脑，刷新后仍会恢复。其他用户看不到。',admOff:'🛈 不会保存：刷新会清空这里的全部内容。（在计划表以管理员登录即可自动保存。）',hint1:'直接从 Excel 复制（整行也可以，包括编号 / 隐藏列）。自行填写截止日期。为保护隐私，这里贴上或输入的内容都不会保存：刷新页面即全部清空。',
+  admOn:'🔒 管理员：你的输入会自动保存在这台电脑，刷新后仍会恢复。其他用户看不到。',admOff:'🛈 不会保存：刷新会清空这里的全部内容。',hint1:'直接从 Excel 复制（整行也可以，包括编号 / 隐藏列）。自行填写截止日期。为保护隐私，这里贴上或输入的内容都不会保存：刷新页面即全部清空。',
   from:'截止开始',to:'截止结束',go:'计算',reset:'重设',resetQ:'再按一次以清空全部',resetDone:'所有数据已清空。',h2:'2. 计算设置（班次时间、公共假期、费率）',
   sEnd:'正常下班时间',oStart:'休息日 OT 开始',brk:'休息日休息（小时）',hint2:'计划时数 = OT 结束时间 − 下班时间（工作日），或 − 休息日开始 − 休息（休息日 / 例假）。计算薪酬时小时向下取整；最少 1 小时。',
   hol:'公共假期（YYYY-MM-DD 名称，每行一个）',rt:'OT 费率（Revised，MJG9–MJG14）',
@@ -101,7 +101,7 @@ const T = {
   r:[['平日','第 1–2 小时：RM10/小时','第 3 小时起：RM30/小时'],['休息日','1–7 小时：RM10/小时','8–10 小时：从第 1 小时起 RM12.50/小时；11 小时：RM200；第 12 小时起：+RM30/小时'],['公共假期','1–7 小时：RM20/小时','8 小时以上：从第 1 小时起 RM25/小时']]},
  en:{title:'OT <b>Plan vs Actual</b>',sub:'Paste the roster from Excel → plan hours & RM are calculated → key in actual hours → compare.',cal:'Horse Calendar',
   h1:'1. Paste Excel roster & set the cut-off',ph:'Copy the Fieldname / Shiftcode / WorkStatus / OT rows from Excel, paste here',
-  admOn:'🔒 Admin: your entries are auto-saved on this PC and come back after a refresh. Other users never see them.',admOff:'🛈 Not saved: refreshing clears everything here. (Log in as admin on the Planning Board to auto-save.)',hint1:'Copy straight from Excel (full rows are fine, ID / hidden columns included). Enter your own cut-off dates. For privacy nothing you paste or type here is saved: refreshing the page clears it all.',
+  admOn:'🔒 Admin: your entries are auto-saved on this PC and come back after a refresh. Other users never see them.',admOff:'🛈 Not saved: refreshing clears everything here.',hint1:'Copy straight from Excel (full rows are fine, ID / hidden columns included). Enter your own cut-off dates. For privacy nothing you paste or type here is saved: refreshing the page clears it all.',
   from:'Cut-off start',to:'Cut-off end',go:'Calculate',reset:'Reset',resetQ:'Tap again to clear everything',resetDone:'All data cleared.',h2:'2. Calculation settings (shift times, public holidays, rates)',
   sEnd:'Normal shift ends',oStart:'OFF-day OT starts',brk:'OFF-day break (hrs)',hint2:'Plan hours = OT end time − shift end (work day), or − OFF start − break (OFF/REST day). Hours are rounded down for pay; minimum 1 hour.',
   hol:'Public holidays (YYYY-MM-DD Name, one per line)',rt:'OT rates (Revised, MJG9–MJG14)',
@@ -180,7 +180,8 @@ function holidays() { const h = {}; for (const l of $('hol').value.split(/\r?\n/
 // Only calculation settings (shift end, OFF start, break, holidays) are kept in this browser.
 // Exception: an admin (logged in on the Planning Board in this tab) gets auto-save, so a refresh does not lose work.
 // Admin entries are kept under ot:adm:* and only loaded again while the admin session is active.
-const ADM = (() => { try { return +sessionStorage.getItem('otb-admin-until') > Date.now(); } catch (e) { return false; } })();
+const ADM = false;   // admin auto-save turned off at Fais's request (03/12/2026): every refresh starts clean for everyone
+try { Object.keys(localStorage).filter(k => k.startsWith('ot:adm:')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
 if (ADM) { const bump = () => { try { sessionStorage.setItem('otb-admin-until', Date.now() + 180000); } catch (e) {} }; ['pointerdown', 'keydown', 'input'].forEach(ev => addEventListener(ev, bump, {passive: true})); }
 const MEM = {}, VOL = k => /^(act|type):/.test(k) || ['f:src', 'f:from', 'f:to'].includes(k);
 if (ADM) try { Object.keys(localStorage).filter(k => k.startsWith('ot:adm:')).forEach(k => { MEM[k.slice(7)] = JSON.parse(localStorage.getItem(k)); }); } catch (e) {}
