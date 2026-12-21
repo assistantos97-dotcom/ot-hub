@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Line Foundation · 5-3-1 Plan</title>
+<title>Smart Changeover · 5-3-1 Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -76,11 +76,11 @@ h2 em{font-style:normal;color:var(--or)}
 .slide.on .batt .lvl{animation:charge 1.8s cubic-bezier(.3,.9,.3,1) forwards;animation-delay:var(--dl)}
 @keyframes charge{to{height:var(--h)}}
 .batt .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;font-weight:700;font-size:1.3em;color:var(--ink);text-shadow:0 0 4px #fff,0 0 4px #fff}
-.phase .yr{white-space:nowrap;font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;font-weight:700;font-size:2.3em;line-height:.9;color:var(--c)}
-.phase h3{font-size:1.15em!important;font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;font-size:1.3em;margin:.15em 0 .35em}
-.phase ul{list-style:none}.phase li{font-size:.8em;color:var(--mute);line-height:1.33;padding:.15em 0 .15em 1em;position:relative}
+.phase .yr{font-size:2.6em!important;white-space:nowrap;font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;font-weight:700;font-size:2.3em;line-height:.9;color:var(--c)}
+.phase h3{font-size:1.5em!important;font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;font-size:1.3em;margin:.15em 0 .35em}
+.phase ul{list-style:none}.phase li{font-size:1em;color:var(--mute);line-height:1.33;padding:.15em 0 .15em 1em;position:relative}
 .phase li::before{content:"";position:absolute;left:0;top:.55em;width:.45em;height:.45em;border-radius:50%;background:var(--c)}
-.kpi{margin-top:.55em;font-size:.8em;font-weight:700;padding:.45em .6em;border-radius:.35em;background:var(--kb);color:var(--c)}
+.kpi{margin-top:.8em;font-size:.95em;font-weight:700;padding:.45em .6em;border-radius:.35em;background:var(--kb);color:var(--c)}
 /* control */
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;position:relative;z-index:1}
 .mode{text-align:center;padding-top:.7em!important;padding-bottom:.7em!important}.mode h3{margin:.2em 0 .1em!important}
@@ -156,6 +156,25 @@ h2 em{font-style:normal;color:var(--or)}
 .sm s.h{background:repeating-linear-gradient(45deg,#fff 0 3px,var(--gr) 3px 5px)!important;animation:none!important;opacity:0}
 .slide.on .sm s.h{animation:rise .4s forwards!important;animation-delay:var(--dl)!important}
 .sm s.n{border-color:var(--line)}
+
+.pain3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;position:relative;z-index:1}
+.pain{background:#fff;border:1px solid var(--line);border-top:.35em solid var(--rd);border-radius:.7em;padding:1.3em;text-align:center}
+.pain .pi{font-size:3.2em;line-height:1.1}
+.slide.on .pain .pi{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.15em)}}
+.pain h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.6em;margin:.4em 0 .3em}
+.pain p{color:var(--mute);font-size:1em;line-height:1.4}
+.punch{margin-top:1.4em;position:relative;z-index:1;background:var(--ink);color:#fff;border-radius:.6em;padding:.9em 1.2em;font-size:1.3em;text-align:center}
+.punch b{color:#ffb380}
+.big3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.8em;align-items:stretch;position:relative;z-index:1}
+.b3{background:#fff;border:1px solid var(--line);border-top:.4em solid var(--c);border-radius:.8em;padding:1.1em;text-align:center;position:relative}
+.b3 .n{position:absolute;top:.6em;left:.7em;width:1.8em;height:1.8em;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed",Arial;font-weight:700}
+.b3 .ic{font-size:3.4em;line-height:1.1}
+.slide.on .b3 .ic{animation:bob 2.4s ease-in-out infinite}
+.b3 h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.7em;margin:.3em 0 .3em}
+.b3 p{color:var(--mute);line-height:1.4}.b3 p b{color:var(--c)}
+.res{display:flex;gap:.8em;justify-content:center;flex-wrap:wrap;margin-top:1.3em;position:relative;z-index:1}
+.res span{background:var(--grl);color:var(--gr);font-weight:700;border-radius:99em;padding:.5em 1.1em;font-size:1.05em}
 </style>
 </head>
 <body>
@@ -163,242 +182,174 @@ h2 em{font-style:normal;color:var(--or)}
 <div class="deck" id="deck">
 <!-- 1 TITLE -->
 <section class="slide">
- <div class="top"><span><span class="k">■</span> ME · TC Team · 5-3-1 Project Planning</span><span>Low-cost · Mistake-proof · Digital</span></div>
+ <div class="top"><span><span class="k">■</span> ME · TC Team · 5-3-1 Project Planning</span><span>Low-cost · Mistake-proof · No phone needed</span></div>
  <div class="title-wrap">
   <div>
-   <h1 class="in">Smart Line<br>Foundation<span class="big">5 · 3 · 1 <b>Plan</b></span></h1>
-   <p class="lead in d2">Two low-cost projects that make <b>changeovers faster and mistake-proof</b>, make <b>training easier</b>, and create the clean, standard data the <b>expat team's AI projects</b> need.</p>
-   <div class="chips in d3"><span class="chip">⚡ Smart Changeover</span><span class="chip">🎓 QR Lesson + Skill Matrix</span><span class="chip">🔗 Feeds expat AI projects</span></div>
+   <h1 class="in">Smart<br>Changeover<span class="big">5 · 3 · 1 <b>Plan</b></span></h1>
+   <p class="lead in d2"><b>Right person. Right setting. Every changeover.</b><br>A simple screen at the line guides every changeover, checks it, and records it.</p>
+   <div class="chips in d3"><span class="chip">⚡ Faster changeover</span><span class="chip">🛡️ No wrong setup</span><span class="chip">🎓 Easier training</span></div>
   </div>
   <div class="scene in d2">
    <svg viewBox="0 0 560 300" aria-hidden="true">
-    <rect x="20" y="60" width="150" height="200" rx="16" fill="#16191d"/>
-    <rect x="30" y="72" width="130" height="176" rx="8" fill="#fff"/>
-    <text x="40" y="94" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="13" fill="#e8590c">MODEL B SETUP</text>
-    <g font-family="Barlow, Segoe UI, Arial" font-size="12" fill="#5d636b">
-     <rect x="40" y="106" width="14" height="14" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M42 113 l4 4 l7 -8" fill="none" stroke="#1b8a50" stroke-width="2.5" class="tick" style="--dl:.4s"/><text x="60" y="118">Remove jig A</text>
-     <rect x="40" y="132" width="14" height="14" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M42 139 l4 4 l7 -8" fill="none" stroke="#1b8a50" stroke-width="2.5" class="tick" style="--dl:1.1s"/><text x="60" y="144">Fit jig B</text>
-     <rect x="40" y="158" width="14" height="14" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M42 165 l4 4 l7 -8" fill="none" stroke="#1b8a50" stroke-width="2.5" class="tick" style="--dl:1.8s"/><text x="60" y="170">Load recipe B</text>
-     <rect x="40" y="184" width="14" height="14" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M42 191 l4 4 l7 -8" fill="none" stroke="#1b8a50" stroke-width="2.5" class="tick" style="--dl:2.5s"/><text x="60" y="196">Parameter check</text>
+    <rect x="150" y="40" width="260" height="190" rx="14" fill="#16191d"/>
+    <rect x="162" y="52" width="236" height="166" rx="6" fill="#fff"/>
+    <rect x="260" y="230" width="40" height="30" fill="#8a929b"/><rect x="220" y="258" width="120" height="10" rx="4" fill="#8a929b"/>
+    <text x="176" y="78" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="15" fill="#e8590c">MODEL B CHANGEOVER</text>
+    <g font-family="Barlow, Segoe UI, Arial" font-size="14" fill="#5d636b">
+     <rect x="176" y="92" width="16" height="16" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M179 100 l4 4 l8 -9" fill="none" stroke="#1b8a50" stroke-width="2.6" class="tick" style="--dl:.5s"/><text x="200" y="105">Badge OK · qualified</text>
+     <rect x="176" y="118" width="16" height="16" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M179 126 l4 4 l8 -9" fill="none" stroke="#1b8a50" stroke-width="2.6" class="tick" style="--dl:1.2s"/><text x="200" y="131">Change jig A → B</text>
+     <rect x="176" y="144" width="16" height="16" rx="3" fill="none" stroke="#1b8a50" stroke-width="2"/><path d="M179 152 l4 4 l8 -9" fill="none" stroke="#1b8a50" stroke-width="2.6" class="tick" style="--dl:1.9s"/><text x="200" y="157">Settings match standard</text>
     </g>
-    <rect x="40" y="212" width="110" height="24" rx="5" fill="#1b8a50" class="okbtn"/><text x="95" y="229" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="12" fill="#fff" class="okbtn">✔ READY TO RUN</text>
-    <g transform="translate(200,30)"><rect width="56" height="56" rx="6" fill="#fff" stroke="#16191d" stroke-width="3"/>
-     <g fill="#16191d"><rect x="8" y="8" width="14" height="14"/><rect x="34" y="8" width="14" height="14"/><rect x="8" y="34" width="14" height="14"/><rect x="28" y="28" width="6" height="6"/><rect x="38" y="38" width="10" height="6"/><rect x="34" y="44" width="6" height="4"/></g>
-     <line x1="2" x2="54" y1="10" y2="10" stroke="#e8590c" stroke-width="2.5" class="scanl"/></g>
-    <text x="228" y="104" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="13" fill="#1d5fbf">QR LESSON</text>
-    <path id="p1" d="M170 160 C 260 160, 280 60, 380 60" fill="none" stroke="#cfccc2" stroke-width="2.5" stroke-dasharray="6 6"/>
-    <path id="p2" d="M170 160 C 270 160, 290 130, 380 130" fill="none" stroke="#cfccc2" stroke-width="2.5" stroke-dasharray="6 6"/>
-    <path id="p3" d="M170 160 C 270 160, 290 200, 380 200" fill="none" stroke="#cfccc2" stroke-width="2.5" stroke-dasharray="6 6"/>
-    <path id="p4" d="M170 160 C 260 160, 280 270, 380 270" fill="none" stroke="#cfccc2" stroke-width="2.5" stroke-dasharray="6 6"/>
-    <circle r="6" fill="#e8590c"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
-    <circle r="6" fill="#1d5fbf"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
-    <circle r="6" fill="#e8590c"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
-    <circle r="6" fill="#1d5fbf"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
-    <g font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="14" fill="#16191d">
-     <g class="xp" style="--dl:0s"><rect x="372" y="38" width="178" height="44" rx="8" fill="#fff" stroke="#8a929b" stroke-width="2"/><text x="384" y="66">🥽 AI Goggles</text></g>
-     <g class="xp" style="--dl:.4s"><rect x="372" y="108" width="178" height="44" rx="8" fill="#fff" stroke="#8a929b" stroke-width="2"/><text x="384" y="136">🧠 In-House LLM</text></g>
-     <g class="xp" style="--dl:.8s"><rect x="372" y="178" width="178" height="44" rx="8" fill="#fff" stroke="#8a929b" stroke-width="2"/><text x="384" y="206">🕹️ 3D Remote Control</text></g>
-     <g class="xp" style="--dl:1.2s"><rect x="372" y="248" width="178" height="44" rx="8" fill="#fff" stroke="#8a929b" stroke-width="2"/><text x="384" y="276">🔎 Traceability</text></g>
-    </g>
-    <text x="462" y="24" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="12" letter-spacing="2" fill="#8a929b">EXPAT TEAM PROJECTS</text>
+    <rect x="176" y="174" width="208" height="30" rx="6" fill="#1b8a50" class="okbtn"/><text x="280" y="195" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="16" fill="#fff" class="okbtn">✔ READY TO RUN</text>
+    <g transform="translate(40,120)"><rect width="78" height="104" rx="8" fill="#fff" stroke="#1d5fbf" stroke-width="3"/><circle cx="39" cy="34" r="14" fill="#dce8fa"/><rect x="16" y="56" width="46" height="6" rx="3" fill="#1d5fbf"/><rect x="16" y="68" width="34" height="5" rx="2" fill="#d9d7cf"/>
+     <g fill="#16191d"><rect x="16" y="82" width="3" height="12"/><rect x="22" y="82" width="2" height="12"/><rect x="27" y="82" width="4" height="12"/><rect x="34" y="82" width="2" height="12"/><rect x="39" y="82" width="3" height="12"/><rect x="45" y="82" width="2" height="12"/><rect x="50" y="82" width="4" height="12"/><rect x="57" y="82" width="2" height="12"/></g></g>
+    <text x="79" y="244" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="13" fill="#1d5fbf">STAFF BADGE</text>
+    <line x1="120" y1="172" x2="160" y2="172" stroke="#e8590c" stroke-width="3" stroke-dasharray="5 5" class="belt"/>
+    <circle r="6" fill="#e8590c"><animateMotion dur="1.2s" repeatCount="indefinite" path="M118 172 L162 172"/></circle>
+    <g class="ring" style="transform-origin:490px 135px"><circle cx="490" cy="135" r="46" fill="none" stroke="#1b8a50" stroke-width="3" stroke-dasharray="4 10"/></g>
+    <circle cx="490" cy="135" r="34" fill="#fff" stroke="#1b8a50" stroke-width="3"/><text x="490" y="146" text-anchor="middle" font-size="30">🗂️</text>
+    <text x="490" y="200" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="12" fill="#1b8a50">ALL RECORDED</text>
+    <path d="M410 135 L444 135" stroke="#cfccc2" stroke-width="3" stroke-dasharray="5 5"/>
+    <circle r="6" fill="#1b8a50"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite" path="M408 135 L446 135"/></circle>
    </svg>
   </div>
  </div>
  <div class="foot"><span>MANUFACTURING ENGINEERING</span><span>PRESENTED BY FAIS · DEC 2026</span></div>
 </section>
 
-<!-- 2 WHERE WE FIT -->
+<!-- 2 PROBLEM -->
 <section class="slide">
- <div class="top"><span><span class="k">01</span> · Where we fit</span><span>Smart Line Foundation</span></div>
- <h2 class="in">Expat AI projects need <em>standard steps &amp; clean data</em> — today we don't have them</h2>
- <div class="grid g2" style="flex:1">
-  <div class="card in d1"><h3>🎯 What Boss Yang asked for</h3>
-   <div class="need"><span class="ni" style="--c:var(--or)">⚡</span>Faster model changeovers</div>
-   <div class="need"><span class="ni" style="--c:var(--rd)">🛡️</span>Mistake-proofing &amp; standardization</div>
-   <div class="need"><span class="ni" style="--c:var(--bl)">🎓</span>Easier training</div>
-   <div class="need"><span class="ni" style="--c:var(--gr)">💡</span>Digitization &amp; AI integration</div>
-   <p style="margin-top:.6em"><b>Low-cost</b> · fresh · complementary to expat ideas</p></div>
-  <div class="card in d2"><h3>🧩 The missing piece today</h3><ul>
-   <li>Changeover steps live on paper / in people's heads → every shift does it differently</li>
-   <li>Wrong parameter or jig after changeover is found <b>only after</b> bad output</li>
-   <li>Training = shadowing a senior; no record of who is qualified for which machine</li>
-   <li>So AI Goggles &amp; In-House LLM have <b>no standard steps or clean records</b> to learn from</li></ul>
-   <div class="gapline"><span>Our 2 projects = the foundation layer under the expat AI</span></div></div>
+ <div class="top"><span><span class="k">01</span> · Today</span><span>Smart Changeover</span></div>
+ <h2 class="in">Changeover today: <em>3 problems</em></h2>
+ <div class="pain3">
+  <div class="pain in d1"><div class="pi">🐢</div><h3>Slow &amp; different</h3><p>Every shift does the changeover its own way. We don't know which step wastes time.</p></div>
+  <div class="pain in d2"><div class="pi">❌</div><h3>Mistakes found late</h3><p>Wrong setting or jig is found <b>after</b> bad output, not before.</p></div>
+  <div class="pain in d3"><div class="pi">🧑‍🏫</div><h3>Training depends on seniors</h3><p>No clear record of who is trained for which machine.</p></div>
  </div>
- <div class="foot"><span>SMART LINE FOUNDATION</span><span>02</span></div>
+ <div class="punch in d5">We need <b>one standard way</b> to change over, <b>and a record</b> of it.</div>
+ <div class="foot"><span>SMART CHANGEOVER</span><span>02</span></div>
 </section>
 
-<!-- 3 CONNECTION MAP -->
+<!-- 3 IDEA -->
 <section class="slide">
- <div class="top"><span><span class="k">02</span> · How it connects</span><span>Smart Line Foundation</span></div>
- <h2 class="in">Our 2 projects <em>feed</em> all 4 expat projects</h2>
+ <div class="top"><span><span class="k">02</span> · The idea</span><span>Smart Changeover</span></div>
+ <h2 class="in">Simple as <em>1 · 2 · 3</em> on the line PC</h2>
+ <div class="big3">
+  <div class="b3 in d1" style="--c:var(--bl)"><div class="n">1</div><div class="ic">🪪</div><h3>Scan badge</h3><p>System checks: is this person trained?<br><b>Not yet → short lesson + quiz first</b></p></div>
+  <div class="arr in d2">➜</div>
+  <div class="b3 in d3" style="--c:var(--or)"><div class="n">2</div><div class="ic">📋</div><h3>Follow the screen</h3><p>Step-by-step changeover with pictures and a timer</p></div>
+  <div class="arr in d4">➜</div>
+  <div class="b3 in d5" style="--c:var(--gr)"><div class="n">3</div><div class="ic">✅</div><h3>System checks</h3><p>Settings match the model standard?<br><b>Wrong → cannot start</b></p></div>
+ </div>
+ <div class="res in d6"><span>⚡ Faster</span><span>🛡️ No wrong setup</span><span>🎓 Only trained staff</span><span>🗂️ Every changeover recorded</span></div>
+ <div class="foot"><span>📵 NO PHONE NEEDED · LINE PC + BADGE SCANNER</span><span>03</span></div>
+</section>
+
+<!-- 4 CONNECT -->
+<section class="slide">
+ <div class="top"><span><span class="k">03</span> · Works with expat projects</span><span>Smart Changeover</span></div>
+ <h2 class="in">Our records <em>power</em> the expat team's projects</h2>
  <div class="flow in d1">
   <svg viewBox="0 0 1000 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-   <defs><filter id="sh2" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".08"/></filter></defs>
-   <text x="20" y="18" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="16" fill="#e8590c" letter-spacing="2">OUR PROJECTS (NEW)</text>
+   <defs><filter id="sh3" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity=".08"/></filter></defs>
+   <text x="20" y="18" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="16" fill="#e8590c" letter-spacing="2">OUR PROJECT</text>
    <text x="980" y="18" text-anchor="end" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="16" fill="#8a929b" letter-spacing="2">EXPAT TEAM PROJECTS</text>
-   <g filter="url(#sh2)"><rect x="20" y="45" width="270" height="110" rx="12" fill="#fff" stroke="#e8590c" stroke-width="3"/>
-    <text x="40" y="85" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="22" fill="#16191d">⚡ Smart Changeover</text>
-    <text x="40" y="112" font-family="Barlow, Segoe UI, Arial" font-size="14" fill="#5d636b">Guided steps · timer · auto</text><text x="40" y="132" font-family="Barlow, Segoe UI, Arial" font-size="14" fill="#5d636b">parameter / jig check</text></g>
-   <g filter="url(#sh2)"><rect x="20" y="185" width="270" height="110" rx="12" fill="#fff" stroke="#1d5fbf" stroke-width="3"/>
-    <text x="40" y="225" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="22" fill="#16191d">🎓 QR Lesson + Skills</text>
-    <text x="40" y="252" font-family="Barlow, Segoe UI, Arial" font-size="14" fill="#5d636b">1-min lesson per machine ·</text><text x="40" y="272" font-family="Barlow, Segoe UI, Arial" font-size="14" fill="#5d636b">quiz · live skill matrix</text></g>
+   <g filter="url(#sh3)" class="brainpulse" style="transform-origin:160px 175px"><rect x="20" y="105" width="280" height="140" rx="14" fill="#fff" stroke="#e8590c" stroke-width="3"/>
+    <text x="40" y="150" font-family="Barlow Condensed, Arial Narrow, Arial" font-weight="700" font-size="22" fill="#16191d">⚡ Smart Changeover</text>
+    <text x="40" y="182" font-family="Barlow, Segoe UI, Arial" font-size="15" fill="#5d636b">Standard steps + clean record:</text>
+    <text x="40" y="206" font-family="Barlow, Segoe UI, Arial" font-size="15" font-weight="700" fill="#e8590c">who · what setting · when</text></g>
    <g font-family="Barlow, Segoe UI, Arial">
-    <g filter="url(#sh2)"><rect x="640" y="30" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="56" font-weight="700" font-size="17" fill="#16191d">🥽 AI Goggles</text><text x="656" y="78" font-size="13" fill="#5d636b">gets: standard step lists + lesson videos</text></g>
-    <g filter="url(#sh2)"><rect x="640" y="105" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="131" font-weight="700" font-size="17" fill="#16191d">🧠 In-House LLM</text><text x="656" y="153" font-size="13" fill="#5d636b">gets: clean changeover logs + lesson content</text></g>
-    <g filter="url(#sh2)"><rect x="640" y="180" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="206" font-weight="700" font-size="17" fill="#16191d">🕹️ 3D Remote Control</text><text x="656" y="228" font-size="13" fill="#5d636b">gets: approved parameter set per model</text></g>
-    <g filter="url(#sh2)"><rect x="640" y="255" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="281" font-weight="700" font-size="17" fill="#16191d">🔎 Product Traceability</text><text x="656" y="303" font-size="13" fill="#5d636b">gets: who set up · which setting · when</text></g>
+    <g filter="url(#sh3)"><rect x="640" y="30" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="57" font-weight="700" font-size="18" fill="#16191d">🥽 AI Goggles</text><text x="656" y="79" font-size="14" fill="#5d636b">shows our standard steps</text></g>
+    <g filter="url(#sh3)"><rect x="640" y="105" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="132" font-weight="700" font-size="18" fill="#16191d">🧠 In-House LLM</text><text x="656" y="154" font-size="14" fill="#5d636b">learns from our clean records</text></g>
+    <g filter="url(#sh3)"><rect x="640" y="180" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="207" font-weight="700" font-size="18" fill="#16191d">🕹️ 3D Remote Control</text><text x="656" y="229" font-size="14" fill="#5d636b">uses our approved settings</text></g>
+    <g filter="url(#sh3)"><rect x="640" y="255" width="340" height="62" rx="10" fill="#fff" stroke="#d9d7cf"/><text x="656" y="282" font-weight="700" font-size="18" fill="#16191d">🔎 Product Traceability</text><text x="656" y="304" font-size="14" fill="#5d636b">knows who set up each lot</text></g>
    </g>
-   <g fill="none" stroke-width="2.5">
-    <path id="c1" d="M290 100 C 470 100, 470 61, 640 61" stroke="#f2c4a8"/><path id="c2" d="M290 100 C 470 100, 470 136, 640 136" stroke="#f2c4a8"/>
-    <path id="c3" d="M290 100 C 470 100, 470 211, 640 211" stroke="#f2c4a8"/><path id="c4" d="M290 100 C 470 100, 470 286, 640 286" stroke="#f2c4a8"/>
-    <path id="c5" d="M290 240 C 470 240, 470 61, 640 61" stroke="#bcd0f0"/><path id="c6" d="M290 240 C 470 240, 470 136, 640 136" stroke="#bcd0f0"/>
-   </g>
-   <circle r="6" fill="#e8590c"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
-   <circle r="6" fill="#e8590c"><animateMotion dur="2s" begin=".5s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
-   <circle r="6" fill="#e8590c"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
-   <circle r="6" fill="#e8590c"><animateMotion dur="2s" begin="1.5s" repeatCount="indefinite"><mpath href="#c4"/></animateMotion></circle>
-   <circle r="6" fill="#1d5fbf"><animateMotion dur="2s" begin=".25s" repeatCount="indefinite"><mpath href="#c5"/></animateMotion></circle>
-   <circle r="6" fill="#1d5fbf"><animateMotion dur="2s" begin="1.25s" repeatCount="indefinite"><mpath href="#c6"/></animateMotion></circle>
+   <g fill="none" stroke="#f2c4a8" stroke-width="2.5">
+    <path id="d1" d="M300 175 C 470 175, 470 61, 640 61"/><path id="d2" d="M300 175 C 470 175, 470 136, 640 136"/>
+    <path id="d3" d="M300 175 C 470 175, 470 211, 640 211"/><path id="d4" d="M300 175 C 470 175, 470 286, 640 286"/></g>
+   <circle r="7" fill="#e8590c"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#d1"/></animateMotion></circle>
+   <circle r="7" fill="#e8590c"><animateMotion dur="1.8s" begin=".45s" repeatCount="indefinite"><mpath href="#d2"/></animateMotion></circle>
+   <circle r="7" fill="#e8590c"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#d3"/></animateMotion></circle>
+   <circle r="7" fill="#e8590c"><animateMotion dur="1.8s" begin="1.35s" repeatCount="indefinite"><mpath href="#d4"/></animateMotion></circle>
   </svg>
  </div>
- <div class="foot"><span><span class="tagl t-gr">🔗 NOT A REPEAT</span>&nbsp; We build the standard &amp; the data — expat projects use it</span><span>03</span></div>
+ <div class="foot"><span><span class="tagl t-gr">🔗 NOT A REPEAT</span>&nbsp; They build the AI — we give it standard steps &amp; clean data</span><span>04</span></div>
 </section>
 
-<!-- 4 SMART CHANGEOVER -->
+<!-- 5 ROADMAP -->
 <section class="slide">
- <div class="top"><span><span class="k">03</span> · Project 1</span><span>Smart Line Foundation</span></div>
- <h2 class="in">Smart Changeover — <em>fast &amp; mistake-proof</em></h2>
- <div class="steps">
-  <div class="stp in d1" style="--c:var(--or)"><b>1</b><h4>Scan model</h4><p>Scan the new model barcode on a tablet / line PC</p></div>
-  <div class="arr in d1">➜</div>
-  <div class="stp in d2" style="--c:var(--or)"><b>2</b><h4>Guided steps</h4><p>Standard checklist with photo + timer for every step</p></div>
-  <div class="arr in d2">➜</div>
-  <div class="stp in d3" style="--c:var(--rd)"><b>3</b><h4>Auto check</h4><p>Parameter &amp; jig vs model standard. <strong style="color:var(--rd)">Wrong → no start</strong></p></div>
-  <div class="arr in d3">➜</div>
-  <div class="stp in d4" style="--c:var(--gr)"><b>4</b><h4>Log &amp; improve</h4><p>Time per step saved → find slowest steps (SMED)</p></div>
- </div>
- <div class="grid g2" style="margin-top:1em">
-  <div class="card in d5"><h3>⏱️ Step-time log (example view)</h3>
-   <div class="hb"><span>Remove jig</span><i style="--w:38%;--dl:1.2s"></i></div>
-   <div class="hb"><span>Fit new jig</span><i style="--w:55%;--dl:1.4s"></i></div>
-   <div class="hb red"><span>Adjust &amp; trial</span><i style="--w:92%;--dl:1.6s"></i><em>slowest → fix first</em></div>
-   <div class="hb"><span>Load recipe</span><i style="--w:20%;--dl:1.8s"></i></div></div>
-  <div class="card in d6"><h3>✅ Why it works</h3><ul>
-   <li><b>Faster:</b> same best method every shift, slow steps visible</li>
-   <li><b>Mistake-proof:</b> wrong setting caught <b>before</b> first output</li>
-   <li><b>Standard:</b> one approved checklist per model</li>
-   <li><b>Low cost:</b> web app on existing PCs / tablets</li></ul></div>
- </div>
- <div class="foot"><span>SMART LINE FOUNDATION</span><span>04</span></div>
-</section>
-
-<!-- 5 QR LESSON -->
-<section class="slide">
- <div class="top"><span><span class="k">04</span> · Project 2</span><span>Smart Line Foundation</span></div>
- <h2 class="in">QR Lesson + Skill Matrix — <em>easier training</em></h2>
- <div class="steps">
-  <div class="stp in d1" style="--c:var(--bl)"><b>1</b><h4>Scan QR</h4><p>QR sticker on each machine / station</p></div>
-  <div class="arr in d1">➜</div>
-  <div class="stp in d2" style="--c:var(--bl)"><b>2</b><h4>1-min lesson</h4><p>Short video / one-point lesson in BM · EN · 中文</p></div>
-  <div class="arr in d2">➜</div>
-  <div class="stp in d3" style="--c:var(--bl)"><b>3</b><h4>Quick quiz</h4><p>3–5 questions to confirm understanding</p></div>
-  <div class="arr in d3">➜</div>
-  <div class="stp in d4" style="--c:var(--gr)"><b>4</b><h4>Skill matrix</h4><p>Updates itself: who is qualified, for which machine</p></div>
- </div>
- <div class="grid g2" style="margin-top:1em">
-  <div class="card in d5"><h3>🧮 Live skill matrix (example view)</h3>
-   <table class="sm"><tr><th></th><th>Machine A</th><th>Machine B</th><th>CCD</th><th>Changeover</th></tr>
-    <tr><td>Tech 1</td><td><s style="--dl:1.2s"></s></td><td><s style="--dl:1.3s"></s></td><td><s style="--dl:1.4s"></s></td><td><s class="h" style="--dl:1.5s"></s></td></tr>
-    <tr><td>Tech 2</td><td><s style="--dl:1.6s"></s></td><td><s class="h" style="--dl:1.7s"></s></td><td><s class="n"></s></td><td><s class="n"></s></td></tr>
-    <tr><td>New staff</td><td><s class="h" style="--dl:1.8s"></s></td><td><s class="n"></s></td><td><s class="n"></s></td><td><s class="n"></s></td></tr></table>
-   <p style="margin-top:.4em;font-size:.78em">■ qualified &nbsp; ▨ in training &nbsp; □ not yet</p></div>
-  <div class="card in d6"><h3>✅ Why it works</h3><ul>
-   <li><b>Easier training:</b> learn at the machine, any time, own language</li>
-   <li><b>Standard:</b> everyone learns the same approved method</li>
-   <li><b>Visible:</b> supervisors see skill gaps per line</li>
-   <li><b>Low cost:</b> QR stickers + phone videos + web page</li></ul></div>
- </div>
- <div class="foot"><span>SMART LINE FOUNDATION</span><span>05</span></div>
-</section>
-
-<!-- 6 ROADMAP -->
-<section class="slide">
- <div class="top"><span><span class="k">05</span> · 5 · 3 · 1 Roadmap</span><span>Smart Line Foundation</span></div>
- <h2 class="in">From foundation to <em>connected smart line</em></h2>
+ <div class="top"><span><span class="k">04</span> · 5 · 3 · 1 Roadmap</span><span>Smart Changeover</span></div>
+ <h2 class="in">Start small, <em>grow step by step</em></h2>
  <div class="road">
   <div class="phase in d1" style="--c:var(--gr);--kb:var(--grl)">
    <div class="batt"><div class="lvl" style="--h:33%;--dl:.5s"></div><div class="pct">33%</div></div>
-   <div><div class="yr">1 YEAR</div><h3>Pilot · 2027</h3><ul>
-    <li>Smart Changeover on 1 line, top models first</li>
-    <li>QR lessons for that line's machines</li>
-    <li>Skill matrix for the pilot team</li>
+   <div><div class="yr">1 YEAR</div><h3>Pilot</h3><ul>
+    <li>1 line, top models</li>
+    <li>Badge check + guided steps + setting check</li>
     <li>Measure before vs after</li></ul>
-    <div class="kpi">🎯 Changeover time ↓ · wrong setup = 0</div></div>
+    <div class="kpi">🎯 Faster changeover · wrong setup = 0</div></div>
   </div>
   <div class="phase in d3" style="--c:var(--bl);--kb:var(--bll)">
    <div class="batt"><div class="lvl" style="--h:66%;--dl:1s"></div><div class="pct">66%</div></div>
-   <div><div class="yr">3 YEARS</div><h3>All lines + connect · 2029</h3><ul>
-    <li>Roll out to all lines &amp; models</li>
-    <li>Data feeds In-House LLM &amp; AI Goggles</li>
-    <li>Setup record linked to Traceability</li>
-    <li>Approved parameters used by 3D Remote</li></ul>
+   <div><div class="yr">3 YEARS</div><h3>All lines</h3><ul>
+    <li>Every line, every model</li>
+    <li>Records shared with expat projects</li>
+    <li>Plant-wide skill matrix</li></ul>
     <div class="kpi">🎯 One standard for the whole plant</div></div>
   </div>
   <div class="phase in d5" style="--c:var(--or);--kb:var(--orl)">
    <div class="batt"><div class="lvl" style="--h:100%;--dl:1.5s"></div><div class="pct">100%</div></div>
-   <div><div class="yr">5 YEARS</div><h3>AI-optimised · 2031</h3><ul>
-    <li>AI suggests the best changeover sequence</li>
-    <li>Training path per person, by skill gap</li>
-    <li>Changeover guided through AI Goggles</li>
-    <li>Fully digital, paperless line</li></ul>
+   <div><div class="yr">5 YEARS</div><h3>AI-assisted</h3><ul>
+    <li>AI suggests the fastest changeover</li>
+    <li>Training planned per person</li>
+    <li>Paperless changeover</li></ul>
     <div class="kpi">🎯 Near-zero changeover loss</div></div>
   </div>
  </div>
- <div class="foot"><span>SMART LINE FOUNDATION</span><span>06</span></div>
+ <div class="foot"><span>SMART CHANGEOVER</span><span>05</span></div>
 </section>
 
-<!-- 7 PILOT -->
+<!-- 6 PILOT -->
 <section class="slide">
- <div class="top"><span><span class="k">06</span> · Next step</span><span>Smart Line Foundation</span></div>
- <h2 class="in">Low cost, quick start — <em>3-month pilot</em></h2>
+ <div class="top"><span><span class="k">05</span> · Next step</span><span>Smart Changeover</span></div>
+ <h2 class="in">Low cost — <em>3-month pilot</em></h2>
  <div class="grid g2">
-  <div class="card in d1"><h3>💰 Low cost</h3><ul>
-   <li>Web app on existing PCs / tablets: built in-house</li>
-   <li>QR stickers + videos filmed with phone</li>
-   <li>No new machine hardware needed for the pilot</li>
-   <li>Data stays on our internal network</li></ul></div>
+  <div class="card in d1"><h3>💰 Why low cost</h3><ul>
+   <li>Runs on the line PC we already have</li>
+   <li>Uses staff badge + barcode scanner</li>
+   <li>Simple web page, built in-house</li>
+   <li>No phone, no cloud: data stays inside</li></ul></div>
   <div class="card in d2"><h3>🙋 What we need</h3><ul>
    <li>Go-ahead for 1 pilot line</li>
    <li>1 champion each: ME Equipment &amp; ME TC</li>
-   <li>Current changeover sheets &amp; standard parameters</li>
-   <li>Align with expat team on data format</li></ul></div>
+   <li>Current changeover sheets &amp; standard settings</li>
+   <li>Agree data format with the expat team</li></ul></div>
  </div>
  <div class="gantt in d3">
   <div class="mth"><span></span><span>MONTH 1</span><span>MONTH 2</span><span>MONTH 3</span></div>
-  <div class="grow"><span class="lbl">Build &amp; set standard</span><div class="track"><div class="bar" style="--l:0%;--w:36%;--dl:.9s;background:var(--or)">Checklists · QR lessons</div></div></div>
-  <div class="grow"><span class="lbl">Run on the line</span><div class="track"><div class="bar" style="--l:30%;--w:40%;--dl:1.4s;background:var(--bl)">Every changeover logged</div></div></div>
-  <div class="grow"><span class="lbl">Review &amp; connect</span><div class="track"><div class="bar" style="--l:68%;--w:32%;--dl:1.9s;background:var(--gr)">Results → roll-out</div></div></div>
+  <div class="grow"><span class="lbl">Build</span><div class="track"><div class="bar" style="--l:0%;--w:36%;--dl:.9s;background:var(--or)">Steps &amp; standards</div></div></div>
+  <div class="grow"><span class="lbl">Use on the line</span><div class="track"><div class="bar" style="--l:30%;--w:40%;--dl:1.4s;background:var(--bl)">Every changeover recorded</div></div></div>
+  <div class="grow"><span class="lbl">Review</span><div class="track"><div class="bar" style="--l:68%;--w:32%;--dl:1.9s;background:var(--gr)">Results → roll-out</div></div></div>
  </div>
- <div class="foot"><span>SMART LINE FOUNDATION</span><span>07</span></div>
+ <div class="foot"><span>SMART CHANGEOVER</span><span>06</span></div>
 </section>
 
-<!-- 8 CLOSE -->
+<!-- 7 CLOSE -->
 <section class="slide">
- <div class="top"><span><span class="k">■</span> Summary</span><span>Smart Line Foundation</span></div>
+ <div class="top"><span><span class="k">■</span> Summary</span><span>Smart Changeover</span></div>
  <div class="close">
   <div>
-   <h1 class="in">Standard first. <span class="or">Data next.</span><br><span class="gr">AI on top.</span></h1>
+   <h1 class="in">Right person. <span class="or">Right setting.</span><br><span class="gr">Every changeover.</span></h1>
    <div class="bigbatt in d2"><div class="lvl"></div><div class="seg"><span>1 YR</span><span>3 YRS</span><span>5 YRS</span></div></div>
-   <p class="lead in d4" style="margin:1.3em auto 0">Smart Changeover + QR Lesson build the foundation the expat AI projects stand on.</p>
+   <p class="lead in d4" style="margin:1.3em auto 0">Standard first → clean data → AI on top.</p>
    <p class="in d5" style="margin-top:.9em;font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700;font-size:1.6em;letter-spacing:.08em">THANK YOU · QUESTIONS?</p>
   </div>
  </div>
- <div class="foot"><span>MANUFACTURING ENGINEERING</span><span>08</span></div>
+ <div class="foot"><span>MANUFACTURING ENGINEERING</span><span>07</span></div>
 </section>
 
 </div>
-<div class="nav"><button onclick="go(-1)">◀ BACK</button><span id="num">1 / 8</span><button onclick="go(1)">NEXT ▶</button><button onclick="fs()" title="Full screen (F)">⛶</button></div>
+<div class="nav"><button onclick="go(-1)">◀ BACK</button><span id="num">1 / 7</span><button onclick="go(1)">NEXT ▶</button><button onclick="fs()" title="Full screen (F)">⛶</button></div>
 <script>
 const S=[...document.querySelectorAll('.slide')];let i=0;
 function show(){S.forEach((s,k)=>s.classList.toggle('on',k===i));document.getElementById('num').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
